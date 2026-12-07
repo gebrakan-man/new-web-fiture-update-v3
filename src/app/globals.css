@@ -84,20 +84,14 @@
   }
 }
 
-/* Lenis smooth scroll base */
+/* Native scroll base (anchor offsets below fixed navbar) */
 html {
-  scroll-behavior: smooth;
   overflow-x: clip;
   interpolate-size: allow-keywords;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 body {

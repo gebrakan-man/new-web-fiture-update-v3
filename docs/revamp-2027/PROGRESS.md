@@ -2,9 +2,9 @@
 
 | Phase | Status | Commit | Notes |
 |---|---|---|---|
-| 0 Baseline | DONE | pending | Copied v2 baseline, branch `revamp-2027`, Node 26.9, build green, 6 before screenshots saved |
-| 1 Remove scroll effect (R2) | IN PROGRESS | | Removing Lenis only; keeping all other v2 effects |
-| 2 Colour (R3) | TODO | | FH brand teal palette; zero black/near-black |
+| 0 Baseline | DONE | 52e464c | Copied v2 baseline, branch `revamp-2027`, Node 26.9, build green, 6 before screenshots saved |
+| 1 Remove scroll effect (R2) | DONE | pending | Removed Lenis package, provider loop, and CSS; native scroll + `[id]` scroll-margin-top active |
+| 2 Colour (R3) | IN PROGRESS | | FH brand teal palette; zero black/near-black |
 | 3 Glass (R4) | TODO | | `.glass-*` utilities applied over tint/gradient/media only |
 | 4 Copy 1:1 (R1) | TODO | | Verbatim copy from `docs/revamp-2027/copy/*.md` across all routes |
 | 5 Assets & case studies (R5) | TODO | | Drive fetch, ffmpeg transcode, 30 logos, 16 case studies, 9 hover cards |
@@ -40,3 +40,27 @@ Before screenshots:
 
 **Decisions / deviations**
 - No `untitled folder` existed in v3 root.
+
+## Phase 1 — Remove scroll effect (R2)
+**Plan**
+- [x] Remove Lenis from `src/components/providers/SmoothScrollProvider.tsx` while keeping route-change scroll-to-top and native hash `scrollIntoView`
+- [x] Delete Lenis CSS and `html { scroll-behavior: smooth }` from `src/app/globals.css`; add `[id] { scroll-margin-top: calc(var(--header-height) + 16px); }`
+- [x] Run `npm uninstall lenis`
+- [x] Keep all other v2 motion untouched (hero sticky curtain, reel switch, horizontal stage track, tabs, spine, counters, entrances, hovers)
+- [x] Verify grep, `npm ls lenis`, and `npm run build`
+
+**Checks (pasted output)**
+```text
+npm ls lenis:
+fiture-health-new@1.0.0 /Users/callmeeyoungg/claude-code/Fiture-Healh-Project/new-web-fiture-update-v3
+└── (empty)
+
+grep -rni "lenis" src/ package.json:
+OK: no lenis
+
+npm run build:
+Generating static pages (40/40) — exit code 0
+```
+
+**Decisions / deviations**
+- None of the GSAP ScrollTrigger components used `ScrollTrigger.scrollerProxy` or `lenis.on('scroll', ...)`; all ScrollTriggers already run directly against native window scroll.
