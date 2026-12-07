@@ -7,9 +7,9 @@
 | 2 Colour (R3) | DONE | e8dfc22 | FH brand teal palette tokens, gradients, AA button contrast (`#0A7B88`), WebGL teal shaders, 0 near-black colours |
 | 3 Glass (R4) | DONE | 4754473 | `.glass-card`, `.glass-card--teal`, `.glass-chip`, `.glass-card--interactive`, portfolio hover spec applied over tinted/gradient/media surfaces |
 | 4 Copy 1:1 (R1) | DONE | 358dc00 | Verbatim copy from `docs/revamp-2027/copy/*.md` across home, services (9 slugs incl. IG/FB), clinics, resources, about, contact, nav |
-| 5 Assets & case studies (R5) | DONE | pending | 129/129 Drive files fetched, 59 MP4s (145M total, all <=4MB), 30 logos, 9 hover cards verbatim, 16 verbatim case studies, self-hosted reel & showreel |
-| 6 IA, nav, redirects, SEO | IN PROGRESS | | Portfolio routes (`/portfolio`, web, social), 9 permanent 308 redirects, internal link crawl, metadata, sitemap, robots |
-| 7 QA & polish | TODO | | Full `09-QA-CHECKLIST.md`, Lighthouse, taste/impeccable review, final report |
+| 5 Assets & case studies (R5) | DONE | 76b43f2 | 129/129 Drive files fetched, 59 MP4s (145M total, all <=4MB), 30 logos, 9 hover cards verbatim, 16 verbatim case studies, self-hosted reel & showreel |
+| 6 IA, nav, redirects, SEO | DONE | pending | Portfolio hub + web/social subpages, 9 permanent 308 redirects (hash preserved), 47-route sitemap, robots.txt, 0 broken links, h1=1 across all 47 routes |
+| 7 QA & polish | IN PROGRESS | | Full `09-QA-CHECKLIST.md`, after screenshots, Lighthouse, taste/impeccable audit, code review, final report |
 
 ## Phase 0 — Baseline
 **Plan**
@@ -151,3 +151,26 @@ H1 audit: OK: all 44 prerendered HTML files have h1=1
 **Decisions / deviations**
 - Used the exact 30 client logos listed in `07-ASSETS-MANIFEST.md` §4 (excluding `StemCellFirst` and files 29–37 not listed in §4).
 - Re-encoded the 6 largest MP4s at `-crf 29 -maxrate 1000k` to bring total `public/videos/work` from 151M to 145M (safely under the 150M budget).
+
+## Phase 6 — IA, Portfolio Routes, Redirects, SEO
+**Plan**
+- [x] Create `/portfolio`, `/portfolio/web-design-development`, `/portfolio/social-media-marketing` (`PortfolioSocialShowcase.tsx` with 9 hover cards using old slugs as `id`, 21 Drive brand video groups with `id="work-<slug>"`, Content Type & Specialty filters)
+- [x] Configure 9 permanent 308 redirects in `next.config.ts` (`/case-studies/<old-9-slugs>` -> `/portfolio/social-media-marketing#<slug>`)
+- [x] Create `src/app/sitemap.ts` (47 URLs) and `src/app/robots.ts`
+- [x] Verify metadata, canonical, openGraph, and JSON-LD (`Organization`/`MedicalBusiness`, `FAQPage`, `BreadcrumbList`, `Article`, `CreativeWork`)
+- [x] Run full `09` §4 checks (build, HTTP 200 on all 47 routes, HTTP 308 on all 9 redirects with hash preserved, internal link crawl, H1=1, 0 visible marker leaks)
+
+**Checks (pasted output)**
+```text
+npm run build: exit 0 (52/52 static pages)
+Redirects (all 9):
+  HTTP/1.1 308 Permanent Redirect -> location: /portfolio/social-media-marketing#<slug> (hash preserved on all 9)
+robots.txt ok: true
+Sitemap URL count: 47
+Routes checked: 47 | badStatus: 0 | badH1: 0
+Unique internal links crawled: 46 | broken: 0
+Visible HTML marker leaks: OK: 0 visible marker leaks across all 48 HTML files
+```
+
+**Decisions / deviations**
+- Next.js 15 preserved `#hash` fragments in all 9 HTTP 308 `Location` headers natively; also added `?brand=` fallback scroll handling in `PortfolioSocialShowcase.tsx`.
