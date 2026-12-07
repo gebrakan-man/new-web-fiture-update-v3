@@ -414,12 +414,13 @@ export function ClinicsOverview() {
               {repeatedClients.map((client, idx) => (
                 <div
                   key={`${client.name}-${idx}`}
-                  className="flex shrink-0 items-center justify-center px-2 opacity-65 transition-opacity hover:opacity-100"
+                  className="group flex shrink-0 items-center justify-center px-2 opacity-60 transition-all duration-300 hover:opacity-100"
                 >
                   <img
                     src={client.logo}
                     alt={client.name}
-                    className={`${client.heightClass} w-auto max-w-[130px] object-contain brightness-0`}
+                    decoding="async"
+                    className={`${client.heightClass} w-auto max-w-[130px] object-contain grayscale contrast-125 transition-all duration-300 group-hover:grayscale-0 group-hover:contrast-100`}
                   />
                 </div>
               ))}

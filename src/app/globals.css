@@ -444,7 +444,7 @@ p {
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: #07A3B1;
+  color: var(--color-teal-700);
 }
 
 .gridora-eyebrow-dark {

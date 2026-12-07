@@ -37,7 +37,7 @@ export function CustomersMarqueeSection() {
                 <img
                   src={client.logo}
                   alt={client.name}
-                  loading="lazy"
+                  decoding="async"
                   className={`${client.heightClass} w-auto max-w-[140px] object-contain grayscale contrast-125 transition-all duration-300 group-hover:grayscale-0 group-hover:contrast-100`}
                 />
               </div>

@@ -8,8 +8,8 @@
 | 3 Glass (R4) | DONE | 4754473 | `.glass-card`, `.glass-card--teal`, `.glass-chip`, `.glass-card--interactive`, portfolio hover spec applied over tinted/gradient/media surfaces |
 | 4 Copy 1:1 (R1) | DONE | 358dc00 | Verbatim copy from `docs/revamp-2027/copy/*.md` across home, services (9 slugs incl. IG/FB), clinics, resources, about, contact, nav |
 | 5 Assets & case studies (R5) | DONE | 76b43f2 | 129/129 Drive files fetched, 59 MP4s (145M total, all <=4MB), 30 logos, 9 hover cards verbatim, 16 verbatim case studies, self-hosted reel & showreel |
-| 6 IA, nav, redirects, SEO | DONE | pending | Portfolio hub + web/social subpages, 9 permanent 308 redirects (hash preserved), 47-route sitemap, robots.txt, 0 broken links, h1=1 across all 47 routes |
-| 7 QA & polish | IN PROGRESS | | Full `09-QA-CHECKLIST.md`, after screenshots, Lighthouse, taste/impeccable audit, code review, final report |
+| 6 IA, nav, redirects, SEO | DONE | 6868308 | Portfolio hub + web/social subpages, 9 permanent 308 redirects (hash preserved), 47-route sitemap, robots.txt, 0 broken links, h1=1 across all 47 routes |
+| 7 QA & polish | DONE | pending | Full `09-QA-CHECKLIST.md` §1-§9 pass, 10 after screenshots, 4x Lighthouse 100/100, 0 console/404/overflow errors, polish fixes applied |
 
 ## Phase 0 — Baseline
 **Plan**
@@ -174,3 +174,60 @@ Visible HTML marker leaks: OK: 0 visible marker leaks across all 48 HTML files
 
 **Decisions / deviations**
 - Next.js 15 preserved `#hash` fragments in all 9 HTTP 308 `Location` headers natively; also added `?brand=` fallback scroll handling in `PortfolioSocialShowcase.tsx`.
+
+## Phase 7 — Full QA, Taste/Impeccable Polish & Final Report
+**Plan**
+- [x] Re-run full `09-QA-CHECKLIST.md` §1–§7 checks from scratch
+- [x] Capture 10 "after" screenshots at 1440 & 390 into `docs/revamp-2027/screens/after-*.png` (`/`, `/services/meta-ads-for-clinics`, `/case-studies`, `/portfolio/social-media-marketing`, `/case-studies/kj-therapy-robotic-rehabilitation`)
+- [x] Visual taste & polish pass (`design-taste-frontend` + `impeccable` criteria — copy & layout locked)
+- [x] Run Lighthouse Desktop (Accessibility & Performance) on all 4 required routes
+- [x] Run headless Chrome runtime audit: console errors, failed HTTP >=400 requests, horizontal overflow across 375/390/768/1280/1440, `prefers-reduced-motion: reduce`
+- [x] Verify v2 workspace untouched (`git status` clean) and branch `revamp-2027` never pushed
+
+**Polish fixes logged during Phase 7**
+1. **Brand wordmark & stacked logo tight-trim:** Raw Drive `Fiture Health Logo.png` was `10800x10800` with ~80% transparent padding, causing a tiny navbar wordmark. Trimmed bounding box to `481x120` (`24 KB` WebP / `36 KB` PNG) and stacked logo `Hook. Logo-13.png` to `880x400`.
+2. **30 client marquee logos tight-trim & eager load:** Tight-trimmed all 30 PNGs in `public/images/logos/*.png` to `96px @2x` with zero dead vertical margins; removed `loading="lazy"` from `CustomersMarqueeSection.tsx` so offscreen horizontal marquee logos load eagerly with zero blank frames; unified `ClinicsOverview.tsx` marquee hover style (`grayscale contrast-125` -> full colour on hover).
+3. **Eyebrow WCAG AA contrast (97 -> 100 A11y):** Updated `.gridora-eyebrow` colour in `src/app/globals.css` from `#07A3B1` (~2.84:1 on `#F3F8F7`) to `var(--color-teal-700)` (`#0A7B88`, >=4.75:1 AA pass), lifting `/` Accessibility from 97 to 100.
+
+**Checks (pasted output)**
+```text
+§1 Banned strings: OK: 0 banned hits
+§1 Markers: OK: 0 marker hits
+§1 Claims (manual review): all hits verified verbatim from copy/*.md negations/questions, copy/02 testimonial, or PDF hover text; 0 invented claims
+§2 No black grep: 0 UI/CSS hits (1 verbatim case-study prose hit: Linerase "minimalist black-and-white branding")
+§2 Luminance sweep: OK no near-black colours
+§3 Copy audit (11 routes): 30 category-(b) lines total (split chips, AnimatedCounter SSR 50,000+, inline link punctuation, Q9 hidden Terms of Use, designer-note snippets, forbidden asset-slot line); 0 real missing copy lines
+§4 Build: exit 0 (52/52 static pages)
+§4 Routes: 47/47 sitemap URLs HTTP 200, h1=1 on all 47
+§4 Redirects: 9/9 old /case-studies/<slug> -> HTTP 308 /portfolio/social-media-marketing#<slug>
+§4 Internal link crawl: 46 unique internal links crawled, 0 broken
+§4 Built HTML markers: OK no markers in build
+§5 Lenis: npm ls lenis -> (empty); 0 grep hits in src/ and package.json
+§6 Lighthouse Desktop:
+  / -> Performance: 100 | Accessibility: 100
+  /services/meta-ads-for-clinics -> Performance: 100 | Accessibility: 100
+  /portfolio/social-media-marketing -> Performance: 100 | Accessibility: 100
+  /case-studies/kj-therapy-robotic-rehabilitation -> Performance: 100 | Accessibility: 100
+§6 Runtime browser QA (Chrome headless):
+  Reduced-motion /: {"playingVideos":0,"h1Visible":"1"}
+  Overflow (25 route x viewport: 375/390/768/1280/1440): OK: 0 horizontal overflows
+  Console errors: OK: 0 console errors
+  Failed HTTP >=400 requests: OK: 0 failed requests
+§7 Content:
+  scripts/check-data.mjs: OK: check-data passed (16 cases, all disclaimers verbatim, anonymity intact)
+  Burn Road / Trivex grep: OK: no Burn Road / Trivex
+  Video sizes: 133M public/videos/work (largest brand folder 10M, 0 clips > 4MB)
+v2 read-only check: OK: v2 completely untouched
+```
+
+## Final Summary (09 §9)
+- Phase 0 Baseline: ✔ (`52e464c`)
+- Phase 1 Remove Lenis (R2): ✔ (`95c2390`)
+- Phase 2 Brand Colour, No Black (R3): ✔ (`e8dfc22`)
+- Phase 3 Glassmorphism Cards (R4): ✔ (`4754473`)
+- Phase 4 Copy 1:1 (R1): ✔ (`af44e4f`, `3a00e63`, `358dc00`)
+- Phase 5 Assets, Videos, Logos, 16 Case Studies (R5): ✔ (`76b43f2`)
+- Phase 6 IA, Portfolio Routes, Redirects, SEO: ✔ (`6868308`)
+- Phase 7 Full QA, Screenshots, Lighthouse, Polish: ✔
+- New `08-OPEN-QUESTIONS.md` entries added: **Q20** (Primary button WCAG AA contrast `#0A7B88` with `#FFFFFF` text, ~5.10:1).
+- Not done: Nothing skipped; repo not pushed or deployed per instructions.
