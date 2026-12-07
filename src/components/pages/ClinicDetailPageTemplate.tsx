@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import type { ClinicSpecialtyData } from "@/data/clinics-data";
 import { CLINIC_SPECIALTY_LIST } from "@/data/clinics-data";
-import { PORTFOLIO_CASES } from "@/data/site-data";
+import { CASE_STUDIES } from "@/data/case-studies-data";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +32,7 @@ export function ClinicDetailPageTemplate({
 }) {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
-  const relatedCases = PORTFOLIO_CASES.filter((cs) =>
+  const relatedCases = CASE_STUDIES.filter((cs) =>
     data.relatedCaseSlugs.includes(cs.slug)
   );
   const siblingClinics = CLINIC_SPECIALTY_LIST.filter(
@@ -294,40 +294,48 @@ export function ClinicDetailPageTemplate({
               </div>
               <Link
                 href="/case-studies"
-                className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#07A3B1] hover:text-[#1D323A]"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 hover:text-[#1D323A]"
               >
-                <span>All 9 case studies</span>
+                <span>All 16 case studies</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
 
             <div className="mt-10 grid gap-8 sm:grid-cols-3">
-              {relatedCases.map((cs) => (
-                <Link
-                  key={cs.slug}
-                  href={`/case-studies/${cs.slug}`}
-                  className="group flex flex-col border-b border-[#D9E2E0] pb-6 transition-colors hover:border-[#07A3B1]"
-                >
-                  <div className="mb-3 flex items-center justify-between text-xs">
-                    <span className="rounded-[4px] border border-[#D4E4E1] bg-white px-2.5 py-0.5 font-mono-tech text-[#07A3B1]">
-                      {cs.segment}
-                    </span>
-                  </div>
-                  <div className="aspect-[16/10] overflow-hidden rounded-xl bg-[#E9F2F0]">
-                    <img
-                      src={cs.image}
-                      alt={cs.clinicName}
-                      className="h-full w-full object-cover object-[center_18%] transition-transform duration-600 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <h3 className="font-heading mt-4 text-xl font-normal text-[#1D323A] group-hover:text-[#07A3B1]">
-                    {cs.clinicName}
-                  </h3>
-                  <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[#5C7278]">
-                    {cs.goal}
-                  </p>
-                </Link>
-              ))}
+              {relatedCases.map((cs) => {
+                const imgSrc =
+                  cs.named && cs.media?.images?.[0]
+                    ? cs.media.images[0]
+                    : cs.named && cs.media?.videos?.[0]?.poster
+                      ? cs.media.videos[0].poster
+                      : cs.neutralImage ?? "/images/clinics/specialist-clinic.jpg";
+                const imgAlt = cs.named
+                  ? `${cs.brand ?? cs.title} healthcare case study`
+                  : cs.neutralAlt ?? "Singapore medical clinic environment";
+                return (
+                  <Link
+                    key={cs.slug}
+                    href={`/case-studies/${cs.slug}`}
+                    className="group flex flex-col border-b border-[#D9E2E0] pb-6 transition-colors hover:border-[#07A3B1]"
+                  >
+                    <div className="mb-3 flex items-center justify-between text-xs">
+                      <span className="rounded-[4px] border border-[#D4E4E1] bg-white px-2.5 py-0.5 font-mono-tech text-teal-700">
+                        {cs.industry}
+                      </span>
+                    </div>
+                    <div className="aspect-[16/10] overflow-hidden rounded-xl bg-[#E9F2F0]">
+                      <img
+                        src={imgSrc}
+                        alt={imgAlt}
+                        className="h-full w-full object-cover object-center transition-transform duration-600 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <h3 className="font-heading mt-4 text-lg font-normal leading-snug text-[#1D323A] group-hover:text-teal-700">
+                      {cs.title}
+                    </h3>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>

@@ -18,6 +18,7 @@ import type {
   ServiceExtraSection,
 } from "@/data/services/types";
 import { SITE_META, VERIFIED_CLIENTS } from "@/data/site-data";
+import { PORTFOLIO_VIDEOS, PORTFOLIO_WEBSITES } from "@/data/portfolio-data";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { PatientDiscoveryMap } from "@/components/shared/PatientDiscoveryMap";
 import { cn } from "@/lib/utils";
@@ -1135,6 +1136,101 @@ export function ServiceDetailPageTemplate({
       {extraAfter("performance").map((sec) => (
         <ExtraSectionBand key={sec.heading} sec={sec} />
       ))}
+
+      {/* BAND 6.5 — SELECTED PORTFOLIO STRIP (07 §6: real Drive clips / website screenshots) */}
+      <section
+        data-nav-theme="light"
+        className="bg-grad-ice border-t border-[#D9E2E0] py-16 sm:py-24"
+      >
+        <div className="xweather-container">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <XweatherLabel>Our Portfolio</XweatherLabel>
+              <h2 className="font-heading mt-3 text-2xl font-light tracking-[-0.03em] text-[#1D323A] sm:text-3xl">
+                {data.slug === "medical-clinic-healthcare-website-design"
+                  ? "Healthcare Websites We Have Built"
+                  : "Real Campaigns Across Healthcare Brands"}
+              </h2>
+            </div>
+            <Link
+              href={
+                data.slug === "medical-clinic-healthcare-website-design"
+                  ? "/portfolio/web-design-development"
+                  : "/portfolio/social-media-marketing"
+              }
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 hover:text-[#1D323A]"
+            >
+              <span>View Our Portfolio ↗</span>
+            </Link>
+          </div>
+
+          {data.slug === "medical-clinic-healthcare-website-design" ? (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {PORTFOLIO_WEBSITES.slice(0, 4).map((site) => (
+                <Link
+                  key={site.id}
+                  href={site.href ?? "/portfolio/web-design-development"}
+                  className="glass-card glass-card--interactive group flex h-full flex-col overflow-hidden p-4"
+                >
+                  <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-ice">
+                    <img
+                      src={site.image}
+                      alt={`${site.brand} — ${site.category}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <p className="mt-3 font-mono-tech text-[11px] text-teal-700">
+                    {site.category}
+                  </p>
+                  <p className="font-heading mt-0.5 text-base font-medium text-[#1D323A]">
+                    {site.brand}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {(data.slug === "healthcare-pharmaceutical-brand-marketing"
+                ? ["crystal-tomato", "linerase", "visiopro", "eu-yan-sang"]
+                : ["ezra-clinic", "cove-ortho", "elevate-dental", "arte"]
+              )
+                .map((slug) =>
+                  PORTFOLIO_VIDEOS.find((v) => v.brandSlug === slug)
+                )
+                .filter((v): v is NonNullable<typeof v> => Boolean(v))
+                .map((clip) => (
+                  <div
+                    key={clip.id}
+                    className="glass-card flex h-full flex-col overflow-hidden p-3.5"
+                  >
+                    <div className="aspect-[9/14] overflow-hidden rounded-2xl bg-teal-950">
+                      <video
+                        src={clip.src}
+                        poster={clip.poster}
+                        muted
+                        playsInline
+                        loop
+                        controls
+                        preload="none"
+                        aria-label={`${clip.brand} — ${clip.contentType}`}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-2 px-1">
+                      <p className="font-heading text-base font-medium text-[#1D323A]">
+                        {clip.brand}
+                      </p>
+                      <span className="glass-chip px-2.5 py-0.5 text-[11px] font-medium text-teal-800">
+                        {clip.contentType}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+            </div>
+          )}
+        </div>
+      </section>
 
       {/* BAND 7 — FAQ */}
       <section

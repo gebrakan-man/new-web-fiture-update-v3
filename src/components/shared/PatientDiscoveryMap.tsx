@@ -241,6 +241,11 @@ export function PatientDiscoveryMap({
   const isSquare = variant === "square";
   const centerX = 50;
   const centerY = isSquare ? 55 : 53;
+  const fallbackHubImage = isSquare
+    ? "/images/brand/platform-hub-square.webp"
+    : "/images/brand/platform-hub-wide.webp";
+  const fallbackHubAlt =
+    "Fiture Health connected to Google, Google Maps, ChatGPT, Gemini, Perplexity, Copilot, Instagram, Facebook, TikTok, YouTube, Google Ads, Meta Ads, clinic website and WhatsApp";
 
   useEffect(() => {
     const scope = containerRef.current;
@@ -400,12 +405,30 @@ export function PatientDiscoveryMap({
           </h3>
         </div>
 
+        {/* Reduced-motion and no-JS static client artwork fallback (07 §5) */}
+        <noscript>
+          <div className="mt-8 overflow-hidden rounded-2xl">
+            <img
+              src={fallbackHubImage}
+              alt={fallbackHubAlt}
+              className="mx-auto h-auto w-full max-w-4xl object-contain"
+            />
+          </div>
+        </noscript>
+        <div className="mt-8 hidden overflow-hidden rounded-2xl motion-reduce:block">
+          <img
+            src={fallbackHubImage}
+            alt={fallbackHubAlt}
+            className="mx-auto h-auto w-full max-w-4xl object-contain"
+          />
+        </div>
+
         {/* ============================================================
          * DESKTOP & IPAD RADIAL GRAPH (md+) — Exact Wide / Square Map
          * ============================================================ */}
         <div
           className={cn(
-            "relative mx-auto mt-8 hidden w-full md:block",
+            "relative mx-auto mt-8 hidden w-full md:block motion-reduce:hidden",
             isSquare
               ? "aspect-[1/0.94] max-w-[720px]"
               : "aspect-[16/9] max-w-[1060px] lg:aspect-[16/8.4]"

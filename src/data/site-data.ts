@@ -90,7 +90,9 @@ export interface PortfolioCase {
   segment: string;
   filterKey: "aesthetic" | "specialist" | "medical-group";
   image: string;
+  logo?: string;
   goal: string;
+  scopeOfWork: string;
   delivered: string[];
   contextNote: string;
   officialUrl: string;
@@ -164,43 +166,38 @@ export const SITE_META = {
   officialSiteUrl: "https://fiturehealth.com/",
 };
 
+// Exact 30 client logos from Drive BrandGuide/Material.../Logo/ (07-ASSETS-MANIFEST.md §4)
 export const VERIFIED_CLIENTS: ClientBrand[] = [
-  {
-    name: "EZRA Clinic",
-    logo: "/images/clients/ezra.png",
-    specialty: "Women's Health Clinic",
-    heightClass: "h-[22px]",
-  },
-  {
-    name: "Sozo Aesthetic Clinic",
-    logo: "/images/clients/sozo.png",
-    specialty: "Medical Aesthetics",
-    heightClass: "h-[28px]",
-  },
-  {
-    name: "Astria Aesthetic",
-    logo: "/images/clients/astria.png",
-    specialty: "Aesthetic Dermatology",
-    heightClass: "h-[22px]",
-  },
-  {
-    name: "Papilla",
-    logo: "/images/clients/papilla.png",
-    specialty: "Hair & Scalp Care Centre",
-    heightClass: "h-[26px]",
-  },
-  {
-    name: "The Skincare Clinic",
-    logo: "/images/clients/skincareclinic.png",
-    specialty: "Skin & Aesthetic Clinic",
-    heightClass: "h-[34px]",
-  },
-  {
-    name: "Redefine Perfection",
-    logo: "/images/clients/redefine.png",
-    specialty: "TCM Aesthetics",
-    heightClass: "h-[18px]",
-  },
+  { name: "Chiropractic First", logo: "/images/logos/chiropractic-first.png", specialty: "Chiropractic", heightClass: "h-[28px]" },
+  { name: "The Skincare Clinic", logo: "/images/logos/the-skincare-clinic.png", specialty: "Skin & Aesthetic Clinic", heightClass: "h-[32px]" },
+  { name: "Illumia Face", logo: "/images/logos/illumia-face.png", specialty: "Medical Aesthetics", heightClass: "h-[26px]" },
+  { name: "Illumia Medical", logo: "/images/logos/illumia-medical.png", specialty: "Medical Aesthetics", heightClass: "h-[26px]" },
+  { name: "Picasso Plastic Surgery", logo: "/images/logos/picasso-plastic-surgery.png", specialty: "Plastic Surgery", heightClass: "h-[28px]" },
+  { name: "BetterLife", logo: "/images/logos/betterlife.png", specialty: "Mental Health Group", heightClass: "h-[28px]" },
+  { name: "Eu Yan Sang TCM", logo: "/images/logos/eu-yan-sang-tcm.png", specialty: "TCM Healthcare", heightClass: "h-[30px]" },
+  { name: "MSDermatology", logo: "/images/logos/msdermatology.png", specialty: "Dermatology", heightClass: "h-[28px]" },
+  { name: "Ashford Dental Centre", logo: "/images/logos/ashford-dental-centre.png", specialty: "Dental Clinic", heightClass: "h-[28px]" },
+  { name: "EZRA Clinic", logo: "/images/logos/ezra-clinic.png", specialty: "Women's Health Clinic", heightClass: "h-[26px]" },
+  { name: "Sozo Aesthetic Clinic", logo: "/images/logos/sozo-aesthetic.png", specialty: "Medical Aesthetics", heightClass: "h-[28px]" },
+  { name: "Dr Wong BB", logo: "/images/logos/dr-wong-bb.png", specialty: "Specialist Clinic", heightClass: "h-[28px]" },
+  { name: "Astria Aesthetic", logo: "/images/logos/astria-aesthetic.png", specialty: "Aesthetic Clinic", heightClass: "h-[26px]" },
+  { name: "Redefine Perfection", logo: "/images/logos/redefine-perfection.png", specialty: "TCM Aesthetics", heightClass: "h-[24px]" },
+  { name: "Illumia Therapeutics", logo: "/images/logos/illumia-therapeutics.png", specialty: "Therapeutics", heightClass: "h-[26px]" },
+  { name: "Papilla", logo: "/images/logos/papilla.png", specialty: "Hair & Scalp Care", heightClass: "h-[28px]" },
+  { name: "Common TCM", logo: "/images/logos/common-tcm.png", specialty: "TCM Clinic", heightClass: "h-[28px]" },
+  { name: "One Wellness Medical", logo: "/images/logos/one-wellness-medical.png", specialty: "Medical Group", heightClass: "h-[28px]" },
+  { name: "DermAlly", logo: "/images/logos/dermally.png", specialty: "Specialist Skin Clinic", heightClass: "h-[26px]" },
+  { name: "The Green Onion", logo: "/images/logos/the-green-onion.png", specialty: "Healthcare Brand", heightClass: "h-[28px]" },
+  { name: "EGA Clinic", logo: "/images/logos/ega-clinic.png", specialty: "Medical Clinic", heightClass: "h-[28px]" },
+  { name: "Healing Hands Chiropractic", logo: "/images/logos/healing-hands-chiro.png", specialty: "Chiropractic", heightClass: "h-[28px]" },
+  { name: "Transcend Physiotherapy", logo: "/images/logos/transcend-physiotherapy.png", specialty: "Physiotherapy", heightClass: "h-[28px]" },
+  { name: "A&G", logo: "/images/logos/a-and-g.png", specialty: "Healthcare Brand", heightClass: "h-[26px]" },
+  { name: "Amazing Hearing", logo: "/images/logos/amazing-hearing.png", specialty: "Audiology", heightClass: "h-[28px]" },
+  { name: "Ascend Eye Clinic", logo: "/images/logos/ascend-eye-clinic.png", specialty: "Eye Clinic", heightClass: "h-[28px]" },
+  { name: "BMJ Physiotherapy", logo: "/images/logos/bmj-physiotherapy.png", specialty: "Physiotherapy", heightClass: "h-[28px]" },
+  { name: "BR Aesthetic", logo: "/images/logos/br-aesthetic.png", specialty: "Aesthetic Clinic", heightClass: "h-[28px]" },
+  { name: "CG210", logo: "/images/logos/cg210.png", specialty: "Healthcare Brand", heightClass: "h-[26px]" },
+  { name: "Oligio", logo: "/images/logos/oligio.png", specialty: "Medical Aesthetics Brand", heightClass: "h-[26px]" },
 ];
 
 export const FEATURED_VIDEOS: FeaturedVideoItem[] = [
@@ -730,73 +727,63 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
 ];
 
+// Exact 9 brand hover cards verbatim from BrandGuide 00_Case study - Hover Text Info.pdf (07 §3 & §6)
 export const PORTFOLIO_CASES: PortfolioCase[] = [
-  {
-    id: "ezra-clinic",
-    slug: "ezra-clinic",
-    clinicName: "EZRA Clinic",
-    segment: "Women's Health Clinic",
-    filterKey: "specialist",
-    image: "/images/portfolio/ezra-full.jpg",
-    goal: "Establish leadership in all aspects of women's health clinic services and raise the visibility of rarely discussed women's health topics.",
-    delivered: [
-      "Clinic Social Media Marketing",
-      "KOL Engagement",
-      "Profile Optimisation",
-    ],
-    contextNote:
-      "Includes the #EzraConversations series with Medical Director Dr Michelle Chia addressing real patient questions under Singapore HCSA standards.",
-    officialUrl: "https://fiturehealth.com/ezraclinic/",
-  },
-  {
-    id: "illumia-medical",
-    slug: "illumia-medical",
-    clinicName: "Illumia Medical",
-    segment: "Medical Aesthetics Clinic",
-    filterKey: "aesthetic",
-    image: "/images/portfolio/illumia-full.jpg",
-    goal: "Revamp online social media branding to reflect a more professional medical image, enhance patient trust and confidence, and drive patient bookings.",
-    delivered: [
-      "Clinic Social Media Marketing",
-      "Creative Production",
-      "Meta Ads for Clinics",
-    ],
-    contextNote:
-      "Repositioned clinic feed around clean medical typography and procedure clarity.",
-    officialUrl: "https://fiturehealth.com/illumiamedical/",
-  },
-  {
-    id: "dermally",
-    slug: "dermally",
-    clinicName: "DermAlly",
-    segment: "Specialist Skin Clinic",
-    filterKey: "medical-group",
-    image: "/images/portfolio/dermally-full.jpg",
-    goal: "Build a strong online presence to effectively reach various regions in Singapore, with a focus on central and eastern clinics.",
-    delivered: [
-      "Clinic Social Media Marketing",
-      "Medical Website & Landing Pages",
-      "Google Ads for Clinics",
-    ],
-    contextNote:
-      "Paired specialist doctor Q&A videos on eczema and skin screening with regional search capture.",
-    officialUrl: "https://fiturehealth.com/dermally/",
-  },
   {
     id: "papilla",
     slug: "papilla",
     clinicName: "Papilla",
     segment: "Hair & Scalp Care Centre",
     filterKey: "aesthetic",
-    image: "/images/portfolio/papilia-full.jpg",
-    goal: "Position the practice as an innovative hair care centre and introduce Salmon PDRN hair growth treatment in Singapore.",
+    image: "/images/portfolio/cases/papilla.webp",
+    logo: "/images/logos/papilla.png",
+    goal: "I want to be known as an innovative hair care center and the first to offer Salmon PDRN hair growth treatment.",
+    scopeOfWork: "Medical Social Media Marketing & Management | Viral Campaign",
     delivered: [
-      "Clinic Social Media Marketing",
-      "Creative Production & Launch",
+      "Medical Social Media Marketing & Management",
+      "Viral Campaign",
+    ],
+    contextNote: "Medical Social Media Marketing & Management | Viral Campaign",
+    officialUrl: "https://fiturehealth.com/papilia/",
+  },
+  {
+    id: "ezra-clinic",
+    slug: "ezra-clinic",
+    clinicName: "EZRA Clinic",
+    segment: "Women's Health Clinic",
+    filterKey: "specialist",
+    image: "/images/portfolio/cases/ezra-clinic.webp",
+    logo: "/images/logos/ezra-clinic.png",
+    goal: "Establish leadership in all aspects of women's health clinic services and raise the visibility of rarely discussed women's health topics.",
+    scopeOfWork:
+      "Medical Social Media Marketing & Management | KOL Engagement | Profile Optimisation",
+    delivered: [
+      "Medical Social Media Marketing & Management",
+      "KOL Engagement",
+      "Profile Optimisation",
     ],
     contextNote:
-      "Translated treatment science into clear visual breakdowns for social discovery.",
-    officialUrl: "https://fiturehealth.com/papilia/",
+      "Medical Social Media Marketing & Management | KOL Engagement | Profile Optimisation",
+    officialUrl: "https://fiturehealth.com/ezraclinic/",
+  },
+  {
+    id: "betterlife-clinic",
+    slug: "betterlife-clinic",
+    clinicName: "BetterLife",
+    segment: "Mental Health Clinic Group",
+    filterKey: "specialist",
+    image: "/images/portfolio/cases/betterlife-clinic.webp",
+    logo: "/images/logos/betterlife.png",
+    goal: "Build an online mental health community, enhance the clinic group's brand, and highlight the diverse expertise of each mental health professional within the group.",
+    scopeOfWork:
+      "Medical Social Media Marketing & Management | Profile Optimisation",
+    delivered: [
+      "Medical Social Media Marketing & Management",
+      "Profile Optimisation",
+    ],
+    contextNote:
+      "Medical Social Media Marketing & Management | Profile Optimisation",
+    officialUrl: "https://fiturehealth.com/betterlife-2/",
   },
   {
     id: "redefine-perfection",
@@ -804,15 +791,18 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     clinicName: "Redefine Perfection",
     segment: "TCM Aesthetics Clinic",
     filterKey: "aesthetic",
-    image: "/images/portfolio/redefine-full.jpg",
-    goal: "Introduce the new concept of TCM Aesthetics in Singapore and build an efficient patient booking journey.",
+    image: "/images/portfolio/cases/redefine-perfection.webp",
+    logo: "/images/logos/redefine-perfection.png",
+    goal: "Introduce the new concept of TCM Aesthetics in Singapore and develop an efficient patient booking system.",
+    scopeOfWork:
+      "Medical Social Media Marketing & Management | KOL Engagement | Paid Advertising",
     delivered: [
-      "Clinic Social Media Marketing",
+      "Medical Social Media Marketing & Management",
       "KOL Engagement",
       "Paid Advertising",
     ],
     contextNote:
-      "Educated Singapore audiences on facial acupuncture within regulatory guidelines.",
+      "Medical Social Media Marketing & Management | KOL Engagement | Paid Advertising",
     officialUrl: "https://fiturehealth.com/redefine/",
   },
   {
@@ -821,31 +811,56 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     clinicName: "The Skincare Clinic",
     segment: "Skin & Aesthetic Clinic",
     filterKey: "aesthetic",
-    image: "/images/portfolio/tsc-full.jpg",
-    goal: "Differentiate and stand out among competing skin clinics inside the same medical building through distinct online branding.",
+    image: "/images/portfolio/cases/the-skincare-clinic.webp",
+    logo: "/images/logos/the-skincare-clinic.png",
+    goal: "Differentiate and stand out among other skin clinics in the same medical building with strong online branding.",
+    scopeOfWork: "Medical Social Media Marketing & Management | Medical SEM",
     delivered: [
-      "Clinic Social Media Marketing",
-      "Google Ads for Clinics",
+      "Medical Social Media Marketing & Management",
+      "Medical SEM",
     ],
-    contextNote:
-      "Doctor-to-camera family & dermatology Q&A reels paired with search intent capture.",
+    contextNote: "Medical Social Media Marketing & Management | Medical SEM",
     officialUrl: "https://fiturehealth.com/tsc/",
   },
   {
-    id: "betterlife-clinic",
-    slug: "betterlife-clinic",
-    clinicName: "BetterLife Clinic",
-    segment: "Mental Health Clinic Group",
-    filterKey: "specialist",
-    image: "/images/portfolio/betterlife-full.jpg",
-    goal: "Build an approachable online mental health community, strengthen the group brand, and spotlight each clinician's expertise.",
+    id: "illumia-medical",
+    slug: "illumia-medical",
+    clinicName: "Illumia Medical",
+    segment: "Medical Aesthetics Clinic",
+    filterKey: "aesthetic",
+    image: "/images/portfolio/cases/illumia-medical.webp",
+    logo: "/images/logos/illumia-medical.png",
+    goal: "Revamp the online social media branding to reflect a more professional medical image, enhance patient trust and confidence, and drive an increase in patient bookings.",
+    scopeOfWork:
+      "Medical Social Media Marketing & Management | Viral Campaign | Paid Advertising",
     delivered: [
-      "Clinic Social Media Marketing",
-      "Google Business Profile Optimisation",
+      "Medical Social Media Marketing & Management",
+      "Viral Campaign",
+      "Paid Advertising",
     ],
     contextNote:
-      "Featured specialist psychiatrists and therapists discussing accessible everyday mental health themes.",
-    officialUrl: "https://fiturehealth.com/betterlife-2/",
+      "Medical Social Media Marketing & Management | Viral Campaign | Paid Advertising",
+    officialUrl: "https://fiturehealth.com/illumiamedical/",
+  },
+  {
+    id: "dermally",
+    slug: "dermally",
+    clinicName: "DermAlly",
+    segment: "Specialist Skin Clinic",
+    filterKey: "medical-group",
+    image: "/images/portfolio/cases/dermally.webp",
+    logo: "/images/logos/dermally.png",
+    goal: "Build a strong online presence to effectively reach various regions in Singapore, with a focus on our central and eastern clinics.",
+    scopeOfWork:
+      "Medical Social Media Marketing & Management | Optimised Landing Page | Medical SEM",
+    delivered: [
+      "Medical Social Media Marketing & Management",
+      "Optimised Landing Page",
+      "Medical SEM",
+    ],
+    contextNote:
+      "Medical Social Media Marketing & Management | Optimised Landing Page | Medical SEM",
+    officialUrl: "https://fiturehealth.com/dermally/",
   },
   {
     id: "stem-cell-first",
@@ -853,14 +868,16 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     clinicName: "Stem Cell First",
     segment: "Regional Regenerative Clinic",
     filterKey: "medical-group",
-    image: "/images/portfolio/stemcell-full.jpg",
-    goal: "Establish regional leadership in regenerative medicine while reaching prospective patients across Malaysia, Singapore, and Indonesia.",
+    image: "/images/portfolio/cases/stem-cell-first.webp",
+    goal: "As a premium stem cell clinic, our goal is to become the leading stem cell provider in Malaysia while attracting patients from neighboring countries such as Singapore and Indonesia.",
+    scopeOfWork:
+      "Medical Social Media Marketing & Management | Paid Advertising & Media Planning",
     delivered: [
-      "Clinic Social Media Marketing",
+      "Medical Social Media Marketing & Management",
       "Paid Advertising & Media Planning",
     ],
     contextNote:
-      "Cross-border healthcare messaging engineered for multilingual regional patient audiences.",
+      "Medical Social Media Marketing & Management | Paid Advertising & Media Planning",
     officialUrl: "https://fiturehealth.com/stemcell/",
   },
   {
@@ -869,16 +886,19 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     clinicName: "MSDermatology",
     segment: "Specialist Dermatology & Surgery",
     filterKey: "specialist",
-    image: "/images/portfolio/msd-full.jpg",
-    goal: "Strengthen GP referral networks and pharmaceutical collaborations around Mohs Micrographic Surgery in Singapore.",
+    image: "/images/portfolio/cases/msdermatology.webp",
+    logo: "/images/logos/msdermatology.png",
+    goal: "As one of the few Dermatologists in Singapore who performs Mohs Micrographic Surgery. I would like to strengthen my network of GP referrals and partnerships with pharmaceutical companies.",
+    scopeOfWork:
+      "Medical Social Media Marketing & Management | Medical SEO & SEM | Partnership Facilitation | Optimised Landing Page",
     delivered: [
-      "Clinic Social Media Marketing",
-      "Medical SEO, GEO & AEO",
-      "Doctor Collaborations",
-      "Medical Landing Pages",
+      "Medical Social Media Marketing & Management",
+      "Medical SEO & SEM",
+      "Partnership Facilitation",
+      "Optimised Landing Page",
     ],
     contextNote:
-      "Combined specialist clinical positioning with co-hosted medical industry engagements.",
+      "Medical Social Media Marketing & Management | Medical SEO & SEM | Partnership Facilitation | Optimised Landing Page",
     officialUrl: "https://fiturehealth.com/msdermatology/",
   },
 ];

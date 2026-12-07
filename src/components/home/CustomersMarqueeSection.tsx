@@ -24,18 +24,21 @@ export function CustomersMarqueeSection() {
           </p>
         </div>
 
-        <div className="marquee-mask mt-10 overflow-hidden">
-          <div className="marquee-track items-center gap-12 sm:gap-16">
+        <div className="marquee-mask mt-10 overflow-hidden motion-reduce:overflow-visible">
+          <div className="marquee-track items-center gap-12 sm:gap-16 motion-reduce:grid motion-reduce:w-full motion-reduce:animate-none motion-reduce:grid-cols-3 motion-reduce:gap-6 sm:motion-reduce:grid-cols-5 lg:motion-reduce:grid-cols-6">
             {repeatedClients.map((client, idx) => (
               <div
                 key={`${client.name}-${idx}`}
                 title={client.name}
-                className="flex shrink-0 items-center justify-center px-2 opacity-60 transition-all duration-300 hover:opacity-100"
+                className={`group flex shrink-0 items-center justify-center px-2 opacity-60 transition-all duration-300 hover:opacity-100 ${
+                  idx >= VERIFIED_CLIENTS.length ? "motion-reduce:hidden" : ""
+                }`}
               >
                 <img
                   src={client.logo}
                   alt={client.name}
-                  className={`${client.heightClass} w-auto max-w-[140px] object-contain`}
+                  loading="lazy"
+                  className={`${client.heightClass} w-auto max-w-[140px] object-contain grayscale contrast-125 transition-all duration-300 group-hover:grayscale-0 group-hover:contrast-100`}
                 />
               </div>
             ))}

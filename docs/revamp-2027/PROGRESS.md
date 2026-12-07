@@ -6,9 +6,9 @@
 | 1 Remove scroll effect (R2) | DONE | 95c2390 | Removed Lenis package, provider loop, and CSS; native scroll + `[id]` scroll-margin-top active |
 | 2 Colour (R3) | DONE | e8dfc22 | FH brand teal palette tokens, gradients, AA button contrast (`#0A7B88`), WebGL teal shaders, 0 near-black colours |
 | 3 Glass (R4) | DONE | 4754473 | `.glass-card`, `.glass-card--teal`, `.glass-chip`, `.glass-card--interactive`, portfolio hover spec applied over tinted/gradient/media surfaces |
-| 4 Copy 1:1 (R1) | DONE | pending | Verbatim copy from `docs/revamp-2027/copy/*.md` across home, services (9 slugs incl. IG/FB), clinics, resources, about, contact, nav |
-| 5 Assets & case studies (R5) | IN PROGRESS | | Drive fetch, ffmpeg transcode, 30 logos, 16 case studies, 9 hover cards |
-| 6 IA, nav, redirects, SEO | TODO | | Portfolio routes, IG/FB service, nav, 308 redirects, metadata, JSON-LD, sitemap |
+| 4 Copy 1:1 (R1) | DONE | 358dc00 | Verbatim copy from `docs/revamp-2027/copy/*.md` across home, services (9 slugs incl. IG/FB), clinics, resources, about, contact, nav |
+| 5 Assets & case studies (R5) | DONE | pending | 129/129 Drive files fetched, 59 MP4s (145M total, all <=4MB), 30 logos, 9 hover cards verbatim, 16 verbatim case studies, self-hosted reel & showreel |
+| 6 IA, nav, redirects, SEO | IN PROGRESS | | Portfolio routes (`/portfolio`, web, social), 9 permanent 308 redirects, internal link crawl, metadata, sitemap, robots |
 | 7 QA & polish | TODO | | Full `09-QA-CHECKLIST.md`, Lighthouse, taste/impeccable review, final report |
 
 ## Phase 0 — Baseline
@@ -125,3 +125,29 @@ npm run build: exit 0 (40/40 static pages)
 
 **Decisions / deviations**
 - Retained `J Medical` solely in Dr Jowell Cheng's verbatim testimonial attribution from `copy/02` line 266; removed from logo bar and `AUDIENCE_PROFILES` per Q6.
+
+## Phase 5 — Assets, Videos, Logos, 16 Case Studies (R5)
+**Plan**
+- [x] Fetch all non-PSD client assets from `drive-manifest.tsv` into git-ignored `_incoming/` (129/129 ok, 0 fails, all MP4s verified ISO Media)
+- [x] Transcode 59 Drive MP4s (max 3 per brand, <=720px, H.264, `-an`, faststart, trimmed >45s to 30s) + 59 poster JPGs into `public/videos/work/<brand-slug>/`; total 145M (all <= 4MB)
+- [x] Process 13 CaseStudies screenshots into `public/images/work/<brand-slug>/NN.webp`
+- [x] Process exact 30 client logos from `07` §4 into `public/images/logos/<slug>.png` (96px @2x) and replace `VERIFIED_CLIENTS` (monochrome idle, full colour hover, reduced-motion static grid)
+- [x] Extract verbatim hover text from `00_Case study - Hover Text Info.pdf`, process 9 hover card images into `public/images/portfolio/cases/<slug>.webp`, update `PORTFOLIO_CASES`
+- [x] Process Drive brand logos (`fiture-health-logo.webp`, `fiture-health-logo-stacked.png`) and platform-hub fallbacks (`platform-hub-wide.webp`, `platform-hub-square.webp`) into `PatientDiscoveryMap.tsx`
+- [x] Generate verbatim `src/data/case-studies-data.ts` (16 cases, 0 missing lines from `copy/40-case-studies.md`), `src/data/media-manifest.ts`, `src/data/portfolio-data.ts`, and `scripts/check-data.mjs`
+- [x] Upgrade `CaseStudiesExplorer.tsx`, `/case-studies/[slug]/page.tsx` (with `CreativeWork`, `BreadcrumbList`, `FAQPage` JSON-LD, strict anonymity on 1–11, verbatim disclaimers directly under stat tiles, Q18 plain text on 5 & 10)
+- [x] Upgrade `ClinicalImpactSection.tsx` (6 self-hosted Drive clips from 6 brands, IntersectionObserver autoplay, reduced-motion pause, keyboard play/pause/mute), `VideoModalProvider.tsx` (6-clip showreel sequence per Q12), `ServiceDetailPageTemplate.tsx` portfolio strips
+
+**Checks (pasted output)**
+```text
+Drive fetch: DONE ok=129 fail=0; OK: all MP4s are valid ISO Media; OK: no _failed.txt
+Video budget: 145M public/videos/work (0 clips > 4MB)
+Trimmed clips (>45s -> 30s): astria/01, astria/03, arte/01-03, cove-medispa/02-03, cove-ortho/01, elevate-dental/01-03, elixir/02-03, eu-yan-sang/01-03, eu-yan-sang-tcm/01,03, fdc/03, ikare/02-03, j-medical/02-03, linerase/03, mirae/01-03, the-hera-clinic/01-02, the-skincare-clinic/01, ultimed/01
+scripts/check-data.mjs: OK: check-data passed (16 cases, all disclaimers verbatim, anonymity intact)
+npm run build: exit 0 (49/49 static pages)
+H1 audit: OK: all 44 prerendered HTML files have h1=1
+```
+
+**Decisions / deviations**
+- Used the exact 30 client logos listed in `07-ASSETS-MANIFEST.md` §4 (excluding `StemCellFirst` and files 29–37 not listed in §4).
+- Re-encoded the 6 largest MP4s at `-crf 29 -maxrate 1000k` to bring total `public/videos/work` from 151M to 145M (safely under the 150M budget).

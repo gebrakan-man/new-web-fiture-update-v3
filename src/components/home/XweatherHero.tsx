@@ -3,14 +3,13 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { Play } from "lucide-react";
-import { FEATURED_VIDEOS } from "@/data/site-data";
 import { HOME_HERO } from "@/data/home-data";
 import { MEDIA_ASSETS } from "@/data/assets";
 import { useVideoModal } from "@/components/providers/VideoModalProvider";
 import { TactileButton } from "@/components/ui/TactileButton";
 
 export function XweatherHero() {
-  const { openVideo } = useVideoModal();
+  const { openShowreel } = useVideoModal();
   const heroContentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -148,7 +147,7 @@ export function XweatherHero() {
 
               <button
                 type="button"
-                onClick={() => openVideo(FEATURED_VIDEOS[0])}
+                onClick={() => openShowreel(0)}
                 className="glass-chip inline-flex h-11 cursor-pointer items-center gap-2 px-4 text-sm font-medium text-teal-900 transition-colors hover:bg-white/75"
               >
                 <Play className="h-3.5 w-3.5 fill-current text-teal-700" />

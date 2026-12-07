@@ -141,7 +141,11 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
           "Reporting tracks enquiry quality, consultation bookings and priority treatment growth rather than vanity engagement alone.",
       },
     ],
-    relatedCaseSlugs: ["illumia-medical", "the-skincare-clinic", "papilla"],
+    relatedCaseSlugs: [
+      "new-aesthetic-clinic-financial-district",
+      "solo-doctor-aesthetic-clinic-brand-building",
+      "aesthetic-clinic-cost-efficient-meta-ads",
+    ],
     faqs: [
       {
         question:
@@ -268,7 +272,11 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
           "Optimised Google Business Profiles across Gleneagles, Mount Elizabeth, Farrer Park and Novena improve nearby patient findability.",
       },
     ],
-    relatedCaseSlugs: ["msdermatology", "dermally", "stem-cell-first"],
+    relatedCaseSlugs: [
+      "orthopaedic-clinic-community-awareness",
+      "kj-therapy-robotic-rehabilitation",
+      "multi-location-gp-group-google-ads",
+    ],
     faqs: [
       {
         question:
@@ -395,7 +403,11 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
           "Campaign performance is tracked by dental treatment category so budget concentrates on your highest-opportunity services.",
       },
     ],
-    relatedCaseSlugs: ["dermally", "the-skincare-clinic", "ezra-clinic"],
+    relatedCaseSlugs: [
+      "dental-clinic-brand-repositioning-lead-generation",
+      "new-aesthetic-clinic-financial-district",
+      "multi-location-gp-group-google-ads",
+    ],
     faqs: [
       {
         question:
@@ -521,7 +533,11 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
           "Clear, accessible clinical communication supports both local Singapore patients and regional medical travellers researching eye care.",
       },
     ],
-    relatedCaseSlugs: ["msdermatology", "dermally", "betterlife-clinic"],
+    relatedCaseSlugs: [
+      "new-dermatology-clinic-google-ads",
+      "independent-psychiatry-clinic-google-ads",
+      "multi-location-gp-group-google-ads",
+    ],
     faqs: [
       {
         question:
@@ -646,7 +662,11 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
           "Every page loads cleanly on mobile with clear call, WhatsApp and Google Maps navigation actions above the fold.",
       },
     ],
-    relatedCaseSlugs: ["ezra-clinic", "betterlife-clinic", "dermally"],
+    relatedCaseSlugs: [
+      "family-gp-clinic-bidadari-launch",
+      "multi-location-gp-group-google-ads",
+      "womens-health-clinic-social-media",
+    ],
     faqs: [
       {
         question:
@@ -765,7 +785,11 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
           "Editorial pacing and restrained typography maintain the stature expected of senior medical specialists.",
       },
     ],
-    relatedCaseSlugs: ["ezra-clinic", "msdermatology", "betterlife-clinic"],
+    relatedCaseSlugs: [
+      "womens-health-clinic-social-media",
+      "orthopaedic-clinic-community-awareness",
+      "independent-psychiatry-clinic-google-ads",
+    ],
     faqs: [
       {
         question: "What if I feel uncomfortable speaking on camera?",
@@ -875,7 +899,11 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
           "Integrated strategy and creative production built for multi-location medical groups serving patients across Singapore and Malaysia.",
       },
     ],
-    relatedCaseSlugs: ["dermally", "stem-cell-first", "betterlife-clinic"],
+    relatedCaseSlugs: [
+      "multi-location-gp-group-google-ads",
+      "multidisciplinary-mental-health-group",
+      "family-gp-clinic-bidadari-launch",
+    ],
     faqs: [
       {
         question: "How do you prevent multiple clinic branches from competing against each other in Google Ads?",
@@ -985,7 +1013,11 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
           "Strategists, medical writers, web developers, videographers and media buyers operate in-house under one launch timeline.",
       },
     ],
-    relatedCaseSlugs: ["redefine-perfection", "ezra-clinic", "illumia-medical"],
+    relatedCaseSlugs: [
+      "new-aesthetic-clinic-financial-district",
+      "new-dermatology-clinic-google-ads",
+      "family-gp-clinic-bidadari-launch",
+    ],
     faqs: [
       {
         question: "When should a new clinic contact Fiture Health before opening?",

@@ -5,10 +5,10 @@ import Link from "next/link";
 import { createPortal } from "react-dom";
 import { ArrowRight, ArrowUpRight, Clock, Play, X } from "lucide-react";
 import {
-  FEATURED_VIDEOS,
   RESOURCES_ARTICLES,
   type ResourceArticle,
 } from "@/data/site-data";
+import { HOMEPAGE_REEL_CLIPS } from "@/data/portfolio-data";
 import { useVideoModal } from "@/components/providers/VideoModalProvider";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { LiquidTabGroup } from "@/components/ui/LiquidTabGroup";
@@ -64,7 +64,7 @@ export function ResourcesHub() {
       : RESOURCES_ARTICLES.filter((r) => r.category === topic);
 
   const featuredStudy = RESOURCES_ARTICLES[0];
-  const featuredFilm = FEATURED_VIDEOS[1] ?? FEATURED_VIDEOS[0];
+  const featuredFilm = HOMEPAGE_REEL_CLIPS[0];
 
   return (
     <div className="bg-background pt-[var(--header-height)] text-[#1D323A]">
@@ -188,7 +188,15 @@ export function ResourcesHub() {
                   type="button"
                   variant="primary"
                   size="md"
-                  onClick={() => openVideo(featuredFilm)}
+                  onClick={() =>
+                    openVideo({
+                      title: `${featuredFilm.brand} — ${featuredFilm.contentType}`,
+                      brand: featuredFilm.brand,
+                      contentType: featuredFilm.contentType,
+                      src: featuredFilm.src,
+                      poster: featuredFilm.poster,
+                    })
+                  }
                 >
                   Watch client film
                 </TactileButton>
@@ -198,12 +206,20 @@ export function ResourcesHub() {
             <div className="lg:col-span-8">
               <button
                 type="button"
-                onClick={() => openVideo(featuredFilm)}
+                onClick={() =>
+                  openVideo({
+                    title: `${featuredFilm.brand} — ${featuredFilm.contentType}`,
+                    brand: featuredFilm.brand,
+                    contentType: featuredFilm.contentType,
+                    src: featuredFilm.src,
+                    poster: featuredFilm.poster,
+                  })
+                }
                 className="group relative block w-full cursor-pointer overflow-hidden rounded-xl bg-[#E9F2F0] text-left"
               >
                 <img
                   src={featuredFilm.poster}
-                  alt={featuredFilm.filmTitle}
+                  alt={`${featuredFilm.brand} — ${featuredFilm.contentType}`}
                   className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-teal-950/80 via-teal-950/15 to-transparent" />
@@ -212,11 +228,10 @@ export function ResourcesHub() {
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <p className="font-mono-tech text-xs text-[#8FD6C6]">
-                    {featuredFilm.client} · {featuredFilm.specialty} ·{" "}
-                    {featuredFilm.duration}
+                    {featuredFilm.contentType} · {featuredFilm.specialty}
                   </p>
                   <p className="font-heading mt-1 text-xl font-normal text-white sm:text-2xl">
-                    {featuredFilm.filmTitle}
+                    {featuredFilm.brand}
                   </p>
                 </div>
               </button>

@@ -160,29 +160,30 @@ export function InsightsSection() {
                 <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-3xl bg-ice transition-shadow duration-300 ease-out group-hover:shadow-[0_24px_48px_-24px_rgba(7,72,82,0.28)]">
                   <img
                     src={cs.image}
-                    alt={cs.clinicName}
-                    className="h-full w-full object-cover object-[center_18%] transition-transform duration-600 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.03]"
+                    alt={`${cs.clinicName} — ${cs.segment}`}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
-                  <div className="portfolio-hover-overlay pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <div className="portfolio-hover-plate pointer-events-none absolute inset-x-3 bottom-3 translate-y-2 rounded-2xl p-3.5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                    <p className="text-xs font-medium text-mint-cta">
-                      {cs.segment}
-                    </p>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white">
-                      {cs.goal}
-                    </p>
+                  <div className="portfolio-hover-overlay absolute inset-0 flex items-end p-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <div className="portfolio-hover-plate w-full rounded-2xl p-4 text-white">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-mint-cta">
+                        The challenge
+                      </p>
+                      <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-white/95">
+                        {cs.goal}
+                      </p>
+                      <p className="mt-2.5 text-[10.5px] font-medium text-ice-100/90">
+                        Scope of work: {cs.scopeOfWork}
+                      </p>
+                    </div>
                   </div>
                 </div>
-
-                <div className="mt-5 flex flex-1 flex-col justify-between">
-                  <div>
-                    <p className="font-mono-tech text-[13px] font-medium text-muted-foreground">
-                      {cs.segment}
-                    </p>
-                    <h3 className="font-heading mt-1.5 text-xl font-semibold leading-[1.2] tracking-[-0.02em] text-teal-900 transition-colors duration-200 group-hover:text-teal-700">
-                      {cs.clinicName}
-                    </h3>
-                  </div>
+                <div className="mt-4">
+                  <p className="font-mono-tech text-[11px] text-teal-700">
+                    {cs.segment}
+                  </p>
+                  <h3 className="font-heading mt-1 text-xl font-medium tracking-[-0.02em] text-[#1D323A] transition-colors group-hover:text-teal-700">
+                    {cs.clinicName}
+                  </h3>
                 </div>
               </Link>
             ))}
