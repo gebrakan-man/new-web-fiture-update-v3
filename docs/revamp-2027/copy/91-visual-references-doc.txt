@@ -1,0 +1,202 @@
+﻿FH Website Revamp Visual References
+	Website References
+	Current Website Areas of Improvement 
+	Creative visuals + Navigation
+
+https://www.brandstormasia.com/
+
+https://www.clickrmedia.com/
+
+
+https://dd.nyc/
+
+
+https://www.mediatropy.com/services/creative-content/?gad_source=1&gad_campaignid=21753721433&gbraid=0AAAAADxxYgB4JJk_bOOsgcn_35ib8xJ2E&gclid=Cj0KCQiA77DXBhCHARIsAHf2MNpqtJQ-wyLafz40PcNoqHpAJzB_vOtAUx3PwVOUf2RKZS-AQVz20zsaAnoLEALw_wcB
+
+
+https://urgeinteractive.com/
+
+
+https://www.thedojoagency.com/
+
+https://www.tbhcreative.com/?utm_term=tbh%20creative&utm_campaign=TBH+Creative&utm_source=adwords&utm_medium=ppc&hsa_acc=8301283797&hsa_cam=14417040151&hsa_grp=133280755664&hsa_ad=541764596827&hsa_src=g&hsa_tgt=kwd-949936926368&hsa_kw=tbh%20creative&hsa_mt=e&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=14417040151&gbraid=0AAAAABKGVrXZw-WRqZ66OEYViLNBVY8zN&gclid=Cj0KCQiA77DXBhCHARIsAHf2MNpyPq_dPUicDZayYqPpkj-PTp4F4LXUmcHjPIFmqt6EOazwiF6Ko-IaAlWEEALw_wcB
+
+Competitor’s websites - Singapore + International
+Digital Marketing & AI Search Agency Singapore | PULSE Digital
+Digital Marketing Agency for Healthcare Practices in Singapore
+https://healthmark.sg/
+https://cleverly.sg/medical-healthcare-marketing-agency-singapore/
+https://neo360.digital/healthcare-digital-marketing-services-asia-pacific/
+https://mediaplus.com.sg/
+https://brewinteractive.com/healthcare-marketing-agency/
+
+https://medsolve.com.au/
+https://nexahealthsolution.com/
+
+https://www.iqvia.com
+	* Lots of animations and tabs but unclickable tabs. Needs to be functional or potential clients may lose interest.
+
+* Front page doctor imagery not appealing enough for potential clients. Instead of the generic pose for camera image, look for the ones where they are helping/consulting patients instead.
+
+* Current website lacks some interactivity. Needs more meaningful interaction that can help potential clients explore our services and information.
+
+*  The “About” tab is not functional and after clicking it shows a random dr’s video. It should be showing the team,expertise and organisation structure.
+
+* Lacklustre font and text that needs more emphasis. Need to improve typography,hierarchy spacing and transitions. Add some subtle movements. If the current font is the brand’s official font then please ignore.
+
+* Listings of clientele should be displayed in a more organised fashion that highlights them. Can explore client logos moving in a slow horizontal marquee.
+
+* Make the cursor more personalized with a colour that follows for easy navigation. Adds personality to our page but should not be too distracting.
+
+* Include more client testimonials , actual marketing results and highlight successful campaigns. This will instill trust in potential clients.
+
+* Include case studies and our works (the videos , the graphics and the visuals)
+
+
+	Creative Direction: Minimalist/Editorial/Refined/Modern Agency Aesthetic 
+Photography and image : candid shots , real people , team images , healthcare campaign visuals, client images
+Colour palette: existing teal-turquoise colour palette
+Typography: FH branding font and text but if possible maybe try strong editorial style headlines with modern clean body text.
+Layout: Minimal, spacious and image-led 
+
+
+Visual outlook that cheryl likes : 
+Glassmorphism + Layered UI designs + Minimalistic+ Modern+ Soft colours
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+—------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+1. Homepage/First page
+
+Do a split screen format with typography on the left and an image on the right.
+Graphic references:
+    
+    
+
+Visual References : Candid shot of doctor during a consultation
+It will be ideal if we do have a similar image of this featuring one of our clients.
+     
+Reference 1
+Reference 2
+—------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+2. Navigation tabs
+
+Home - FitureHealth’s Logo
+About - Company’s background and the team
+Services - Marketing services we provide
+Our Work - Case studies and our content work
+Insights -  Some healthcare articles + Marketing insights
+Contact - Modes of contact through whatsapp, email and social media
+—------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3. About Us / Meet the Team Page/ Organisational chart
+  
+Our current team section does not categorize and elaborate on the roles of each team member.
+We can feature a clickable organisational chart that is more interactive looking with subtle animations.
+We can label into groups like :
++CO-FOUNDERS
++DESIGNERS
++EDITORS
++MARKETERS
++SPECIALISTS
+  
+
+
+https://pin.it/8KmSr3KJQ
+  
+https://pin.it/2hZAeq757
+  
+
+https://pin.it/Ul3Y6zNhw  [Has animations , please click to see reference]
+—------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+4. Our Services
+We do not have a ‘our services’ tab on the top section of our current webpage
+Potential clients can only get to this page after scrolling down and is highly likely that this section will be missed out.
+Additionally, the current tabs in green are not clickable which lacks information.
+  
+Image-led mega menu services tab looks more enticing than just plain text.
+Some notable references from other webpages:
+  
+Reference: https://www.launchcycle.biz/performance-lab?gad_source=1&gad_campaignid=24428691092&gbraid=0AAAABFCeIDP2RpX9mW61YZ7UjQg1FA8Rj&gclid=Cj0KCQiA2frXBhC_ARIsAPTFcdOpPHfsLtRMPIar8gr8lcHsx85XvovyId2vHevBPLAGKY0QMmc6IoIaApi6EALw_wcB
+  
+  
+Reference: https://www.brandstormasia.com/
+    
+Uses just text but is interactive and enticing with the number cards hover effect layout.
+Reference: https://www.clickrmedia.com/
+—------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+4. Our Works
+Hover animation + click to expand function
+To feature a collection of our best works , design , video , carousels or statics.
+Showcasing our portfolio to potential clients.
+  
+https://pin.it/3blir0SxD [Has animations , please click to see reference]
+
+  
+https://pin.it/2JNuzoXUd [Has animations , please click to see reference]
+
+Good reference for motion + animations for websites
+  
+
+https://pin.it/6ZktPjUxV [Please click reference]
+https://pin.it/5yDqwPgwU[Please click reference]
+https://pin.it/635WDnJtk [Please click reference]
+
+5. Insights
+Keep it clean, simple and minimalistic for healthcare articles and marketing insights
+Reference:
+  
+	
+
+Colour Palette
+	Option 1: Mint green, sage, turquoise and pale aqua
+
+The overall aesthetic feels clean, calming nature inspired with gentle gradients and translucent tones that create a sense of lightness and fluidity. 
+It feels modern , refreshing and polished without feeling too clinical for FH. Very pleasant on the eyes.
+
+Hexcodes: 
+  
+  
+  
+             
+
+
+Option 2 : Powder blue , icy aqua , blue grey champagne beige soft peach and warm sand
+
+The overall aesthetic feels dreamlike, ethereal and serene. It’s built around soft powder blues, icy aqua muted blue grey tones balanced with some warm peach champagne and beige undertones. A harmonized blend which gives a sense of tranquility and sophistication. Cold and airy with some warmth.
+
+
+Hexcodes:
+  
+  
+       
+  
+  
+    
+
+
+	Typography
+	Option 1: Dm Sans 
+  
+  
+                                                                                            
+
+Option 2: Manrope
+  
+                                                                     
+Option 3: Inter Tight
+   
+                                                                                                
+Option 4: Poppins
+  
+
+
+
+	Layout

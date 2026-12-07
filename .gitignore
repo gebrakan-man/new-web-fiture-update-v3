@@ -17,6 +17,7 @@ next-env.d.ts
 .impeccable/
 
 .vercel
+_incoming/
 
 # impeccable-live-ignore-start
 .impeccable/hook.cache.json
