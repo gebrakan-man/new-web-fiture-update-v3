@@ -2,17 +2,12 @@
 
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { Check, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import { FEATURED_VIDEOS } from "@/data/site-data";
+import { HOME_HERO } from "@/data/home-data";
 import { MEDIA_ASSETS } from "@/data/assets";
 import { useVideoModal } from "@/components/providers/VideoModalProvider";
 import { TactileButton } from "@/components/ui/TactileButton";
-
-const HERO_CHECKS = [
-  "We Understand Healthcare",
-  "We Know Marketing",
-  "AI-Powered Growth",
-];
 
 export function XweatherHero() {
   const { openVideo } = useVideoModal();
@@ -46,14 +41,12 @@ export function XweatherHero() {
       {/* Xweather Sticky Curtain-Reveal Full-Bleed Bright Brand Atmospheric Backdrop */}
       <div className="pointer-events-none absolute inset-0 -z-20 h-[200%]">
         <div className="sticky top-0 h-1/2 w-full overflow-hidden">
-          {/* Bright clinical film photography layer — clear doctor upper frame, luminous brand wash */}
           <img
             src={MEDIA_ASSETS.heroAtmosphere.fallbackSrc}
             alt={MEDIA_ASSETS.heroAtmosphere.alt}
             className="hero-ambient-motion h-full w-full object-cover object-[center_20%] opacity-80 saturate-[0.95] brightness-[1.06]"
           />
 
-          {/* Subtle architectural clinical ribs in fiturehealth.com mint, aqua & sky-blue */}
           <svg
             viewBox="0 0 1440 900"
             preserveAspectRatio="xMidYMid slice"
@@ -92,7 +85,6 @@ export function XweatherHero() {
             })}
           </svg>
 
-          {/* Luminous fiturehealth.com bright mint-sky veil keeping upper photo crisp and bottom text razor-legible */}
           <div
             className="absolute inset-0"
             style={{
@@ -110,58 +102,58 @@ export function XweatherHero() {
         </div>
       </div>
 
-      {/* Main Content Frame — EXACT Xweather Desktop Bottom-Aligned / Mobile Split Geometry */}
+      {/* Main Content Frame — Xweather Desktop Bottom-Aligned / Mobile Split Geometry */}
       <div
         ref={heroContentRef}
         className="xweather-container flex flex-1 flex-col justify-between lg:flex-row lg:items-end"
       >
         <div className="flex w-full flex-1 flex-col justify-between gap-x-10 gap-y-8 lg:mt-auto lg:flex-none lg:flex-row lg:items-end lg:border-t lg:border-[#1D323A]/15 lg:pt-7">
-          {/* Left Block: Eyebrow + Crisp Inter Display Headline + Checkmark Strip */}
-          <div className="flex max-w-[840px] flex-col gap-4">
-            <p className="hero-gsap-item font-heading text-[15px] font-medium tracking-[-0.01em] text-[#07A3B1] sm:text-base 2xl:text-lg">
-              Singapore&apos;s specialised healthcare marketing agency
+          {/* Left Block: Eyebrow + H1 + Subhead */}
+          <div className="flex max-w-[820px] flex-col gap-4">
+            <p className="hero-gsap-item font-heading text-xs font-semibold tracking-[0.14em] uppercase text-teal-700 sm:text-[13px]">
+              {HOME_HERO.eyebrow}
             </p>
 
             <h1 className="hero-gsap-item font-heading text-[2.25rem] font-medium leading-[1.08] tracking-[-0.035em] text-balance text-[#1D323A] sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem] 2xl:text-[4.5rem]">
-              Medical Marketing for Doctors,
-              <br />
-              Clinics &amp; Healthcare Brands.
+              {HOME_HERO.h1}
             </h1>
 
-            <ul className="hero-gsap-item mt-1.5 flex flex-col gap-x-7 gap-y-2.5 text-[15px] font-medium text-[#1D323A] sm:text-base md:flex-row md:flex-wrap">
-              {HERO_CHECKS.map((item) => (
-                <li key={item} className="inline-flex items-center gap-2.5">
-                  <Check className="h-4 w-4 shrink-0 text-[#07A3B1]" strokeWidth={2.4} />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="hero-gsap-item font-heading text-lg font-medium tracking-[-0.015em] text-teal-800 sm:text-xl 2xl:text-2xl">
+              {HOME_HERO.subhead}
+            </p>
           </div>
 
-          {/* Right Block: Value Prop Paragraph + Bright Brand CTAs */}
-          <div className="hero-gsap-item flex flex-col gap-6 border-t border-[#1D323A]/15 pt-6 lg:max-w-[440px] lg:border-t-0 lg:pt-0 2xl:max-w-[500px]">
+          {/* Right Block: Body Paragraph + 3 Verbatim CTAs */}
+          <div className="hero-gsap-item flex flex-col gap-6 border-t border-[#1D323A]/15 pt-6 lg:max-w-[480px] lg:border-t-0 lg:pt-0 2xl:max-w-[540px]">
             <p className="text-base leading-[1.6] text-ink-secondary sm:text-[17px] 2xl:text-lg">
-              We combine healthcare industry expertise, business strategy,
-              creative intelligence and AI-powered marketing to strengthen your
-              positioning and drive sustainable business growth.
+              {HOME_HERO.body}
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <TactileButton href="/#get-started" variant="primary" size="md">
-                Let&apos;s Strategise Your Growth
+              <TactileButton
+                href={HOME_HERO.primaryCta.href}
+                variant="primary"
+                size="md"
+              >
+                {HOME_HERO.primaryCta.label}
               </TactileButton>
 
               <TactileButton
-                type="button"
+                href={HOME_HERO.secondaryCta.href}
                 variant="secondary"
                 size="md"
-                onClick={() => openVideo(FEATURED_VIDEOS[1])}
               >
-                <span className="inline-flex items-center gap-2">
-                  <Play className="h-3.5 w-3.5 fill-current text-[#07A3B1]" />
-                  <span>Watch our showreel</span>
-                </span>
+                {HOME_HERO.secondaryCta.label}
               </TactileButton>
+
+              <button
+                type="button"
+                onClick={() => openVideo(FEATURED_VIDEOS[0])}
+                className="glass-chip inline-flex h-11 cursor-pointer items-center gap-2 px-4 text-sm font-medium text-teal-900 transition-colors hover:bg-white/75"
+              >
+                <Play className="h-3.5 w-3.5 fill-current text-teal-700" />
+                <span>{HOME_HERO.videoCta.label}</span>
+              </button>
             </div>
           </div>
         </div>

@@ -122,6 +122,7 @@ export interface ResourceArticle {
   takeaways: string[];
   image: string;
   officialReference?: string;
+  draft?: boolean;
 }
 
 export interface OnboardingStep {
@@ -142,12 +143,13 @@ export interface EngagementModel {
 
 export const SITE_META = {
   brandName: "Fiture Health",
+  legalName: "FITURE HEALTH PTE. LTD.",
   wordmarkText: "fiture health.",
   tagline: "We Understand Healthcare. We Know Marketing.",
   footerSlogan: "Fit for the Future of Healthcare Marketing.",
   footerDescription:
     "Fiture Health is a specialised healthcare marketing agency in Singapore, combining a decade of healthcare industry experience, business strategy, creative intelligence and AI-powered marketing to support the growth of doctors, medical clinics and pharmaceutical brands.",
-  location: "Headquartered in Singapore · Serving Singapore & Malaysia",
+  location: "Headquartered in Singapore",
   officeAddress: "62 Ubi Rd 1, #02-01 Oxley Bizhub 2, Singapore 408734",
   hours: "Mon–Fri, 9:00am – 7:00pm SGT",
   email: "marketing@thefiture.co",
@@ -160,7 +162,6 @@ export const SITE_META = {
   linkedinUrl: "https://sg.linkedin.com/company/fiturehealth",
   youtubeUrl: "https://www.youtube.com/@fiturehealth",
   officialSiteUrl: "https://fiturehealth.com/",
-  languages: "English, Mandarin, Bahasa Melayu, and Bahasa Indonesia",
 };
 
 export const VERIFIED_CLIENTS: ClientBrand[] = [
@@ -281,7 +282,7 @@ export const HOMEPAGE_CORE_SERVICES: ServiceGroupItem[] = [
     tagline: "Grow your clinic. Not just your following.",
     summary:
       "We combine strategic social media management, doctor-led videos, medical education and Meta advertising to strengthen your clinic's positioning, build brand credibility and support patient acquisition.",
-    ctaLabel: "Explore Clinic Social Media Marketing",
+    ctaLabel: "Explore Clinic Social Media Marketing ↗",
     services: [
       "Instagram, Facebook & TikTok Management",
       "Doctor-Led Educational Videos",
@@ -296,14 +297,14 @@ export const HOMEPAGE_CORE_SERVICES: ServiceGroupItem[] = [
   },
   {
     id: "patient-acquisition",
-    slug: "google-ads-for-clinics",
+    slug: "clinic-patient-acquisition",
     buyerNeed: "Google Ads, Meta Ads & GBP",
     shortTitle: "Patient Acquisition",
     headline: "Clinic Patient Acquisition",
     tagline: "Turn digital visibility into business opportunities.",
     summary:
       "Through Google Ads, Meta Ads, healthcare SEO and conversion-focused strategies, we help clinics reach relevant audiences, generate patient enquiries and identify opportunities to improve appointment conversions.",
-    ctaLabel: "Explore Patient Acquisition",
+    ctaLabel: "Explore Patient Acquisition ↗",
     services: [
       "Google Ads for Clinics (Medical SEM)",
       "Meta Ads for Clinics (Facebook & IG)",
@@ -314,7 +315,7 @@ export const HOMEPAGE_CORE_SERVICES: ServiceGroupItem[] = [
     exampleOutput:
       "High-intent search and social campaigns connecting visibility directly to booked consultations.",
     exampleImage: "/images/portfolio/illumia-full.jpg",
-    href: "/services/google-ads-for-clinics",
+    href: "/services#clinic-patient-acquisition",
   },
   {
     id: "healthcare-brand-marketing",
@@ -325,14 +326,14 @@ export const HOMEPAGE_CORE_SERVICES: ServiceGroupItem[] = [
     tagline: "From the medical community to the consumer market.",
     summary:
       "We develop integrated B2B and B2C marketing strategies for healthcare and pharmaceutical brands through doctor collaborations, KOL engagement, influencer marketing, brand campaigns and eligible digital advertising.",
-    ctaLabel: "Explore Healthcare Brand Marketing",
+    ctaLabel: "Explore Healthcare Brand Marketing ↗",
     services: [
       "Doctor Collaborations & KOL Marketing",
       "Influencer & Content Creator Marketing",
       "B2B Healthcare & LinkedIn Campaigns",
       "Product Launches & Medical Events",
     ],
-    exampleClient: "Hyphens Pharma & MSDermatology",
+    exampleClient: "Crystal Tomato® & Linerase",
     exampleOutput:
       "Integrated B2B doctor engagement, medical workshops, and compliant B2C awareness campaigns.",
     exampleImage: "/images/portfolio/msd-full.jpg",
@@ -340,25 +341,25 @@ export const HOMEPAGE_CORE_SERVICES: ServiceGroupItem[] = [
   },
   {
     id: "creative-production",
-    slug: "meta-ads-for-clinics",
+    slug: "creative-production",
     buyerNeed: "Filming, 3D & AI Creative",
     shortTitle: "Creative Production",
     headline: "Medical & Healthcare Creative Production",
     tagline: "Where medical knowledge meets creative intelligence.",
     summary:
       "From medical scriptwriting and professional videography to commercial campaigns, AI-powered visuals and 3D medical animations, we transform complex healthcare information into meaningful creative experiences.",
-    ctaLabel: "Explore Creative Production",
+    ctaLabel: "Explore Creative Production ↗",
     services: [
       "Medical Scriptwriting & Videography",
       "Original Meta & Social Ad Creatives",
       "3D Medical & Scientific Animations",
       "AI-Powered Creative Production",
     ],
-    exampleClient: "VIDASKIN & Papilla",
+    exampleClient: "EZRA Clinic & The Skincare Clinic",
     exampleOutput:
       "Approximately 40 productions monthly across doctor films, ad creatives, and 3D treatment visuals.",
     exampleImage: "/images/portfolio/papilia-full.jpg",
-    href: "/services/meta-ads-for-clinics",
+    href: "/portfolio/social-media-marketing",
   },
   {
     id: "medical-website",
@@ -369,7 +370,7 @@ export const HOMEPAGE_CORE_SERVICES: ServiceGroupItem[] = [
     tagline: "More than a digital brochure.",
     summary:
       "We design and develop healthcare websites that combine medical content, brand identity, patient experience, search visibility and conversion strategies to support your business objectives.",
-    ctaLabel: "Explore Medical Website Development",
+    ctaLabel: "Explore Medical Website Development ↗",
     services: [
       "Custom Clinic & Pharma UI/UX Design",
       "Medical Treatment & Condition Copywriting",
@@ -391,7 +392,7 @@ export const HOMEPAGE_CORE_SERVICES: ServiceGroupItem[] = [
     tagline: "Be discovered where your audiences are searching.",
     summary:
       "As search behaviour evolves, we help healthcare businesses strengthen their digital discoverability across traditional search engines, generative AI platforms and answer engines through medically informed content and strategic optimisation.",
-    ctaLabel: "Explore Healthcare Search Marketing",
+    ctaLabel: "Explore Healthcare Search Marketing ↗",
     services: [
       "Medical SEO & Technical Optimisation",
       "Generative Engine Optimisation (GEO)",
@@ -420,9 +421,9 @@ export const FITURE_DIFFERENCE_SLIDES: DifferenceSlide[] = [
       "From patient behaviour and treatment demand to competitive positioning, healthcare communication and regulatory considerations, our industry experience informs the strategies we develop.",
     ],
     stats: [
-      { value: "10 Years", label: "Healthcare Industry Experience" },
-      { value: "100+", label: "Healthcare Brands Worked With" },
-      { value: "90%", label: "Client Retention Rate" },
+      { value: "10 Years", label: "10 Years of Healthcare Industry Experience" },
+      { value: "100+", label: "100+ Healthcare Brands Worked With" },
+      { value: "90%", label: "90% Client Retention Rate" },
     ],
     tags: [
       "Medical Aesthetics",
@@ -442,6 +443,7 @@ export const FITURE_DIFFERENCE_SLIDES: DifferenceSlide[] = [
       "Your marketing strategy should begin with your business objectives, not your content calendar.",
       "We analyse your clinic's treatment offerings, revenue opportunities, patient demographics, competitive landscape and existing marketing performance to identify where your business can grow.",
       "For pharmaceutical and healthcare brands, we align marketing strategies with commercial objectives, audience engagement and market positioning.",
+      "We look beyond impressions and engagement to understand how marketing can contribute to meaningful business outcomes.",
     ],
     steps: [
       {
@@ -468,14 +470,18 @@ export const FITURE_DIFFERENCE_SLIDES: DifferenceSlide[] = [
     category: "Creative & Production",
     headline: "Content With Purpose. Production at Scale.",
     body: [
-      "Every piece of content begins with a strategic purpose. From medical research and scriptwriting to professional filming, creative design and post-production, we combine healthcare understanding with creative intelligence to communicate your brand's expertise.",
+      "Every piece of content begins with a strategic purpose.",
+      "From medical research and scriptwriting to professional filming, creative design and post-production, we combine healthcare understanding with creative intelligence to communicate your brand's expertise.",
       "With approximately 40 productions every month, our creative capabilities allow us to support healthcare brands with consistent, distinctive and strategically developed content.",
     ],
     stats: [
-      { value: "~480", label: "Productions Annually" },
-      { value: "~2,880", label: "Videos Annually" },
-      { value: "~7,200", label: "Social Media Pieces Annually" },
-      { value: "~10,000", label: "Creative Assets Annually" },
+      { value: "~480", label: "Approximately 480 Productions Annually" },
+      { value: "~2,880", label: "Approximately 2,880 Videos Annually" },
+      {
+        value: "~7,200",
+        label: "Approximately 7,200 Social Media Content Pieces Annually",
+      },
+      { value: "~10,000", label: "Approximately 10,000 Creative Assets Annually" },
     ],
     tags: [
       "Medical Scriptwriting",
@@ -493,7 +499,8 @@ export const FITURE_DIFFERENCE_SLIDES: DifferenceSlide[] = [
     headline: "Healthcare Marketing for an AI-Driven World.",
     body: [
       "The future of healthcare marketing goes beyond conventional content creation and traditional digital advertising.",
-      "We combine human expertise with artificial intelligence, advanced creative production and data-driven marketing — from AI-powered medical visualisations and scientific animations to Generative Engine Optimisation (GEO) and Answer Engine Optimisation (AEO).",
+      "We combine human expertise with artificial intelligence, advanced creative production and data-driven marketing to develop new ways of communicating, engaging and reaching healthcare audiences.",
+      "From AI-powered medical visualisations and scientific animations to Generative Engine Optimisation (GEO) and Answer Engine Optimisation (AEO), we help healthcare brands adapt to an evolving digital landscape.",
     ],
     highlights: [
       "AI-Powered Creative Production",
@@ -510,12 +517,10 @@ export const FITURE_DIFFERENCE_SLIDES: DifferenceSlide[] = [
     category: "Long-Term Partnership",
     headline: "Your Growth Is Our Business, Too.",
     body: [
-      "We believe healthcare marketing should go beyond monthly deliverables. With a 90% client retention rate, our approach is centred on building long-term partnerships with doctors, clinic owners and pharmaceutical teams.",
-      "As your business evolves, so should your marketing strategy. We work alongside your team to identify new opportunities, navigate market challenges, refine marketing performance and develop strategies aligned with your next stage of growth.",
-    ],
-    stats: [
-      { value: "90%", label: "Client Retention Rate" },
-      { value: "50,000+", label: "Patient Enquiries Generated" },
+      "We believe healthcare marketing should go beyond monthly deliverables.",
+      "With a 90% client retention rate, our approach is centred on building long-term partnerships with doctors, clinic owners and pharmaceutical teams.",
+      "As your business evolves, so should your marketing strategy.",
+      "We work alongside your team to identify new opportunities, navigate market challenges, refine marketing performance and develop strategies aligned with your next stage of growth.",
     ],
     footerLine: "Not Just an Agency. An Extension of Your Team.",
   },
@@ -529,8 +534,8 @@ export const WHO_WE_WORK_WITH: AudienceSegment[] = [
     question:
       "Are you a doctor looking to establish your own practice, strengthen your professional presence or communicate your expertise to a broader audience?",
     body: "We help doctors build a recognisable professional brand through strategic personal branding, medical storytelling, professional content and digital visibility.",
-    ctaLabel: "Explore Doctor Marketing",
-    href: "/services/clinic-social-media-marketing",
+    ctaLabel: "Explore Doctor Marketing ↗",
+    href: "/clinics/doctors-specialists",
     image: "/images/portfolio/ezra-full.jpg",
   },
   {
@@ -540,8 +545,8 @@ export const WHO_WE_WORK_WITH: AudienceSegment[] = [
     question:
       "Are you looking to acquire more patients, grow specific treatment categories, strengthen your clinic's positioning or improve your marketing performance?",
     body: "We analyse your business objectives and develop integrated marketing strategies designed around your clinic's growth opportunities.",
-    ctaLabel: "Explore Clinic Marketing",
-    href: "/services/google-ads-for-clinics",
+    ctaLabel: "Explore Clinic Marketing ↗",
+    href: "/clinics",
     image: "/images/portfolio/dermally-full.jpg",
   },
   {
@@ -551,7 +556,7 @@ export const WHO_WE_WORK_WITH: AudienceSegment[] = [
     question:
       "Are you a healthcare or pharmaceutical brand looking to strengthen your B2B and B2C marketing in Singapore?",
     body: "From doctor collaborations and professional education to influencer campaigns, consumer marketing and digital advertising, we develop strategies that connect your brand with the right audiences, where appropriate.",
-    ctaLabel: "Explore Healthcare Brand Marketing",
+    ctaLabel: "Explore Healthcare Brand Marketing ↗",
     href: "/services/healthcare-pharmaceutical-brand-marketing",
     image: "/images/portfolio/msd-full.jpg",
   },
@@ -648,10 +653,10 @@ export const CLINIC_SEGMENTS: ClinicSegment[] = [
       "Multi-branch clinic chains and regional providers need unified brand governance alongside district-level search and social visibility across Singapore, Malaysia, and Indonesia.",
     needs: [
       "Consistent visual identity across central, east, and regional clinic branches",
-      "Multilingual patient communication in English, Mandarin, Bahasa Melayu & Bahasa Indonesia",
+      "Patient communication tailored to local clinic demographics",
       "Location-specific Google Business Profiles and paid acquisition attribution",
     ],
-    clients: ["DermAlly", "Parkway", "J Medical", "Stem Cell First"],
+    clients: ["DermAlly", "J Medical"],
     deliverables:
       "Multi-location Medical SEM, unified social governance, custom medical websites, and regional media planning.",
     image: "/images/portfolio/dermally-full.jpg",
@@ -718,61 +723,34 @@ export const VERIFIED_PERFORMANCE_METRICS: VerifiedMetric[] = [
   },
 ];
 
+// Only the three verified testimonials from copy/02-copy-template-GUARDRAILS-ONLY.md lines 264-270 (verbatim)
 export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: "dr-jowell-cheng",
+    quote:
+      "Fiture Health has been very prompt in attending to my requests and produces top quality work. Having Fiture Health to handle my marketing puts my mind at ease.",
+    author: "Dr Jowell Cheng",
+    role: "",
+    clinic: "J Medical",
+    initials: "JC",
+    featured: true,
+  },
   {
     id: "dr-michelle-chia",
     quote:
-      "I have been working with Fiture Health for the past 1 year. The team has good creative direction and is receptive to feedback and the working relationship has been positive thus far. Will recommend!",
+      "I have been working with Fiture Health for the past 1 year. The team has good creative direction and is receptive to feedback.",
     author: "Dr Michelle Chia",
     role: "Medical Director",
     clinic: "EZRA Clinic",
     initials: "MC",
-    featured: true,
-  },
-  {
-    id: "dr-tan-rui-qi",
-    quote:
-      "It’s been an enjoyable working relationship with Fiture Health thus far. Their creative marketing graphics and pleasant sense of aesthetics are a winning combination for digital marketing for my company. They are also responsive to feedback and handle it professionally.",
-    author: "Dr Tan Rui Qi",
-    role: "Psychiatrist & Psychodynamic Therapist",
-    clinic: "The Green Onion Clinic",
-    initials: "TR",
-  },
-  {
-    id: "dr-jowell-cheng",
-    quote:
-      "Fiture Health has been very prompt in attending to my requests and produces top quality work. Having Fiture Health to handle my marketing puts my mind at ease. Strongly recommend!",
-    author: "Dr Jowell Cheng",
-    role: "Medical Practitioner",
-    clinic: "J Medical",
-    initials: "JC",
-  },
-  {
-    id: "chloe-ngoh",
-    quote:
-      "We’ve been working with Cheryl & team for the past few months and have found them to be a creative, enthusiastic and passionate team. They understand our brand and translate that into great ideas and execution.",
-    author: "Chloe Ngoh",
-    role: "Regional Product Manager",
-    clinic: "Hyphens Pharma",
-    initials: "CN",
   },
   {
     id: "dr-lynette-lee",
-    quote:
-      "Love working with the team. They have been effective with my marketing needs in the clinic. I highly recommend them for your digital marketing campaigns!",
+    quote: "I highly recommend them for your digital marketing campaigns.",
     author: "Dr Lynette Lee",
-    role: "Medical Director",
+    role: "",
     clinic: "The Skincare Clinic",
     initials: "LL",
-  },
-  {
-    id: "adelina-chan",
-    quote:
-      "Highly recommend Fiture Health! They have been amazing partners, offering constant support and brainstorming creative, out-of-the-box ideas for our social media. Their human touch makes all the difference.",
-    author: "Adelina Chan",
-    role: "Senior Marketing Executive",
-    clinic: "Healthcare Partner",
-    initials: "AC",
   },
 ];
 
@@ -1012,7 +990,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question:
       "How is Fiture Health different from other digital marketing agencies?",
     answer:
-      "With a decade of healthcare industry experience and having worked with more than 100 healthcare brands, we combine industry knowledge, business analysis, strategic marketing, creative production and AI-powered technology. Our focus goes beyond content creation — we develop marketing strategies aligned with your business objectives, growth opportunities and long-term brand positioning.",
+      "With a decade of healthcare industry experience and having worked with more than 100 healthcare brands, we combine industry knowledge, business analysis, strategic marketing, creative production and AI-powered technology. Our focus goes beyond content creation. We develop marketing strategies aligned with your business objectives, growth opportunities and long-term brand positioning.",
   },
   {
     question: "Can Fiture Health help my clinic acquire more patients?",
@@ -1044,7 +1022,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question:
       "Do you consider Singapore's healthcare advertising regulations?",
     answer:
-      "Yes. Healthcare marketing requires a different level of responsibility. We develop strategies and creative content with applicable Singapore Healthcare Services Act (HCSA) advertising requirements, professional credibility and appropriate client review processes in mind.",
+      "Yes. Healthcare marketing requires a different level of responsibility. We develop strategies and creative content with applicable healthcare advertising requirements, professional credibility and appropriate client review processes in mind.",
   },
 ];
 
@@ -1054,6 +1032,7 @@ export const RESOURCES_ARTICLES: ResourceArticle[] = [
     category: "Clinic Growth",
     readTime: "6 min read",
     date: "Singapore",
+    draft: true,
     title: "Beyond Social Media: Is Your Marketing Actually Growing Your Clinic?",
     excerpt:
       "Understanding the relationship between marketing investment, patient enquiries, appointment conversions and business growth.",
@@ -1074,9 +1053,10 @@ export const RESOURCES_ARTICLES: ResourceArticle[] = [
     category: "SEO, GEO & AEO",
     readTime: "6 min read",
     date: "Singapore",
+    draft: true,
     title: "SEO, GEO & AEO: The Future of Healthcare Search",
     excerpt:
-      "How AI-powered search is changing the way patients discover doctors, medical clinics and healthcare information across Google, ChatGPT, Gemini and Perplexity.",
+      "How AI-powered search is changing the way patients discover doctors, medical clinics and healthcare information.",
     body: [
       "Patients in Singapore are no longer just typing short keywords like 'Dermatologist Singapore'. Increasingly, they ask full conversational questions on ChatGPT, Google AI Overviews, Gemini, Perplexity, and Microsoft Copilot to compare conditions, specialists, and treatment considerations.",
       "Combining Medical SEO, Generative Engine Optimisation (GEO), and Answer Engine Optimisation (AEO) ensures your clinic's doctor-reviewed content, structured FAQs, technical crawlability, and local Google Business Profile signals work together across both traditional and AI-powered search.",
@@ -1094,9 +1074,10 @@ export const RESOURCES_ARTICLES: ResourceArticle[] = [
     category: "Healthcare & Pharma",
     readTime: "5 min read",
     date: "Singapore",
+    draft: true,
     title: "B2B vs B2C: Marketing Strategies for Healthcare & Pharmaceutical Brands",
     excerpt:
-      "Understanding the different approaches required to engage healthcare professionals, doctors and consumer audiences in Singapore.",
+      "Understanding the different approaches required to engage healthcare professionals and consumer audiences.",
     body: [
       "Marketing a healthcare or pharmaceutical brand in Singapore demands distinct strategies for medical professionals versus everyday consumers. B2B engagement centres on scientific credibility, doctor collaborations, KOL interviews, LinkedIn campaigns, and medical workshops.",
       "B2C healthcare marketing — strictly for eligible product classifications under HSA and local advertising guidelines — translates scientific foundations into relatable consumer education, creator collaborations, and brand awareness campaigns.",
@@ -1107,26 +1088,6 @@ export const RESOURCES_ARTICLES: ResourceArticle[] = [
       "Align regional brand guidelines with Singapore's healthcare and health product advertising frameworks.",
     ],
     image: "/images/clinics/new-clinic.jpg",
-    officialReference: "https://fiturehealth.com/label/article/",
-  },
-  {
-    slug: "hcsa-advertising-regulations-singapore-clinics",
-    category: "Compliance",
-    readTime: "6 min read",
-    date: "Singapore",
-    title: "Navigating HCSA Advertising Regulations for Singapore Clinics",
-    excerpt:
-      "How Singapore's Healthcare Services Act (HCSA) framework shapes clinic websites, Google Ads, Instagram Reels, and patient review moderation.",
-    body: [
-      "Under Singapore's Healthcare Services Act (HCSA) advertising regulations — which replaced the earlier PHMC framework — clinics and healthcare brands must keep public communication factual, balanced, and free from claims that create unrealistic expectations.",
-      "For clinic marketing teams, regulatory responsibility starts at topic selection, doctor scripting, visual framing, and the exact wording used on search landing pages.",
-    ],
-    takeaways: [
-      "Anchor short-form video scripts in factual condition education and realistic clinical context.",
-      "Avoid prohibited inducements, exaggerated before-and-after framing, or unverified superiority claims.",
-      "Review Google Ads copy, Meta headlines, and clinic landing pages together as one connected funnel.",
-    ],
-    image: "/images/clinics/aesthetic-clinic.jpg",
     officialReference: "https://fiturehealth.com/label/article/",
   },
 ];

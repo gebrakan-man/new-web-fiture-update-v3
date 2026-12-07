@@ -27,36 +27,24 @@ function XweatherLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-const LEADERSHIP_LEDGER = [
-  {
-    label: "Founders & leadership",
-    title: "Cheryl Tay & Audy Irwantoro",
-    detail:
-      "Combining a decade of Singapore healthcare industry experience, business strategy, creative direction and performance marketing exclusively for medical brands.",
-  },
+const PRACTICE_LEDGER = [
   {
     label: "Singapore headquarters",
     title: SITE_META.officeAddress,
     detail:
-      "Serving independent clinics, specialist practices, multi-branch medical groups and regional pharmaceutical companies across Singapore & Malaysia.",
+      "Fiture Health is a specialised healthcare marketing agency in Singapore, supporting doctors, medical clinics, dental practices, healthcare groups and pharmaceutical brands.",
   },
   {
-    label: "In-house multilingual team",
-    title: SITE_META.languages,
+    label: "Creative & production scale",
+    title: "Approximately 40 productions every month",
     detail:
-      "In-house healthcare strategists, medical writers, videographers, 3D animators and media buyers operating under one roof — ~40 productions monthly.",
+      "From medical research and scriptwriting to professional filming, creative design and post-production, we combine healthcare understanding with creative intelligence.",
   },
   {
-    label: "Industry workshops & forums",
-    title: "Novo Nordisk & Neauvia APAC Summit",
+    label: "Regulatory responsibility",
+    title: "Healthcare Services Act (HCSA) & client review processes",
     detail:
-      "Beyond clinic retainers, Fiture Health leads healthcare marketing workshops with pharmaceutical partners and speaks at regional medical aesthetics forums.",
-  },
-  {
-    label: "Regulatory stewardship",
-    title: "Singapore HCSA, MOH, PHMC & TCMPB",
-    detail:
-      "Every script, campaign creative, medical webpage and B2B/B2C brand activation is shaped with applicable Singapore healthcare advertising standards in mind.",
+      "Healthcare marketing requires a different level of responsibility. We develop strategies and creative content with applicable healthcare advertising requirements, professional credibility and appropriate client review processes in mind.",
   },
 ];
 
@@ -92,13 +80,13 @@ export default function AboutPage() {
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <TactileButton href="/contact" variant="primary" size="md">
-                  Let&apos;s Strategise Your Growth
+                  Let&apos;s Strategise Your Growth ↗
                 </TactileButton>
                 <Link
-                  href="/case-studies"
-                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#07A3B1] hover:text-[#1D323A]"
+                  href="/portfolio"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 hover:text-[#1D323A]"
                 >
-                  <span>View clinic work</span>
+                  <span>Explore Our Work</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -294,7 +282,7 @@ export default function AboutPage() {
             </div>
 
             <div className="divide-y divide-[#D9E2E0] border-t border-b border-[#D9E2E0] lg:col-span-7">
-              {LEADERSHIP_LEDGER.map((row) => (
+              {PRACTICE_LEDGER.map((row) => (
                 <div key={row.label} className="py-6">
                   <p className="font-mono-tech text-xs text-[#07A3B1]">
                     {row.label}

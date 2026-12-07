@@ -2,32 +2,30 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, CheckCircle2, MessageCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { SITE_META } from "@/data/site-data";
+import { HOME_CLOSING_CTA } from "@/data/home-data";
+import { TactileButton } from "@/components/ui/TactileButton";
 import { cn } from "@/lib/utils";
 
 const TOPIC_OPTIONS = [
-  "Clinic Social Media",
-  "Google Ads & Meta Ads",
-  "Medical SEO, GEO & AEO",
-  "Google Business Profile",
-  "Healthcare & Pharma Brands",
-  "Medical Website Design",
+  "Clinic Social Media Marketing",
+  "Clinic Patient Acquisition",
+  "Healthcare & Pharmaceutical Brand Marketing",
+  "Medical & Healthcare Creative Production",
+  "Medical Website Design & Development",
+  "Healthcare SEO, GEO & AEO",
 ];
 
 const PRACTICE_PROFILES = [
-  "Aesthetic & Skin Clinic",
-  "Specialist Practice",
-  "Medical Group / Chain",
+  "Doctors & Specialists",
+  "Medical Clinics & Healthcare Groups",
+  "Healthcare & Pharmaceutical Brands",
   "Newly Established Clinic",
-  "GP / Allied Health / Pharma",
 ];
 
 export function GetStartedSection() {
-  const [selectedTopics, setSelectedTopics] = useState<string[]>([
-    "Medical SEO & SEM",
-    "Doctor-Led Video",
-  ]);
+  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -70,54 +68,59 @@ export function GetStartedSection() {
       className="bg-background py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Huge Rounded Container in Brand Hero Gradient (--grad-hero) with Glass Form Panel */}
         <div className="bg-grad-hero relative overflow-hidden rounded-[2.5rem] border border-ice/20 p-6 text-ice-50 shadow-[0_28px_70px_-28px_rgba(5,58,66,0.45)] sm:p-10 lg:p-14">
           <div className="relative z-10 grid items-start gap-12 lg:grid-cols-12 lg:gap-12">
-            {/* Left Intro & Checkmark Bullets */}
+            {/* Left Verbatim Closing CTA Copy [12] */}
             <div className="flex flex-col justify-between lg:col-span-5 lg:py-4">
               <div>
-                <span className="gridora-eyebrow-dark">Strategy session</span>
-
-                <h2 className="font-heading mt-5 text-[2.15rem] font-medium leading-[1.08] tracking-[-0.03em] text-white sm:text-[2.75rem] lg:text-[3rem]">
-                  Let&apos;s Strategise Your Growth.
+                <h2 className="font-heading text-[2.15rem] font-medium leading-[1.08] tracking-[-0.03em] text-white sm:text-[2.75rem] lg:text-[3rem]">
+                  {HOME_CLOSING_CTA.heading}
                 </h2>
 
-                <p className="mt-4 text-base leading-[1.6] text-ice/90 sm:text-[17px]">
-                  Share a few details about your practice or healthcare brand
-                  and our Singapore strategists will prepare a focused review
-                  around your commercial objectives.
-                </p>
-
-                <ul className="mt-8 space-y-4 text-[15px] text-white sm:text-base">
-                  {[
-                    "Audit of your Google, AI search (GEO/AEO) & social presence",
-                    "Integrated roadmap tailored to your clinic or pharma goals",
-                    "Clear channel mix, production scope & commercial KPIs",
-                  ].map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint-cta text-teal-950">
-                        <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                      </span>
-                      <span>{bullet}</span>
-                    </li>
+                <div className="mt-5 space-y-4 text-base leading-[1.65] text-ice/90 sm:text-[17px]">
+                  {HOME_CLOSING_CTA.paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
                   ))}
-                </ul>
-              </div>
+                </div>
 
-              <div className="mt-10 border-t border-ice/20 pt-6 text-sm leading-relaxed text-ice/85">
-                <p>
-                  No obligation. Most strategy calls are scheduled within one
-                  working day in Singapore ({SITE_META.hours}).
-                </p>
-                <div className="mt-4 flex flex-wrap items-center gap-4">
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <TactileButton
+                    href={HOME_CLOSING_CTA.primaryCta.href}
+                    variant="mint"
+                    size="md"
+                  >
+                    {HOME_CLOSING_CTA.primaryCta.label}
+                  </TactileButton>
+
                   <a
                     href={SITE_META.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-semibold text-mint-cta hover:text-white"
+                    className="glass-card--teal inline-flex h-12 items-center gap-2 rounded-2xl px-5 text-[15px] font-medium text-white transition-colors hover:bg-white/15"
+                  >
+                    <MessageCircle className="h-4 w-4 text-mint-cta" />
+                    <span>{HOME_CLOSING_CTA.secondaryCta.label}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="mt-10 border-t border-ice/20 pt-6">
+                <p className="font-heading text-lg font-medium text-white">
+                  {HOME_CLOSING_CTA.readyLine}
+                </p>
+                <p className="mt-1 text-sm font-medium text-mint-cta">
+                  {HOME_CLOSING_CTA.slogan}
+                </p>
+
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ice/85">
+                  <a
+                    href={SITE_META.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-mint-cta hover:text-white"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>WhatsApp {SITE_META.whatsappDisplay}</span>
+                    <span>{SITE_META.whatsappDisplay}</span>
                   </a>
                   <span className="text-ice/40">·</span>
                   <a
@@ -130,7 +133,7 @@ export function GetStartedSection() {
               </div>
             </div>
 
-            {/* Right Glass Form Panel over --grad-hero (AA contrast ensured) */}
+            {/* Right Glass Form Panel (v2 functional form kept) */}
             <div className="glass-card bg-white/85 p-6 text-teal-900 sm:p-8 lg:col-span-7">
               {submitted ? (
                 <div className="py-12 text-center">
@@ -141,11 +144,11 @@ export function GetStartedSection() {
                     Thank you — enquiry received
                   </h3>
                   <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#506C73]">
-                    Our Singapore healthcare team will review{" "}
+                    Our team will review{" "}
                     <strong className="font-medium text-teal-900">
                       {form.clinic || "your clinic"}
                     </strong>{" "}
-                    and respond within one working day via email or WhatsApp.
+                    and respond via email or WhatsApp.
                   </p>
                   <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                     <a
@@ -154,8 +157,8 @@ export function GetStartedSection() {
                       rel="noopener noreferrer"
                       className="gridora-btn-teal h-11 px-5 text-sm"
                     >
-                      <span>Message us on WhatsApp</span>
-                      <ArrowRight className="h-4 w-4" />
+                      <span>{HOME_CLOSING_CTA.secondaryCta.label}</span>
+                      <ArrowRight className="ml-2 h-4 w-4" />
                     </a>
                     <button
                       type="button"
@@ -170,7 +173,7 @@ export function GetStartedSection() {
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div>
                     <h3 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-teal-900">
-                      Request your strategy session
+                      {HOME_CLOSING_CTA.primaryCta.label}
                     </h3>
                     <p className="mt-1 text-sm text-[#506C73]">
                       Fields marked with an asterisk are required.
@@ -223,14 +226,14 @@ export function GetStartedSection() {
                         htmlFor="fh-clinic"
                         className="mb-1.5 block text-[13.5px] font-medium text-teal-900"
                       >
-                        Clinic or practice{" "}
+                        Clinic or organisation{" "}
                         <span className="text-[#0A7B88]">*</span>
                       </label>
                       <input
                         id="fh-clinic"
                         type="text"
                         required
-                        placeholder="Clinic name or website"
+                        placeholder="Clinic or brand name"
                         value={form.clinic}
                         onChange={(e) =>
                           setForm({ ...form, clinic: e.target.value })
@@ -290,7 +293,7 @@ export function GetStartedSection() {
                       }
                       className="h-12 w-full rounded-xl border border-[#CBD7D4] bg-white px-4 text-[15px] text-teal-900 focus:border-[#0A7B88] focus:outline-none"
                     >
-                      <option value="">Choose your clinic type</option>
+                      <option value="">Choose your profile</option>
                       {PRACTICE_PROFILES.map((p) => (
                         <option key={p} value={p}>
                           {p}
@@ -301,7 +304,7 @@ export function GetStartedSection() {
 
                   <div>
                     <span className="mb-2 block text-[13.5px] font-medium text-teal-900">
-                      What would you like to improve?{" "}
+                      Services of interest{" "}
                       <span className="font-normal text-[#506C73]">
                         (optional)
                       </span>
@@ -315,7 +318,7 @@ export function GetStartedSection() {
                             type="button"
                             onClick={() => toggleTopic(topic)}
                             className={cn(
-                              "cursor-pointer rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors",
+                              "cursor-pointer rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors",
                               active
                                 ? "bg-[#D7EFE9] text-teal-800 ring-1 ring-[#0A7B88]/35"
                                 : "bg-background text-[#324E55] ring-1 ring-[#D9E2E0] hover:bg-[#EFF3F2]"
@@ -341,7 +344,7 @@ export function GetStartedSection() {
                     <textarea
                       id="fh-notes"
                       rows={3}
-                      placeholder="Priority treatments, clinic launch dates, or current challenges..."
+                      placeholder="Business objectives, services, or timeline..."
                       value={form.notes}
                       onChange={(e) =>
                         setForm({ ...form, notes: e.target.value })
@@ -366,7 +369,7 @@ export function GetStartedSection() {
                         href="/privacy"
                         className="underline decoration-[#0A7B88]/40 underline-offset-2 hover:text-teal-900"
                       >
-                        privacy policy
+                        Privacy Policy
                       </Link>
                       .
                     </p>
@@ -374,7 +377,7 @@ export function GetStartedSection() {
                     <div className="flex flex-wrap items-center gap-2.5">
                       <a
                         href={`${SITE_META.whatsappUrl}?text=${encodeURIComponent(
-                          `Hi Fiture Health, I'm ${form.fullName || "a clinic representative"}${form.clinic ? ` from ${form.clinic}` : ""}${form.profile ? ` (${form.profile})` : ""}. Interested in: ${selectedTopics.join(", ") || "clinic growth strategy"}.`
+                          `Hi Fiture Health, I'm ${form.fullName || "a healthcare representative"}${form.clinic ? ` from ${form.clinic}` : ""}${form.profile ? ` (${form.profile})` : ""}. Interested in: ${selectedTopics.join(", ") || "healthcare marketing strategy"}.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -382,7 +385,7 @@ export function GetStartedSection() {
                       >
                         <span className="inline-flex items-center gap-2">
                           <MessageCircle className="h-4 w-4 text-[#0A7B88]" />
-                          <span>WhatsApp</span>
+                          <span>{HOME_CLOSING_CTA.secondaryCta.label}</span>
                         </span>
                       </a>
 
@@ -391,9 +394,14 @@ export function GetStartedSection() {
                         disabled={submitting}
                         className="tactile-btn tactile-btn-primary h-12 shrink-0 px-6 text-[15px] disabled:opacity-60"
                       >
-                        <span>{submitting ? "Sending..." : "Request a session"}</span>
+                        <span>
+                          {submitting ? "Sending..." : "Submit enquiry"}
+                        </span>
                         <span className="tactile-btn-arrow" aria-hidden="true">
-                          <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2} />
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0"
+                            strokeWidth={2}
+                          />
                         </span>
                       </button>
                     </div>
