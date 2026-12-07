@@ -70,32 +70,32 @@ export function GetStartedSection() {
       className="bg-background py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Exact Gridora Huge Rounded Container in Bright Fiture Brand Mint-Sky Palette */}
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-[#C6E4E1] bg-gradient-to-br from-[#E7F6F3] via-[#D8F0EF] to-[#C2E3F0] p-6 text-[#1D323A] sm:p-10 lg:p-14">
+        {/* Huge Rounded Container in Brand Hero Gradient (--grad-hero) with Glass Form Panel */}
+        <div className="bg-grad-hero relative overflow-hidden rounded-[2.5rem] border border-ice/20 p-6 text-ice-50 shadow-[0_28px_70px_-28px_rgba(5,58,66,0.45)] sm:p-10 lg:p-14">
           <div className="relative z-10 grid items-start gap-12 lg:grid-cols-12 lg:gap-12">
             {/* Left Intro & Checkmark Bullets */}
             <div className="flex flex-col justify-between lg:col-span-5 lg:py-4">
               <div>
-                <span className="gridora-eyebrow">Strategy session</span>
+                <span className="gridora-eyebrow-dark">Strategy session</span>
 
-                <h2 className="font-heading mt-5 text-[2.15rem] font-medium leading-[1.08] tracking-[-0.03em] text-[#1D323A] sm:text-[2.75rem] lg:text-[3rem]">
+                <h2 className="font-heading mt-5 text-[2.15rem] font-medium leading-[1.08] tracking-[-0.03em] text-white sm:text-[2.75rem] lg:text-[3rem]">
                   Let&apos;s Strategise Your Growth.
                 </h2>
 
-                <p className="mt-4 text-base leading-[1.6] text-ink-secondary sm:text-[17px]">
+                <p className="mt-4 text-base leading-[1.6] text-ice/90 sm:text-[17px]">
                   Share a few details about your practice or healthcare brand
                   and our Singapore strategists will prepare a focused review
                   around your commercial objectives.
                 </p>
 
-                <ul className="mt-8 space-y-4 text-[15px] text-[#1D323A] sm:text-base">
+                <ul className="mt-8 space-y-4 text-[15px] text-white sm:text-base">
                   {[
                     "Audit of your Google, AI search (GEO/AEO) & social presence",
                     "Integrated roadmap tailored to your clinic or pharma goals",
                     "Clear channel mix, production scope & commercial KPIs",
                   ].map((bullet) => (
                     <li key={bullet} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#07A3B1] text-white">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint-cta text-teal-950">
                         <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                       </span>
                       <span>{bullet}</span>
@@ -104,7 +104,7 @@ export function GetStartedSection() {
                 </ul>
               </div>
 
-              <div className="mt-10 border-t border-[#07A3B1]/15 pt-6 text-sm leading-relaxed text-ink-secondary">
+              <div className="mt-10 border-t border-ice/20 pt-6 text-sm leading-relaxed text-ice/85">
                 <p>
                   No obligation. Most strategy calls are scheduled within one
                   working day in Singapore ({SITE_META.hours}).
@@ -114,15 +114,15 @@ export function GetStartedSection() {
                     href={SITE_META.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-semibold text-[#07A3B1] hover:text-[#1D323A]"
+                    className="inline-flex items-center gap-1.5 font-semibold text-mint-cta hover:text-white"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>WhatsApp {SITE_META.whatsappDisplay}</span>
                   </a>
-                  <span className="text-[#07A3B1]/35">·</span>
+                  <span className="text-ice/40">·</span>
                   <a
                     href={`mailto:${SITE_META.email}`}
-                    className="hover:text-[#07A3B1]"
+                    className="text-ice hover:text-white"
                   >
                     {SITE_META.email}
                   </a>
@@ -130,8 +130,8 @@ export function GetStartedSection() {
               </div>
             </div>
 
-            {/* Right White Form Card (exact Gridora rounded white form container) */}
-            <div className="rounded-[1.75rem] bg-white p-6 text-teal-900 shadow-2xl sm:p-8 lg:col-span-7">
+            {/* Right Glass Form Panel over --grad-hero (AA contrast ensured) */}
+            <div className="glass-card bg-white/85 p-6 text-teal-900 sm:p-8 lg:col-span-7">
               {submitted ? (
                 <div className="py-12 text-center">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#D7EFE9] text-[#0A7B88]">

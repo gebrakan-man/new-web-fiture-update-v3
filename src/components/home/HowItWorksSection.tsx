@@ -140,9 +140,11 @@ export function HowItWorksSection() {
     <section
       id="how-it-works"
       data-nav-theme="light"
-      className="bg-background py-24 sm:py-32"
+      className="bg-grad-ice relative overflow-hidden py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div aria-hidden="true" className="pointer-events-none absolute top-20 right-1/4 h-80 w-80 rounded-full bg-glass-teal/35 blur-[60px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-20 left-12 h-72 w-72 rounded-full bg-sky/45 blur-[60px]" />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="gridora-eyebrow">Our approach</span>
@@ -211,10 +213,10 @@ export function HowItWorksSection() {
                   {isLeft ? (
                     <div
                       className={cn(
-                        "rounded-[1.5rem] border bg-white p-6 transition-[opacity,transform,filter,border-color,box-shadow] duration-700 ease-out sm:p-7",
+                        "glass-card p-6 transition-[opacity,transform,filter,border-color,box-shadow] duration-700 ease-out sm:p-7",
                         isReached
-                          ? "translate-y-0 border-[#0A7B88]/30 opacity-100 blur-0 shadow-[0_22px_48px_-32px_rgba(7,72,82,0.26)]"
-                          : "translate-y-3 border-[#D9E2E0]/80 opacity-35 blur-[6px] shadow-none"
+                          ? "translate-y-0 border-white/75 opacity-100 blur-0"
+                          : "translate-y-3 border-white/40 opacity-35 blur-[6px] shadow-none"
                       )}
                     >
                       <span className="font-mono-tech text-[13px] font-medium text-[#0A7B88] md:hidden">
@@ -283,10 +285,10 @@ export function HowItWorksSection() {
                   ) : (
                     <div
                       className={cn(
-                        "rounded-[1.5rem] border bg-white p-6 transition-[opacity,transform,filter,border-color,box-shadow] duration-700 ease-out sm:p-7",
+                        "glass-card p-6 transition-[opacity,transform,filter,border-color,box-shadow] duration-700 ease-out sm:p-7",
                         isReached
-                          ? "translate-y-0 border-[#0A7B88]/30 opacity-100 blur-0 shadow-[0_22px_48px_-32px_rgba(7,72,82,0.26)]"
-                          : "translate-y-3 border-[#D9E2E0]/80 opacity-35 blur-[6px] shadow-none"
+                          ? "translate-y-0 border-white/75 opacity-100 blur-0"
+                          : "translate-y-3 border-white/40 opacity-35 blur-[6px] shadow-none"
                       )}
                     >
                       <span className="font-mono-tech text-[13px] font-medium text-[#0A7B88] md:hidden">

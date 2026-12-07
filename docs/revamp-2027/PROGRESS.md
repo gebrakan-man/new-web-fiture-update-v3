@@ -4,9 +4,9 @@
 |---|---|---|---|
 | 0 Baseline | DONE | 52e464c | Copied v2 baseline, branch `revamp-2027`, Node 26.9, build green, 6 before screenshots saved |
 | 1 Remove scroll effect (R2) | DONE | 95c2390 | Removed Lenis package, provider loop, and CSS; native scroll + `[id]` scroll-margin-top active |
-| 2 Colour (R3) | DONE | pending | FH brand teal palette tokens, gradients, AA button contrast (`#0A7B88`), WebGL teal shaders, 0 near-black colours |
-| 3 Glass (R4) | IN PROGRESS | | Adding `.glass-*` utilities and applying to card families over tinted/gradient/media surfaces |
-| 4 Copy 1:1 (R1) | TODO | | Verbatim copy from `docs/revamp-2027/copy/*.md` across all routes |
+| 2 Colour (R3) | DONE | e8dfc22 | FH brand teal palette tokens, gradients, AA button contrast (`#0A7B88`), WebGL teal shaders, 0 near-black colours |
+| 3 Glass (R4) | DONE | pending | `.glass-card`, `.glass-card--teal`, `.glass-chip`, `.glass-card--interactive`, portfolio hover spec applied over tinted/gradient/media surfaces |
+| 4 Copy 1:1 (R1) | IN PROGRESS | | Verbatim copy from `docs/revamp-2027/copy/*.md` across all routes |
 | 5 Assets & case studies (R5) | TODO | | Drive fetch, ffmpeg transcode, 30 logos, 16 case studies, 9 hover cards |
 | 6 IA, nav, redirects, SEO | TODO | | Portfolio routes, IG/FB service, nav, 308 redirects, metadata, JSON-LD, sitemap |
 | 7 QA & polish | TODO | | Full `09-QA-CHECKLIST.md`, Lighthouse, taste/impeccable review, final report |
@@ -82,3 +82,19 @@ npm run build: exit 0 (40/40 static pages)
 
 **Decisions / deviations**
 - Applied `#0A7B88` (`teal-700`) with white text for primary buttons (Q20).
+
+## Phase 3 — Glass (R4)
+**Plan**
+- [x] Add `.glass-card`, `.glass-card--teal`, `.glass-chip`, `.glass-card--interactive`, `.portfolio-hover-overlay`, `.portfolio-hover-plate`, mobile 12px blur, `@supports`, and `prefers-reduced-transparency` rules in `src/app/globals.css`
+- [x] Apply glass utilities over tinted (`--grad-ice`, `--grad-mint-sky`, `--grad-hero`, soft blobs) or photo/video surfaces across `WorkspaceSection`, `ClinicalImpactSection`, `SolutionsPipelineSection`, `InsightsSection`, `HowItWorksSection`, `AboutSection`, `GetStartedSection`, `PatientDiscoveryMap`, `XweatherNavbar`, `ServiceDetailPageTemplate`, `ClinicDetailPageTemplate`
+- [x] Ensure no glass on flat white, no nested glass inside glass, consistent 24px/16px/full radii, equal-height card rows
+- [x] Verify `npm run build`
+
+**Checks (pasted output)**
+```text
+npm run build: exit 0 (40/40 static pages)
+09 §2 colour check: 0 hits, OK no near-black colours
+```
+
+**Decisions / deviations**
+- `GetStartedSection` form card uses `glass-card bg-white/85` over `--grad-hero` to preserve frosted depth while keeping form input labels > 10:1 WCAG AAA contrast.

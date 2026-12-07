@@ -361,7 +361,7 @@ export function PatientDiscoveryMap({
     <div
       ref={containerRef}
       className={cn(
-        "relative overflow-hidden rounded-[2rem] border border-[#CDE5E2] bg-gradient-to-br from-[#F7FCFB] via-[#EBF7F5] to-[#D6EFF4] px-4 py-10 shadow-[0_28px_70px_-40px_rgba(7,123,136,0.28)] sm:px-8 sm:py-12",
+        "bg-grad-mint-sky relative overflow-hidden rounded-3xl border border-white/60 px-4 py-10 shadow-[0_28px_70px_-40px_rgba(7,72,82,0.28)] sm:px-8 sm:py-12",
         isSquare ? "mx-auto max-w-[780px]" : "w-full",
         className
       )}
@@ -524,12 +524,12 @@ export function PatientDiscoveryMap({
                   onFocus={() => setHoveredId(node.id)}
                   onBlur={() => setHoveredId(null)}
                   className={cn(
-                    "group flex items-center gap-2 rounded-xl border bg-white/95 px-2.5 py-2 shadow-[0_10px_28px_-14px_rgba(29,50,58,0.22)] backdrop-blur-sm transition-all duration-300 lg:gap-2.5 lg:px-3.5 lg:py-2.5",
+                    "glass-chip group flex items-center gap-2 !rounded-2xl bg-white/75 px-2.5 py-2 shadow-[0_10px_28px_-14px_rgba(7,72,82,0.24)] transition-all duration-300 lg:gap-2.5 lg:px-3.5 lg:py-2.5",
                     isSquare
                       ? "w-max min-w-[138px] max-w-[168px] lg:min-w-[152px] lg:max-w-[180px]"
                       : "w-max min-w-[142px] max-w-[172px] lg:min-w-[164px] lg:max-w-[192px]",
                     lit
-                      ? "border-[#CFE6E3] opacity-100 hover:-translate-y-0.5 hover:border-[#07A3B1] hover:shadow-[0_16px_34px_-14px_rgba(7,163,177,0.36)]"
+                      ? "border-white/75 opacity-100 hover:-translate-y-0.5 hover:border-[#07A3B1] hover:shadow-[0_16px_34px_-14px_rgba(7,72,82,0.35)]"
                       : "border-transparent opacity-30"
                   )}
                 >

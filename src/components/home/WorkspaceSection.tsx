@@ -239,9 +239,11 @@ export function WorkspaceSection() {
     <section
       id="product"
       data-nav-theme="light"
-      className="relative overflow-hidden bg-gradient-to-b from-[#E9F2F0] via-[#F2F9F8] to-[#E6F3F6] py-24 text-[#1D323A] sm:py-32"
+      className="bg-grad-ice relative overflow-hidden py-24 text-[#1D323A] sm:py-32"
     >
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-20 left-1/4 h-96 w-96 rounded-full bg-glass-teal/35 blur-[60px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute right-12 bottom-1/3 h-80 w-80 rounded-full bg-sky/45 blur-[60px]" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <span className="gridora-eyebrow">Our services</span>
           <h2 className="font-heading mt-4 text-[2.15rem] font-medium leading-[1.08] tracking-[-0.03em] text-[#1D323A] sm:text-[2.75rem] lg:text-[3.25rem]">
@@ -255,10 +257,10 @@ export function WorkspaceSection() {
           </p>
         </div>
 
-        {/* Steady Profile Switcher — directly below heading, exact original pill geometry */}
+        {/* Steady Profile Switcher — Glass Chip Container */}
         <div className="mt-9 flex justify-center">
           <div
-            className="relative hidden items-center gap-1 rounded-full bg-white/80 p-1.5 ring-1 ring-[#07A3B1]/15 backdrop-blur-md sm:inline-flex"
+            className="glass-chip relative hidden items-center gap-1 p-1.5 sm:inline-flex"
             role="tablist"
             aria-label="Clinic profile preview"
           >
@@ -340,8 +342,8 @@ export function WorkspaceSection() {
           </div>
         </div>
 
-        {/* Simplified Visual-First Dashboard Preview — exact original geometry in bright brand surface */}
-        <div className="relative z-10 mt-8 isolate overflow-hidden rounded-[1.75rem] border border-white/90 bg-[#F7FCFB] p-5 text-[#1D323A] shadow-[0_32px_70px_-38px_rgba(7,123,136,0.28)] sm:p-8">
+        {/* Glass Card Panel over --grad-ice + blobs (inner cards non-blurred bg-white/75 to prevent nesting) */}
+        <div className="glass-card relative z-10 mt-8 isolate overflow-hidden p-5 text-[#1D323A] sm:p-8">
           {/* Top Bar */}
           <div className="border-b border-[#D9E2E0] pb-5">
             <div className="min-w-0">
@@ -559,8 +561,8 @@ export function WorkspaceSection() {
           </div>
         </div>
 
-        {/* 3-Column Borderless Feature Grid (6 Core Services from Cheryl's Brief) */}
-        <div className="mt-14 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+        {/* 3-Column Glass Feature Grid (6 Core Services) */}
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {HOMEPAGE_CORE_SERVICES.map((svc, idx) => {
             const icons = [Film, TrendingUp, Building2, Sparkles, Globe2, Search];
             const Icon = icons[idx] ?? ShieldCheck;
@@ -568,28 +570,30 @@ export function WorkspaceSection() {
               <Link
                 key={svc.id}
                 href={svc.href}
-                className="group flex items-start gap-3.5 transition-opacity hover:opacity-90"
+                className="glass-card glass-card--interactive group flex h-full flex-col justify-between p-6"
               >
-                <Icon
-                  className="mt-1 h-5 w-5 shrink-0 text-[#07A3B1]"
-                  strokeWidth={1.7}
-                  aria-hidden="true"
-                />
-                <div>
-                  <h3 className="text-lg font-medium tracking-[-0.015em] text-[#1D323A] transition-colors group-hover:text-[#07A3B1]">
-                    {svc.headline}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-[#07A3B1]">
-                    {svc.tagline}
-                  </p>
-                  <p className="mt-2 text-[14.5px] leading-[1.6] text-ink-secondary">
-                    {svc.summary}
-                  </p>
-                  <span className="mt-2.5 inline-flex items-center gap-1 text-sm font-medium text-[#07A3B1] group-hover:text-[#1D323A]">
-                    <span>{svc.ctaLabel}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
+                <div className="flex items-start gap-3.5">
+                  <Icon
+                    className="mt-1 h-5 w-5 shrink-0 text-teal-700"
+                    strokeWidth={1.7}
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <h3 className="text-lg font-medium tracking-[-0.015em] text-[#1D323A] transition-colors group-hover:text-teal-700">
+                      {svc.headline}
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold text-teal-700">
+                      {svc.tagline}
+                    </p>
+                    <p className="mt-2 text-[14.5px] leading-[1.6] text-ink-secondary">
+                      {svc.summary}
+                    </p>
+                  </div>
                 </div>
+                <span className="mt-5 inline-flex items-center gap-1 pl-8.5 text-sm font-medium text-teal-700 group-hover:text-[#1D323A]">
+                  <span>{svc.ctaLabel}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
               </Link>
             );
           })}

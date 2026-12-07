@@ -123,22 +123,22 @@ export function AboutSection() {
               backgroundSize: "40px 40px",
             }}
           >
-            <div className="overflow-hidden rounded-[1.15rem] bg-white shadow-[0_24px_54px_-32px_rgba(7,72,82,0.22)]">
+            <div className="relative overflow-hidden rounded-3xl bg-teal-900 shadow-[0_24px_54px_-32px_rgba(7,72,82,0.3)]">
               <img
                 src={MEDIA_ASSETS.aboutTeam.src}
                 alt={MEDIA_ASSETS.aboutTeam.alt}
                 className="aspect-[4/3] w-full object-cover object-center"
               />
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6EEEC] bg-white px-5 py-4">
+              <div className="glass-card--teal absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3.5">
                 <div>
-                  <p className="text-[13px] font-medium text-[#0A7B88]">
+                  <p className="text-[12.5px] font-medium text-mint-cta">
                     {activePillar.badge}
                   </p>
-                  <p className="mt-0.5 text-[15px] font-semibold text-teal-900">
+                  <p className="mt-0.5 text-[15px] font-semibold text-white">
                     {activePillar.title}
                   </p>
                 </div>
-                <span className="font-mono-tech text-[13px] font-medium text-[#506C73]">
+                <span className="font-mono-tech text-[12.5px] font-medium text-ice/90">
                   Singapore &amp; Malaysia
                 </span>
               </div>

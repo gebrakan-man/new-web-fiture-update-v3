@@ -202,7 +202,7 @@ export function ClinicDetailPageTemplate({
        * ================================================================ */}
       <section
         data-nav-theme="light"
-        className="bg-gradient-to-br from-[#E9F2F0] via-[#DCF1EE] to-[#CBE8F3] py-20 text-[#1D323A] sm:py-28"
+        className="bg-grad-mint-sky py-20 text-[#1D323A] sm:py-28"
       >
         <div className="xweather-container">
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
@@ -219,24 +219,24 @@ export function ClinicDetailPageTemplate({
               </div>
             </div>
 
-            <div className="grid gap-x-10 gap-y-1 border-t border-[#07A3B1]/20 sm:grid-cols-2 lg:col-span-8">
+            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
               {data.coreServices.map((svc) => (
                 <Link
                   key={svc.title}
                   href={svc.href}
-                  className="group flex flex-col justify-between border-b border-[#07A3B1]/20 py-7 transition-colors hover:border-[#07A3B1]"
+                  className="glass-card glass-card--interactive group flex h-full flex-col justify-between p-6 sm:p-7"
                 >
                   <div>
-                    <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A] group-hover:text-[#07A3B1]">
+                    <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A] group-hover:text-teal-700">
                       {svc.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
                       {svc.description}
                     </p>
                   </div>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#1D323A] group-hover:text-[#07A3B1]">
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#1D323A] group-hover:text-teal-700">
                     <span>Explore service</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#07A3B1]/30 transition-all group-hover:border-[#07A3B1] group-hover:bg-[#07A3B1] group-hover:text-white">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-teal-700/30 transition-all group-hover:border-teal-700 group-hover:bg-teal-700 group-hover:text-white">
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
                   </span>

@@ -771,7 +771,7 @@ export function ServiceDetailPageTemplate({
        * ================================================================ */}
       <section
         data-nav-theme="light"
-        className="bg-gradient-to-br from-[#E9F2F0] via-[#DCF1EE] to-[#CBE8F3] py-20 text-[#1D323A] sm:py-28"
+        className="bg-grad-mint-sky py-20 text-[#1D323A] sm:py-28"
       >
         <div className="xweather-container">
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
@@ -793,7 +793,7 @@ export function ServiceDetailPageTemplate({
                 </TactileButton>
                 <Link
                   href="/clinics"
-                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#07A3B1] hover:text-[#1D323A]"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-800 hover:text-[#1D323A]"
                 >
                   <span>Browse clinic specialties</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -801,17 +801,17 @@ export function ServiceDetailPageTemplate({
               </div>
             </div>
 
-            <div className="grid gap-x-10 gap-y-1 border-t border-[#07A3B1]/20 sm:grid-cols-2 lg:col-span-8">
+            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
               {data.whoWeWorkWith.segments.map((seg) => (
                 <div
                   key={seg.title}
-                  className="border-b border-[#07A3B1]/20 py-7"
+                  className="glass-card flex h-full flex-col p-6 sm:p-7"
                 >
                   <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A]">
                     {seg.title}
                   </h3>
                   {seg.subtitle && (
-                    <p className="mt-1.5 text-xs font-medium text-[#07A3B1]">
+                    <p className="mt-1.5 text-xs font-medium text-teal-700">
                       {seg.subtitle}
                     </p>
                   )}

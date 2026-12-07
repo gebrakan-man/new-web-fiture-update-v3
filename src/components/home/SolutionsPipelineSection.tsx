@@ -81,9 +81,11 @@ export function SolutionsPipelineSection() {
       id="solutions"
       ref={wrapperRef}
       data-nav-theme="light"
-      className="relative bg-background py-20 lg:h-[310svh] lg:py-0"
+      className="bg-grad-ice relative py-20 lg:h-[310svh] lg:py-0"
     >
-      <div className="lg:sticky lg:top-0 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden lg:py-16">
+      <div aria-hidden="true" className="pointer-events-none absolute top-24 left-12 h-80 w-80 rounded-full bg-glass-teal/35 blur-[60px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute right-12 bottom-24 h-80 w-80 rounded-full bg-sky/45 blur-[60px]" />
+      <div className="relative z-10 lg:sticky lg:top-0 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden lg:py-16">
         {/* Top Header + Interactive 3-Node Horizontal Progress Stepper */}
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -211,8 +213,8 @@ export function SolutionsPipelineSection() {
               </div>
             </div>
 
-            {/* STAGE 01 / 03 — Bright Luminous Fiture Brand Mint-Sky Card (Brand Teal Palette) */}
-            <article className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-[#C6E4E1] bg-gradient-to-br from-[#E4F5F2] via-[#D6EFF2] to-[#BCE0EE] p-7 text-[#1D323A] sm:p-9 lg:w-[42rem] lg:shrink-0 lg:flex-row lg:items-center lg:gap-8">
+            {/* STAGE 01 / 03 — Glass Card over Brand Mint-Sky Gradient */}
+            <article className="glass-card bg-grad-mint-sky relative flex flex-col justify-between overflow-hidden p-7 text-[#1D323A] sm:p-9 lg:w-[42rem] lg:shrink-0 lg:flex-row lg:items-center lg:gap-8">
               <img
                 src={MEDIA_ASSETS.solutionsStage1Bg.src}
                 alt="Specialist clinic environment"
@@ -271,8 +273,8 @@ export function SolutionsPipelineSection() {
               </div>
             </article>
 
-            {/* STAGE 02 / 03 — Visual-First White Card */}
-            <article className="flex flex-col justify-between rounded-[2rem] bg-white p-7 text-[#1D323A] sm:p-9 lg:w-[42rem] lg:shrink-0 lg:flex-row lg:items-center lg:gap-8">
+            {/* STAGE 02 / 03 — Glass Card */}
+            <article className="glass-card flex flex-col justify-between p-7 text-[#1D323A] sm:p-9 lg:w-[42rem] lg:shrink-0 lg:flex-row lg:items-center lg:gap-8">
               <div className="flex flex-1 flex-col justify-between">
                 <div className="flex items-center gap-4">
                   <span className="inline-flex items-center gap-2 text-sm font-medium text-[#07A3B1]">
@@ -353,8 +355,8 @@ export function SolutionsPipelineSection() {
               </div>
             </article>
 
-            {/* STAGE 03 / 03 — Visual-First White Card */}
-            <article className="flex flex-col justify-between rounded-[2rem] bg-white p-7 text-[#1D323A] sm:p-9 lg:w-[42rem] lg:shrink-0 lg:flex-row lg:items-center lg:gap-8">
+            {/* STAGE 03 / 03 — Glass Card */}
+            <article className="glass-card flex flex-col justify-between p-7 text-[#1D323A] sm:p-9 lg:w-[42rem] lg:shrink-0 lg:flex-row lg:items-center lg:gap-8">
               <div className="flex flex-1 flex-col justify-between">
                 <div className="flex items-center gap-4">
                   <span className="inline-flex items-center gap-2 text-sm font-medium text-[#07A3B1]">

@@ -656,7 +656,7 @@ export function XweatherNavbar() {
               className="nav-dropdown-enter absolute top-full -left-4 -right-4 hidden pt-2 xl:block 2xl:-left-8 2xl:-right-8"
               onMouseEnter={() => setOpenMenu(activeDropdown.id)}
             >
-              <div className="flex flex-row gap-8 rounded-lg border border-teal-900/10 bg-white p-7 text-teal-900 shadow-[0_32px_70px_-24px_rgba(7,72,82,0.35)] 2xl:p-8">
+              <div className="glass-card flex flex-row gap-8 bg-white/88 p-7 text-teal-900 2xl:p-8">
                 {/* Left categories column */}
                 <div className="flex-1 space-y-6">
                   {activeDropdown.categories.map((cat, idx) => (

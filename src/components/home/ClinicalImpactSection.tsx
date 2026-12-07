@@ -114,7 +114,7 @@ function InlineReelPanel({
   return (
     <div
       className={cn(
-        "flex w-full flex-col overflow-hidden rounded-[1.75rem] border border-[#D5E6E3] bg-white shadow-[0_28px_60px_-28px_rgba(7,123,136,0.22)] sm:flex-row",
+        "glass-card flex w-full flex-col overflow-hidden sm:flex-row",
         dir === "down" && "reel-scroll-down",
         dir === "up" && "reel-scroll-up"
       )}
@@ -341,9 +341,10 @@ export function ClinicalImpactSection() {
     <section
       id="clinical-impact"
       data-nav-theme="light"
-      className="relative z-10 w-full scroll-mt-[var(--header-height)] bg-background py-20 sm:py-28"
+      className="bg-grad-ice relative z-10 w-full scroll-mt-[var(--header-height)] overflow-x-clip py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div aria-hidden="true" className="pointer-events-none absolute top-24 right-10 h-80 w-80 rounded-full bg-glass-teal/35 blur-[60px]" />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center lg:mb-16">
           <h2
             data-gsap-blur-heading="1"

@@ -79,9 +79,11 @@ export function InsightsSection() {
       ref={sectionRef}
       id="insights"
       data-nav-theme="light"
-      className="bg-white py-24 sm:py-32"
+      className="bg-grad-ice relative overflow-hidden py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-glass-teal/35 blur-[60px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-12 left-10 h-72 w-72 rounded-full bg-sky/45 blur-[60px]" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl">
           <span className="gridora-eyebrow">Our impact in numbers</span>
@@ -120,9 +122,9 @@ export function InsightsSection() {
           ))}
         </div>
 
-        {/* Gridora Asymmetric Testimonial Layout — Bright Fiture Brand Mint-Sky Featured Card */}
-        <div className="mt-16 grid gap-4 lg:grid-cols-[1.35fr_1fr]">
-          <article className="relative flex min-h-[25rem] flex-col justify-between overflow-hidden rounded-[2rem] border border-[#C6E4E1] bg-gradient-to-br from-[#E4F5F2] via-[#D6EFF2] to-[#BCE0EE] p-8 text-[#1D323A] sm:p-10">
+        {/* Gridora Asymmetric Testimonial Layout — Glass Cards over Tinted Surface */}
+        <div className="mt-16 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+          <article className="glass-card glass-card--interactive bg-grad-mint-sky relative flex min-h-[25rem] flex-col justify-between overflow-hidden p-8 text-[#1D323A] sm:p-10">
             <div className="relative z-10">
               <svg
                 width="36"
@@ -192,7 +194,7 @@ export function InsightsSection() {
                   {pair.map((item) => (
                     <article
                       key={item.id}
-                      className="flex flex-1 flex-col justify-between rounded-[2rem] bg-background p-7 text-teal-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EFF4F3] sm:p-8"
+                      className="glass-card glass-card--interactive flex flex-1 flex-col justify-between p-7 text-teal-900 sm:p-8"
                     >
                       <p className="text-[15.5px] leading-[1.6] text-[#324E55] sm:text-base">
                         &ldquo;{item.quote}&rdquo;
@@ -267,12 +269,17 @@ export function InsightsSection() {
                 href={`/case-studies/${cs.slug}`}
                 className="gsap-case-card group flex flex-col transition-transform duration-300 ease-out hover:-translate-y-1.5"
               >
-                <div className="aspect-[4/3.6] w-full overflow-hidden rounded-[1.25rem] bg-[#EFF3F2] transition-shadow duration-300 ease-out group-hover:shadow-[0_24px_48px_-24px_rgba(7,72,82,0.24)]">
+                <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-3xl bg-ice transition-shadow duration-300 ease-out group-hover:shadow-[0_24px_48px_-24px_rgba(7,72,82,0.28)]">
                   <img
                     src={cs.image}
                     alt={cs.clinicName}
                     className="h-full w-full object-cover object-[center_18%] transition-transform duration-600 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.03]"
                   />
+                  <div className="portfolio-hover-overlay pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="portfolio-hover-plate pointer-events-none absolute inset-x-3 bottom-3 translate-y-2 rounded-2xl p-3.5 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                    <p className="text-xs font-medium text-mint-cta">{cs.segment}</p>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white">{cs.goal}</p>
+                  </div>
                 </div>
 
                 <div className="mt-5 flex flex-1 flex-col justify-between">
