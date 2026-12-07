@@ -50,8 +50,36 @@ export default async function ResourceArticleDetailPage({
   );
   const recommendedServices = SERVICE_GROUPS.slice(0, 3);
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    author: { "@type": "Organization", name: "Fiture Health" },
+    publisher: { "@type": "Organization", name: "Fiture Health" },
+    mainEntityOfPage: `https://fiturehealth.com/resources/${article.slug}`,
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://fiturehealth.com/" },
+      { "@type": "ListItem", position: 2, name: "Resources", item: "https://fiturehealth.com/resources" },
+      { "@type": "ListItem", position: 3, name: article.title, item: `https://fiturehealth.com/resources/${article.slug}` },
+    ],
+  };
+
   return (
     <div className="bg-background pt-[var(--header-height)] text-[#1D323A]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* ================================================================
        * BAND 1 — XWEATHER EDITORIAL ARTICLE HERO (renewable_0.png)
        * ================================================================ */}

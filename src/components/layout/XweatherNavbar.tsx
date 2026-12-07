@@ -45,46 +45,69 @@ interface NavDropdownConfig {
 
 const NAV_CONFIG: NavDropdownConfig[] = [
   {
+    id: "about",
+    label: "About Us",
+    href: "/about",
+  },
+  {
     id: "services",
     label: "Services",
     categories: [
       {
-        label: "Clinic Growth & Ads",
+        label: "Clinic Social Media",
         items: [
           {
-            title: "Clinic Social Media",
-            description: "Instagram, Facebook, TikTok & doctor-led content",
+            title: "Clinic Social Media Marketing",
+            description:
+              "Done-for-you social media management for medical clinics in Singapore.",
             href: "/services/clinic-social-media-marketing",
           },
           {
-            title: "Google Ads for Clinics",
-            description: "High-intent medical SEM & appointment capture",
-            href: "/services/google-ads-for-clinics",
+            title: "Instagram & Facebook Marketing",
+            description:
+              "Strategic Instagram & Facebook marketing built specifically for medical clinics.",
+            href: "/services/instagram-facebook-marketing-for-clinics",
           },
           {
-            title: "Meta Ads for Clinics",
-            description: "Revenue-led Facebook & IG ads with in-house creatives",
-            href: "/services/meta-ads-for-clinics",
+            title: "All Services",
+            description:
+              "Integrated healthcare marketing solutions designed to attract patients and grow clinics.",
+            href: "/services",
           },
         ],
       },
       {
-        label: "Search, Maps & AI",
+        label: "Medical Marketing Services",
         items: [
           {
+            title: "Google Ads for Clinics",
+            description:
+              "Appear at the exact moment patients are actively searching for a doctor.",
+            href: "/services/google-ads-for-clinics",
+          },
+          {
+            title: "Meta Ads for Clinics",
+            description:
+              "Revenue-led Instagram and Facebook campaigns with in-house healthcare creatives.",
+            href: "/services/meta-ads-for-clinics",
+          },
+          {
+            title: "ChatGPT & AI Advertising",
+            description:
+              "Be visible where patients are starting to search — AI search and ChatGPT.",
+            href: "/services/chatgpt-ai-advertising-for-clinics",
+          },
+          {
             title: "Medical SEO, GEO & AEO",
-            description: "Discoverability on Google, ChatGPT, Gemini & Perplexity",
+            description:
+              "Rank on Google, Google Maps and AI search platforms like ChatGPT and Perplexity.",
             href: "/services/medical-seo-geo-aeo",
           },
           {
             title: "Google Business Profile",
-            description: "Google Maps Local Pack & multi-location visibility",
+            description:
+              "Be the first clinic patients see when they search on Google Maps.",
             href: "/services/google-business-profile-for-clinics",
-          },
-          {
-            title: "ChatGPT & AI Advertising",
-            description: "AI search visibility & Singapore policy readiness",
-            href: "/services/chatgpt-ai-advertising-for-clinics",
           },
         ],
       },
@@ -92,67 +115,70 @@ const NAV_CONFIG: NavDropdownConfig[] = [
         label: "Brands & Websites",
         items: [
           {
-            title: "Healthcare & Pharma Brands",
-            description: "B2B doctor collaborations & B2C consumer campaigns",
+            title: "Healthcare & Pharmaceutical Brand Marketing",
+            description:
+              "Strategic marketing for healthcare, aesthetics and pharmaceutical brands.",
             href: "/services/healthcare-pharmaceutical-brand-marketing",
           },
           {
-            title: "Medical Website Design",
-            description: "Custom clinic & pharma websites built for enquiries",
+            title: "Medical Website Design & Development",
+            description:
+              "Websites designed to attract patients, build trust and drive enquiries.",
             href: "/services/medical-clinic-healthcare-website-design",
-          },
-          {
-            title: "All Healthcare Services",
-            description: "Integrated healthcare marketing strategy & production",
-            href: "/services",
           },
         ],
       },
     ],
     featured: {
-      eyebrow: "Integrated Strategy",
+      eyebrow: "Our Services",
       title:
-        "Everything your healthcare brand needs to grow — across search, AI, social & paid media.",
-      ctaLabel: "Explore all services",
+        "Everything your clinic needs to attract patients, build trust and grow — under one roof.",
+      ctaLabel: "All services",
       ctaHref: "/services",
       image: "/images/clinics/aesthetic-clinic.jpg",
     },
   },
   {
-    id: "clinics",
-    label: "Clinics",
+    id: "industry",
+    label: "Industry",
     categories: [
       {
-        label: "Medical Specialties",
+        label: "Specialties",
         items: [
           {
             title: "Aesthetic Clinic",
-            description: "Treatment positioning, doctor reels & compliant ads",
+            description:
+              "Treatment positioning, doctor-led reels and compliant aesthetic acquisition.",
             href: "/clinics/aesthetic-clinic",
           },
           {
-            title: "Orthopaedic Clinic",
-            description: "Condition-led search visibility & specialist trust",
+            title: "Orthopedic Clinic",
+            description:
+              "Condition-led search visibility and specialist authority for orthopaedic practices.",
             href: "/clinics/orthopedic-clinic",
           },
           {
             title: "Dental Clinic",
-            description: "Local Maps SEO, implants & neighbourhood growth",
+            description:
+              "Local Maps SEO, implant demand capture and neighbourhood patient growth.",
             href: "/clinics/dental-clinic",
           },
           {
             title: "Eye Clinic",
-            description: "Cataract, myopia & multilingual patient education",
+            description:
+              "Cataract, myopia and ophthalmology patient education and search visibility.",
             href: "/clinics/eye-clinic",
           },
           {
             title: "Paediatric Clinic",
-            description: "Parent-focused local search & warm doctor content",
+            description:
+              "Parent-focused local search, Maps visibility and reassuring doctor content.",
             href: "/clinics/paediatric-clinic",
           },
           {
-            title: "All Clinic Specialties",
-            description: "Explore every healthcare sector we serve",
+            title: "All Specialties",
+            description:
+              "Explore healthcare marketing tailored to every medical specialty we serve.",
             href: "/clinics",
           },
         ],
@@ -162,82 +188,68 @@ const NAV_CONFIG: NavDropdownConfig[] = [
         items: [
           {
             title: "Doctors & Specialists",
-            description: "Personal branding, medical storytelling & authority",
+            description:
+              "Marketing systems that generate consistent, quality patient enquiries.",
             href: "/clinics/doctors-specialists",
           },
           {
-            title: "Medical Groups & Chains",
-            description: "Multi-branch governance & location acquisition",
+            title: "Medical Groups",
+            description:
+              "Brand alignment across outlets, group-wide lead generation and digital infrastructure.",
             href: "/clinics/medical-groups",
           },
           {
-            title: "Newly Established Clinics",
-            description: "12-week pre-launch websites, Maps & launch media",
+            title: "New Clinics",
+            description:
+              "Build your digital foundation from scratch so you open to a waiting list.",
             href: "/clinics/new-clinics",
           },
         ],
       },
     ],
     featured: {
-      eyebrow: "100+ Healthcare Brands",
+      eyebrow: "Who We Work With",
       title:
-        "A decade of healthcare marketing experience across Singapore & Malaysia.",
-      ctaLabel: "Explore clinic specialties",
+        "Trusted by over 50 clinics and healthcare brands across Singapore and Malaysia.",
+      ctaLabel: "Explore industries",
       ctaHref: "/clinics",
       image: "/images/clinics/medical-group.jpg",
     },
   },
   {
-    id: "work",
-    label: "Work",
+    id: "portfolio",
+    label: "Our Portfolio",
     categories: [
       {
-        label: "Featured Cases",
+        label: "Portfolio",
         items: [
           {
-            title: "EZRA Clinic",
-            description: "#EzraConversations women's health series with Dr Michelle Chia",
-            href: "/case-studies/ezra-clinic",
+            title: "Web Design & Development",
+            description:
+              "Websites designed to attract patients, build trust and drive enquiries.",
+            href: "/portfolio/web-design-development",
           },
           {
-            title: "Illumia Medical",
-            description: "Medical aesthetics brand repositioning & paid reach",
-            href: "/case-studies/illumia-medical",
+            title: "Social Media Marketing",
+            description:
+              "Real social media campaigns, doctor reels and clinic brand stories.",
+            href: "/portfolio/social-media-marketing",
           },
           {
-            title: "DermAlly Specialist Skin",
-            description: "Central & east Singapore search + eczema education",
-            href: "/case-studies/dermally",
-          },
-        ],
-      },
-      {
-        label: "More Clinics",
-        items: [
-          {
-            title: "Papilla Hair Care",
-            description: "Launching Salmon PDRN hair treatment in Singapore",
-            href: "/case-studies/papilla",
-          },
-          {
-            title: "MSDermatology",
-            description: "Mohs surgery positioning & GP referral workshops",
-            href: "/case-studies/msdermatology",
-          },
-          {
-            title: "All 9 Case Studies",
-            description: "Filter our verified portfolio by clinic specialty",
-            href: "/case-studies",
+            title: "All Work",
+            description:
+              "Browse our healthcare websites, social media campaigns and clinic case studies.",
+            href: "/portfolio",
           },
         ],
       },
     ],
     featured: {
-      eyebrow: "Verified Portfolio",
+      eyebrow: "Our Work",
       title:
-        "Real Singapore & Malaysia clinics, documented goals, and delivered scope.",
-      ctaLabel: "Browse all 9 cases",
-      ctaHref: "/case-studies",
+        "Real Campaigns. Real Healthcare Brands. Real Results.",
+      ctaLabel: "View all work",
+      ctaHref: "/portfolio",
       image: "/images/clinics/specialist-clinic.jpg",
     },
   },
@@ -246,68 +258,74 @@ const NAV_CONFIG: NavDropdownConfig[] = [
     label: "Resources",
     categories: [
       {
-        label: "Healthcare Guides",
+        label: "Explore",
         items: [
           {
-            title: "Beyond Social Media Growth",
-            description: "Connecting marketing spend to enquiries & clinic revenue",
-            href: "/resources/beyond-social-media-growing-your-clinic",
+            title: "Articles",
+            description:
+              "Insights, guides and updates on healthcare marketing, compliance and digital growth.",
+            href: "/resources",
           },
           {
-            title: "SEO, GEO & AEO Playbook",
-            description: "How AI search is changing patient discovery in Singapore",
-            href: "/resources/seo-geo-aeo-future-of-healthcare-search",
+            title: "Case Studies",
+            description:
+              "16 documented healthcare marketing engagements across Singapore and Malaysia.",
+            href: "/case-studies",
           },
           {
-            title: "HCSA Advertising Guide",
-            description: "Navigating Singapore MOH & HCSA boundaries for clinics",
-            href: "/resources/hcsa-advertising-regulations-singapore-clinics",
+            title: "FAQs",
+            description:
+              "Answers on healthcare marketing, HCSA compliance, timelines and working with us.",
+            href: "/#faq",
           },
         ],
       },
       {
-        label: "Pharma & Quick Links",
+        label: "Featured Articles",
         items: [
           {
-            title: "B2B vs B2C Pharma Guide",
-            description: "Engaging doctors, HCPs & eligible consumer audiences",
+            title: "Beyond Social Media: Growing Your Clinic",
+            description:
+              "How clinics build predictable patient enquiries beyond organic posting alone.",
+            href: "/resources/beyond-social-media-growing-your-clinic",
+          },
+          {
+            title: "SEO, GEO & AEO: Future of Healthcare Search",
+            description:
+              "How AI search and Google Overviews are reshaping patient discovery in Singapore.",
+            href: "/resources/seo-geo-aeo-future-of-healthcare-search",
+          },
+          {
+            title: "B2B vs B2C Healthcare & Pharma Marketing",
+            description:
+              "Navigating clinician engagement and consumer education across healthcare brands.",
             href: "/resources/b2b-vs-b2c-healthcare-pharmaceutical-marketing",
-          },
-          {
-            title: "Clinic Marketing FAQs",
-            description: "Answers on HCSA compliance, languages & channels",
-            href: "/#faq",
-          },
-          {
-            title: "All Healthcare Resources",
-            description: "Browse clinical playbooks, films & compliance briefs",
-            href: "/resources",
           },
         ],
       },
     ],
     featured: {
-      eyebrow: "Healthcare Playbooks",
-      title:
-        "Practical guides written exclusively for medical clinics and healthcare teams.",
-      ctaLabel: "Read healthcare guides",
+      eyebrow: "Insights",
+      title: "Stay Informed. Stay Ahead.",
+      ctaLabel: "View all articles",
       ctaHref: "/resources",
       image: "/images/articles/doctor-tablet.jpg",
     },
   },
   {
-    id: "about",
-    label: "About",
-    href: "/about",
+    id: "contact",
+    label: "Contact Us",
+    href: "/contact",
   },
 ];
 
 const TOP_DESTINATIONS: Record<string, string> = {
-  services: "/services",
-  clinics: "/clinics",
-  work: "/case-studies",
-  resources: "/resources",
   about: "/about",
+  services: "/services",
+  industry: "/clinics",
+  portfolio: "/portfolio",
+  resources: "/resources",
+  contact: "/contact",
 };
 
 export function XweatherNavbar() {
@@ -397,21 +415,26 @@ export function XweatherNavbar() {
 
   const quickSearchItems = [
     { label: "Clinic Social Media Marketing", href: "/services/clinic-social-media-marketing", tag: "Service" },
+    { label: "Instagram & Facebook Marketing", href: "/services/instagram-facebook-marketing-for-clinics", tag: "Service" },
     { label: "Google Ads for Clinics", href: "/services/google-ads-for-clinics", tag: "Service" },
     { label: "Meta Ads for Clinics", href: "/services/meta-ads-for-clinics", tag: "Service" },
     { label: "Medical SEO, GEO & AEO", href: "/services/medical-seo-geo-aeo", tag: "Service" },
     { label: "Google Business Profile", href: "/services/google-business-profile-for-clinics", tag: "Service" },
     { label: "ChatGPT & AI Advertising", href: "/services/chatgpt-ai-advertising-for-clinics", tag: "Service" },
-    { label: "Aesthetic Clinic Marketing", href: "/clinics/aesthetic-clinic", tag: "Clinic" },
-    { label: "Orthopaedic Clinic Marketing", href: "/clinics/orthopedic-clinic", tag: "Clinic" },
-    { label: "Dental Clinic Marketing", href: "/clinics/dental-clinic", tag: "Clinic" },
-    { label: "Eye Clinic Marketing", href: "/clinics/eye-clinic", tag: "Clinic" },
-    { label: "Paediatric Clinic Marketing", href: "/clinics/paediatric-clinic", tag: "Clinic" },
-    { label: "EZRA Clinic Case Study", href: "/case-studies/ezra-clinic", tag: "Work" },
-    { label: "DermAlly Specialist Skin", href: "/case-studies/dermally", tag: "Work" },
-    { label: "HCSA Advertising Compliance Guide", href: "/resources/hcsa-advertising-regulations-singapore-clinics", tag: "Guide" },
-    { label: "SEO, GEO & AEO Playbook", href: "/resources/seo-geo-aeo-future-of-healthcare-search", tag: "Guide" },
-    { label: "Book a Strategy Session", href: "/contact", tag: "Contact" },
+    { label: "Healthcare & Pharmaceutical Brand Marketing", href: "/services/healthcare-pharmaceutical-brand-marketing", tag: "Service" },
+    { label: "Medical Website Design & Development", href: "/services/medical-clinic-healthcare-website-design", tag: "Service" },
+    { label: "Aesthetic Clinic Marketing", href: "/clinics/aesthetic-clinic", tag: "Industry" },
+    { label: "Orthopedic Clinic Marketing", href: "/clinics/orthopedic-clinic", tag: "Industry" },
+    { label: "Dental Clinic Marketing", href: "/clinics/dental-clinic", tag: "Industry" },
+    { label: "Eye Clinic Marketing", href: "/clinics/eye-clinic", tag: "Industry" },
+    { label: "Paediatric Clinic Marketing", href: "/clinics/paediatric-clinic", tag: "Industry" },
+    { label: "Our Portfolio", href: "/portfolio", tag: "Portfolio" },
+    { label: "Social Media Portfolio", href: "/portfolio/social-media-marketing", tag: "Portfolio" },
+    { label: "Web Design Portfolio", href: "/portfolio/web-design-development", tag: "Portfolio" },
+    { label: "Case Studies", href: "/case-studies", tag: "Resources" },
+    { label: "SEO, GEO & AEO Playbook", href: "/resources/seo-geo-aeo-future-of-healthcare-search", tag: "Article" },
+    { label: "Beyond Social Media: Growing Your Clinic", href: "/resources/beyond-social-media-growing-your-clinic", tag: "Article" },
+    { label: "Let's Strategise Your Growth", href: "/contact", tag: "Contact" },
   ].filter(
     (item) =>
       !searchQuery.trim() ||
@@ -579,7 +602,7 @@ export function XweatherNavbar() {
               <Search className="h-4 w-4" />
             </button>
 
-            {/* WhatsApp Quick Link (labeled on desktop so visitors never guess) */}
+            {/* WhatsApp Quick Link */}
             <a
               href={SITE_META.whatsappUrl}
               target="_blank"
@@ -587,43 +610,25 @@ export function XweatherNavbar() {
               title="WhatsApp Singapore"
               aria-label="Message Fiture Health on WhatsApp"
               className={cn(
-                "flex h-9 w-9 items-center justify-center gap-1.5 transition-colors duration-200",
-                "rounded-full border xl:w-auto xl:rounded-lg xl:border-transparent xl:px-3 xl:text-[15px] xl:font-medium",
+                "flex h-9 w-9 items-center justify-center transition-colors duration-200",
+                "rounded-full border xl:rounded-lg xl:border-transparent",
                 isDark
                   ? "border-white/15 text-white hover:bg-white/10"
                   : "border-teal-900/15 text-teal-900 hover:bg-teal-900/8"
               )}
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
-              <span className="hidden xl:inline">WhatsApp</span>
             </a>
-
-            {/* Desktop secondary text-arrow link */}
-            <Link
-              href="/case-studies"
-              className={cn(
-                "hidden h-9 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-200 xl:inline-flex",
-                isDark
-                  ? "text-white hover:bg-white/10"
-                  : "text-[#1D323A] hover:bg-[#1D323A]/8"
-              )}
-            >
-              <span>View clinic work</span>
-              <ArrowRight className="h-4 w-4 shrink-0" />
-            </Link>
 
             {/* Desktop primary CTA */}
             <Link
               href={isHome ? "/#get-started" : "/contact"}
               className={cn(
-                "tactile-btn hidden h-10 px-4 text-[15px] xl:inline-flex",
+                "tactile-btn hidden h-10 whitespace-nowrap px-4 text-[14px] xl:inline-flex",
                 isDark ? "tactile-btn-mint" : "tactile-btn-primary"
               )}
             >
-              <span>Contact</span>
-              <span className="tactile-btn-arrow" aria-hidden="true">
-                <ArrowRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-              </span>
+              <span>Let&apos;s Strategise Your Growth ↗</span>
             </Link>
 
             {/* Mobile Hamburger Button (exact Xweather circular ghost button) */}
@@ -891,27 +896,21 @@ export function XweatherNavbar() {
             })}
           </div>
 
-          {/* Sticky Mobile Drawer Footer (exact Xweather bottom bar) */}
+          {/* Sticky Mobile Drawer Footer */}
           <div className="mx-4 flex items-center gap-3 border-t border-[#D9E2E0] py-4">
             <Link
               href={isHome ? "/#get-started" : "/contact"}
               onClick={() => setMobileOpen(false)}
               className="tactile-btn tactile-btn-primary h-10 flex-1 px-4 text-sm"
             >
-              <span>Contact</span>
-              <span className="tactile-btn-arrow" aria-hidden="true">
-                <ArrowRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-              </span>
+              <span>Let&apos;s Strategise Your Growth ↗</span>
             </Link>
             <Link
-              href="/case-studies"
+              href="/portfolio"
               onClick={() => setMobileOpen(false)}
-              className="tactile-btn tactile-btn-secondary h-10 flex-1 px-3 text-sm"
+              className="tactile-btn tactile-btn-secondary h-10 px-3 text-sm"
             >
-              <span>Clinic work</span>
-              <span className="tactile-btn-arrow" aria-hidden="true">
-                <ArrowRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-              </span>
+              <span>Our Portfolio</span>
             </Link>
           </div>
         </div>

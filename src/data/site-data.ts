@@ -166,12 +166,6 @@ export const SITE_META = {
 
 export const VERIFIED_CLIENTS: ClientBrand[] = [
   {
-    name: "Parkway",
-    logo: "/images/clients/parkway.png",
-    specialty: "Hospital & Specialist Network",
-    heightClass: "h-[22px]",
-  },
-  {
     name: "EZRA Clinic",
     logo: "/images/clients/ezra.png",
     specialty: "Women's Health Clinic",
@@ -206,24 +200,6 @@ export const VERIFIED_CLIENTS: ClientBrand[] = [
     logo: "/images/clients/redefine.png",
     specialty: "TCM Aesthetics",
     heightClass: "h-[18px]",
-  },
-  {
-    name: "Clarion",
-    logo: "/images/clients/clarion.png",
-    specialty: "Medical Practice",
-    heightClass: "h-[24px]",
-  },
-  {
-    name: "Stem Cell First",
-    logo: "/images/clients/stemcell.png",
-    specialty: "Regenerative Medicine",
-    heightClass: "h-[28px]",
-  },
-  {
-    name: "J Medical",
-    logo: "/images/clients/jmedical.png",
-    specialty: "Medical Group",
-    heightClass: "h-[30px]",
   },
 ];
 
@@ -656,7 +632,7 @@ export const CLINIC_SEGMENTS: ClinicSegment[] = [
       "Patient communication tailored to local clinic demographics",
       "Location-specific Google Business Profiles and paid acquisition attribution",
     ],
-    clients: ["DermAlly", "J Medical"],
+    clients: ["DermAlly", "Illumia Medical"],
     deliverables:
       "Multi-location Medical SEM, unified social governance, custom medical websites, and regional media planning.",
     image: "/images/portfolio/dermally-full.jpg",

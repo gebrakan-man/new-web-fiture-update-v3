@@ -518,7 +518,7 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
       {
         title: "Regional cross-border reach",
         detail:
-          "Multilingual capabilities in English, Mandarin, Bahasa Melayu and Bahasa Indonesia support both local and regional medical travellers.",
+          "Clear, accessible clinical communication supports both local Singapore patients and regional medical travellers researching eye care.",
       },
     ],
     relatedCaseSlugs: ["msdermatology", "dermally", "betterlife-clinic"],
@@ -530,9 +530,9 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
           "Adult children frequently lead online research via Google Search, AI platforms and Mandarin/English articles before accompanying parents to consultations. Our content and ad messaging address both caregiver questions and patient reassurance clearly.",
       },
       {
-        question: "Can Fiture Health create Mandarin content for our eye clinic?",
+        question: "How do you make technical ophthalmology treatments easier for patients to understand?",
         answer:
-          "Yes. Our in-house Singapore team produces culturally accurate healthcare copy, video scripts and campaigns across English, Mandarin, Bahasa Melayu and Bahasa Indonesia.",
+          "Our in-house Singapore team translates complex surgical options, recovery timelines and screening pathways into clear, clinically reviewed copy, video scripts and educational campaigns.",
       },
       {
         question: "How important is AI search (GEO & AEO) for ophthalmology?",
@@ -594,7 +594,7 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
         "Paediatrician near me",
         "Baby vaccination clinic Singapore",
         "Child eczema specialist Singapore",
-        "Paediatric clinic Mount Elizabeth / Parkway",
+        "Paediatric clinic Mount Elizabeth / Novena",
         "Child allergy doctor Singapore",
       ],
       ai: [
@@ -677,9 +677,9 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
     metaTitle: "Doctor Personal Branding & Marketing Singapore | Fiture Health",
     metaDescription:
       "Strategic personal branding, medical storytelling, doctor-led videos and digital visibility for doctors and specialists in Singapore.",
-    heroHeadline: "Your medical expertise deserves to be understood.",
+    heroHeadline: "Clinics & Doctors",
     heroSummary:
-      "Whether establishing your own practice, strengthening professional authority or communicating complex medical knowledge clearly, we build dignified doctor-led presence.",
+      "Whether you are an independent specialist, an established practice or a growing clinic group, we build marketing systems that generate consistent, quality patient enquiries.",
     heroImage: "/images/videos/ezra-michelle-chia.jpg",
     secondaryImage: "/images/portfolio/ezra-full.jpg",
     leadEyebrow: "Doctors & medical directors",
@@ -788,10 +788,9 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
     metaTitle: "Medical Group & Multi-Branch Clinic Marketing | Fiture Health",
     metaDescription:
       "Scalable marketing governance, multi-location SEO, Google Ads, Meta Ads and multilingual creative production for medical groups in Singapore & Malaysia.",
-    heroHeadline:
-      "Scale unified brand authority and branch-level patient acquisition across every location.",
+    heroHeadline: "Medical Groups & Healthcare Organisations",
     heroSummary:
-      "Multi-clinic groups require consistent brand and HCSA governance at the group level paired with agile local search, maps and paid campaigns per branch.",
+      "Multi-location practices and healthcare groups with complex marketing needs — from brand alignment across outlets to group-wide lead generation and digital infrastructure.",
     heroImage: "/images/clinics/medical-group.jpg",
     secondaryImage: "/images/portfolio/dermally-full.jpg",
     leadEyebrow: "Medical groups & regional chains",
@@ -818,7 +817,7 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
         step: "03",
         title: "Scalable monthly production",
         detail:
-          "Coordinated filming across multiple doctors and branches delivering ~40 monthly studio-grade productions at consistent quality.",
+          "Coordinated filming across multiple doctors and branches delivering consistent, studio-grade clinical content every month.",
       },
       {
         step: "04",
@@ -835,7 +834,7 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
       ],
       ai: [
         "“Which specialist medical groups have branches in both central and eastern Singapore?”",
-        "“How can I book with a Mandarin or Bahasa-speaking specialist in Singapore?”",
+        "“How can I book a consultation with a multi-location specialist group in Singapore?”",
       ],
     },
     coreServices: [
@@ -871,9 +870,9 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
           "Standardised compliance checklists keep every doctor reel, outlet listing and campaign aligned with HCSA.",
       },
       {
-        title: "Multilingual regional fluency",
+        title: "Regional Singapore & Malaysia reach",
         detail:
-          "In-house EN, ZH, Bahasa Melayu and Bahasa Indonesia capability supports Singapore, Malaysia and cross-border patient groups.",
+          "Integrated strategy and creative production built for multi-location medical groups serving patients across Singapore and Malaysia.",
       },
     ],
     relatedCaseSlugs: ["dermally", "stem-cell-first", "betterlife-clinic"],
@@ -899,10 +898,9 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
     metaTitle: "New Medical Clinic Launch Marketing Singapore | Fiture Health",
     metaDescription:
       "Pre-launch marketing for newly established medical clinics in Singapore. Brand positioning, custom websites, Google Maps setup, doctor films and launch campaigns.",
-    heroHeadline:
-      "Build patient trust and search visibility before your clinic doors open.",
+    heroHeadline: "Starting a New Clinic? Start Right.",
     heroSummary:
-      "Launching a new medical practice takes coordinated execution across branding, website development, Google Business Profile verification, doctor filming and day-one acquisition.",
+      "We help new clinics build their entire digital foundation from scratch — brand identity, website, Google Business Profile, social media and launch campaigns — so you open your doors to a waiting list, not an empty calendar.",
     heroImage: "/images/clinics/new-clinic.jpg",
     secondaryImage: "/images/portfolio/redefine-full.jpg",
     leadEyebrow: "Pre-launch & new clinics",
@@ -940,13 +938,13 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
     ],
     searchQueries: {
       google: [
-        "New clinic name & founding doctor",
-        "Specialist clinic near [new location]",
-        "Priority treatment + Singapore",
+        "New specialist clinic and founding doctor Singapore",
+        "Specialist clinic near Orchard or Novena",
+        "Priority treatment Singapore",
       ],
       ai: [
-        "“What medical services does [Clinic Name] offer in Singapore?”",
-        "“Who is the founding doctor at [Clinic Name]?”",
+        "“What medical services does a newly opened specialist clinic offer in Singapore?”",
+        "“How do I check a founding doctor's credentials before booking in Singapore?”",
       ],
     },
     coreServices: [

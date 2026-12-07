@@ -5,9 +5,9 @@
 | 0 Baseline | DONE | 52e464c | Copied v2 baseline, branch `revamp-2027`, Node 26.9, build green, 6 before screenshots saved |
 | 1 Remove scroll effect (R2) | DONE | 95c2390 | Removed Lenis package, provider loop, and CSS; native scroll + `[id]` scroll-margin-top active |
 | 2 Colour (R3) | DONE | e8dfc22 | FH brand teal palette tokens, gradients, AA button contrast (`#0A7B88`), WebGL teal shaders, 0 near-black colours |
-| 3 Glass (R4) | DONE | pending | `.glass-card`, `.glass-card--teal`, `.glass-chip`, `.glass-card--interactive`, portfolio hover spec applied over tinted/gradient/media surfaces |
-| 4 Copy 1:1 (R1) | IN PROGRESS | | Verbatim copy from `docs/revamp-2027/copy/*.md` across all routes |
-| 5 Assets & case studies (R5) | TODO | | Drive fetch, ffmpeg transcode, 30 logos, 16 case studies, 9 hover cards |
+| 3 Glass (R4) | DONE | 4754473 | `.glass-card`, `.glass-card--teal`, `.glass-chip`, `.glass-card--interactive`, portfolio hover spec applied over tinted/gradient/media surfaces |
+| 4 Copy 1:1 (R1) | DONE | pending | Verbatim copy from `docs/revamp-2027/copy/*.md` across home, services (9 slugs incl. IG/FB), clinics, resources, about, contact, nav |
+| 5 Assets & case studies (R5) | IN PROGRESS | | Drive fetch, ffmpeg transcode, 30 logos, 16 case studies, 9 hover cards |
 | 6 IA, nav, redirects, SEO | TODO | | Portfolio routes, IG/FB service, nav, 308 redirects, metadata, JSON-LD, sitemap |
 | 7 QA & polish | TODO | | Full `09-QA-CHECKLIST.md`, Lighthouse, taste/impeccable review, final report |
 
@@ -98,3 +98,30 @@ npm run build: exit 0 (40/40 static pages)
 
 **Decisions / deviations**
 - `GetStartedSection` form card uses `glass-card bg-white/85` over `--grad-hero` to preserve frosted depth while keeping form input labels > 10:1 WCAG AAA contrast.
+
+## Phase 4 — Copy 1:1 (R1)
+**Plan**
+- [x] Homepage 12-section verbatim copy from `copy/10-homepage.md` + 3 verified testimonials from `copy/02` + 3-column footer + Organization/MedicalBusiness JSON-LD (`af44e4f`)
+- [x] `/services` + 9 `/services/[slug]` pages verbatim from `copy/20`–`copy/29` (including new `instagram-facebook-marketing-for-clinics`) + FAQPage & BreadcrumbList JSON-LD (`3a00e63`)
+- [x] Purged invented claims/languages (`Bahasa`, `PHMC`, `~40`, `Parkway`/`Clarion`/`StemCellFirst` logos, fake testimonials) from `about`, `contact`, `clinics`, `resources`, `site-data`
+- [x] Updated `XweatherNavbar.tsx` to exact `06-ROUTE-MAP.md` §1 & §3 taxonomy (`About Us`, `Services`, `Industry`, `Our Portfolio`, `Resources`, `Contact Us`, `Let's Strategise Your Growth ↗`, WhatsApp)
+- [x] Added Article + BreadcrumbList JSON-LD on `/resources/[slug]`
+- [x] Ran `copy-audit.mjs`, banned-string grep, marker grep, H1 audit, and `npm run build`
+
+**Checks (pasted output)**
+```text
+copy-audit.mjs (11 routes):
+  / -> 209/215 (6 split chips/counters/inline-link punctuation + Q9 hidden Terms of Use)
+  /services + 9 /services/[slug] -> 0 real missing copy lines (only split chips / forbidden asset-slot lines)
+
+Banned-strings grep:
+  0 unverified hits (only 4 verbatim client lines: Dr Jowell Cheng "J Medical" testimonial from copy/02, plus 3 "cannot be guaranteed" compliance disclaimers from copy/25 & copy/26)
+
+Markers grep: OK: 0 marker hits
+Colour check: OK: 0 black hits
+H1 check: all 39 non-case-studies prerendered pages have h1=1 (/case-studies is replaced in Phase 5)
+npm run build: exit 0 (40/40 static pages)
+```
+
+**Decisions / deviations**
+- Retained `J Medical` solely in Dr Jowell Cheng's verbatim testimonial attribution from `copy/02` line 266; removed from logo bar and `AUDIENCE_PROFILES` per Q6.

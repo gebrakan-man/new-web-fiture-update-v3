@@ -19,7 +19,6 @@ const TOPICS = [
   "Clinic Growth",
   "SEO, GEO & AEO",
   "Healthcare & Pharma",
-  "Compliance",
 ];
 
 function XweatherLabel({ children }: { children: React.ReactNode }) {
@@ -79,17 +78,16 @@ export function ResourcesHub() {
         <div className="xweather-container">
           <div className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
             <div>
-              <XweatherLabel>Resources &amp; insights</XweatherLabel>
+              <XweatherLabel>Insights</XweatherLabel>
               <h1 className="font-heading mt-4 text-[2.45rem] font-light leading-[1.06] tracking-[-0.04em] text-[#1D323A] sm:text-[3.65rem] 2xl:text-[4.35rem]">
-                Healthcare marketing guides for Singapore clinics.
+                Stay Informed. Stay Ahead.
               </h1>
             </div>
 
             <div className="space-y-5 lg:max-w-md lg:justify-self-end">
               <p className="text-[15.5px] leading-relaxed text-ink-secondary">
-                Field-tested playbooks on Singapore HCSA advertising rules,
-                Medical SEO, GEO &amp; AEO, and filming doctor-led education
-                inside busy clinics.
+                Insights, guides and updates on healthcare marketing, compliance
+                and digital growth in Singapore.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <TactileButton

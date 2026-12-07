@@ -32,7 +32,7 @@ const SPECIALTY_TIMELINE = [
     step: "02",
     title: "Doctor-led clinical clarity",
     detail:
-      "We tailor scripts, visual tone and multilingual EN/ZH/MS/ID messaging so specialists speak with authentic clinical authority.",
+      "We tailor scripts, visual tone and patient-facing education so specialists speak with authentic clinical authority.",
   },
   {
     step: "03",
