@@ -68,13 +68,13 @@ export function ResourcesHub() {
   const featuredFilm = FEATURED_VIDEOS[1] ?? FEATURED_VIDEOS[0];
 
   return (
-    <div className="bg-[#F7F8F7] pt-[var(--header-height)] text-[#1D323A]">
+    <div className="bg-background pt-[var(--header-height)] text-[#1D323A]">
       {/* ================================================================
        * BAND 1: 100% XWEATHER AUTOMOTIVE HERO (Light Canvas + Wide Visual Photo)
        * ================================================================ */}
       <section
         data-nav-theme="light"
-        className="bg-[#F7F8F7] pt-14 pb-16 sm:pt-20 sm:pb-24"
+        className="bg-background pt-14 pb-16 sm:pt-20 sm:pb-24"
       >
         <div className="xweather-container">
           <div className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
@@ -86,7 +86,7 @@ export function ResourcesHub() {
             </div>
 
             <div className="space-y-5 lg:max-w-md lg:justify-self-end">
-              <p className="text-[15.5px] leading-relaxed text-[#3F3F3F]">
+              <p className="text-[15.5px] leading-relaxed text-ink-secondary">
                 Field-tested playbooks on Singapore HCSA advertising rules,
                 Medical SEO, GEO &amp; AEO, and filming doctor-led education
                 inside busy clinics.
@@ -125,7 +125,7 @@ export function ResourcesHub() {
       {/* ================================================================
        * BAND 2: XWEATHER EDITORIAL VISUAL SPLIT FEATURE
        * ================================================================ */}
-      <section data-nav-theme="light" className="bg-[#F7F8F7] pb-20 sm:pb-28">
+      <section data-nav-theme="light" className="bg-background pb-20 sm:pb-28">
         <div className="xweather-container">
           <div className="grid items-center gap-10 border-t border-[#D9E2E0] pt-16 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
@@ -181,7 +181,7 @@ export function ResourcesHub() {
               <h2 className="font-heading mt-4 text-3xl font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-4xl">
                 See how doctor-led films build trust before the consult.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#3F3F3F]">
+              <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
                 Watch a real Fiture Health clinic film produced in Singapore —
                 scripted for clarity, calm pacing, and full HCSA compliance.
               </p>
@@ -208,8 +208,8 @@ export function ResourcesHub() {
                   alt={featuredFilm.filmTitle}
                   className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07191F]/80 via-[#07191F]/15 to-transparent" />
-                <span className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#07191F]/55 text-white backdrop-blur-md shadow-2xl transition-all duration-300 group-hover:scale-110 group-hover:border-[#8FD6C6] group-hover:bg-[#07A3B1]">
+                <div className="absolute inset-0 bg-gradient-to-t from-teal-950/80 via-teal-950/15 to-transparent" />
+                <span className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-teal-950/55 text-white backdrop-blur-md shadow-2xl transition-all duration-300 group-hover:scale-110 group-hover:border-[#8FD6C6] group-hover:bg-[#07A3B1]">
                   <Play className="ml-0.5 h-6 w-6 fill-current" />
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-6">
@@ -269,7 +269,7 @@ export function ResourcesHub() {
                 <div>
                   {/* Exact Xweather Top Meta Row (thin rectangular tag + right readTime) */}
                   <div className="mb-4 flex items-center justify-between gap-2 text-xs">
-                    <span className="rounded-[4px] border border-[#D4E4E1] bg-[#F7F8F7] px-2.5 py-0.5 font-mono-tech text-[#07A3B1]">
+                    <span className="rounded-[4px] border border-[#D4E4E1] bg-background px-2.5 py-0.5 font-mono-tech text-[#07A3B1]">
                       {article.category}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[#5C7278]">
@@ -332,7 +332,7 @@ export function ResourcesHub() {
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-[#07191F]/70 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-teal-950/70 p-4 backdrop-blur-md"
             role="dialog"
             aria-modal="true"
             onClick={(e) => {
@@ -363,7 +363,7 @@ export function ResourcesHub() {
                 <h2 className="font-heading mt-6 text-2xl font-normal leading-snug tracking-[-0.02em] text-[#1D323A]">
                   {reading.title}
                 </h2>
-                <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-[#3F3F3F]">
+                <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-ink-secondary">
                   {reading.body.map((p) => (
                     <p key={p}>{p}</p>
                   ))}

@@ -3,9 +3,9 @@
 | Phase | Status | Commit | Notes |
 |---|---|---|---|
 | 0 Baseline | DONE | 52e464c | Copied v2 baseline, branch `revamp-2027`, Node 26.9, build green, 6 before screenshots saved |
-| 1 Remove scroll effect (R2) | DONE | pending | Removed Lenis package, provider loop, and CSS; native scroll + `[id]` scroll-margin-top active |
-| 2 Colour (R3) | IN PROGRESS | | FH brand teal palette; zero black/near-black |
-| 3 Glass (R4) | TODO | | `.glass-*` utilities applied over tint/gradient/media only |
+| 1 Remove scroll effect (R2) | DONE | 95c2390 | Removed Lenis package, provider loop, and CSS; native scroll + `[id]` scroll-margin-top active |
+| 2 Colour (R3) | DONE | pending | FH brand teal palette tokens, gradients, AA button contrast (`#0A7B88`), WebGL teal shaders, 0 near-black colours |
+| 3 Glass (R4) | IN PROGRESS | | Adding `.glass-*` utilities and applying to card families over tinted/gradient/media surfaces |
 | 4 Copy 1:1 (R1) | TODO | | Verbatim copy from `docs/revamp-2027/copy/*.md` across all routes |
 | 5 Assets & case studies (R5) | TODO | | Drive fetch, ffmpeg transcode, 30 logos, 16 case studies, 9 hover cards |
 | 6 IA, nav, redirects, SEO | TODO | | Portfolio routes, IG/FB service, nav, 308 redirects, metadata, JSON-LD, sitemap |
@@ -64,3 +64,21 @@ Generating static pages (40/40) — exit code 0
 
 **Decisions / deviations**
 - None of the GSAP ScrollTrigger components used `ScrollTrigger.scrollerProxy` or `lenis.on('scroll', ...)`; all ScrollTriggers already run directly against native window scroll.
+
+## Phase 2 — Colour (R3)
+**Plan**
+- [x] Add brand teal palette tokens (`--color-teal-950` through `--color-ice-50`) and gradients (`--grad-hero`, `--grad-ice`, `--grad-mint-sky`) in `src/app/globals.css`
+- [x] Sweep all dark/black hexes (`#062830`, `#07191F`, `#0B222A`, `#0B252E`, `#0F2F39`, `#064E59`, `#3F3F3F`, `#000`, `bg-black`) to brand teal tokens across 27 files
+- [x] Update WebGL shaders in `StarfieldAtmosphereCanvas.tsx` and `LiveGradientCanvas.tsx` to `#053A42` -> `#074852` base with `#9BDFDF` / `#E5FFFF` glow and particles
+- [x] Fix primary button contrast (`#0A7B88` white text, WCAG AA >= 5.1:1); logged as Q20
+- [x] Verify both `09` §2 checks and `npm run build`
+
+**Checks (pasted output)**
+```text
+09 §2 grep: 0 hits
+09 §2 luminance sweep: OK no near-black colours
+npm run build: exit 0 (40/40 static pages)
+```
+
+**Decisions / deviations**
+- Applied `#0A7B88` (`teal-700`) with white text for primary buttons (Q20).

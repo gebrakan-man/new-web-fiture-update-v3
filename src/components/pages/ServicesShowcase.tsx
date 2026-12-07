@@ -200,7 +200,7 @@ export function ServicesShowcase() {
   };
 
   return (
-    <div className="bg-[#F7F8F7] text-[#1D323A]">
+    <div className="bg-background text-[#1D323A]">
       {/* ================================================================
        * BAND 1: BRIGHT FITURE BRAND HERO (Exact Xweather Protect geometry)
        * ================================================================ */}
@@ -249,7 +249,7 @@ export function ServicesShowcase() {
             </div>
 
             <div className="flex flex-col gap-5 lg:max-w-[410px]">
-              <p className="text-[15px] leading-relaxed text-[#3F3F3F]">
+              <p className="text-[15px] leading-relaxed text-ink-secondary">
                 From patient acquisition and brand positioning to creative
                 production and AI-powered digital visibility — integrated under
                 one healthcare marketing strategy.
@@ -276,7 +276,7 @@ export function ServicesShowcase() {
        * BAND 2: XWEATHER PROTECT TABBED SHOWCASE + ALTERNATING BORDERLESS SPLITS
        * Exact architecture of new-web-fiture.vercel.app/services#video-content
        * ================================================================ */}
-      <section data-nav-theme="light" className="bg-[#F7F8F7] py-20 sm:py-28">
+      <section data-nav-theme="light" className="bg-background py-20 sm:py-28">
         <div className="xweather-container">
           <div className="mx-auto max-w-3xl text-center">
             <p className="font-mono-tech inline-flex items-center gap-2 text-xs text-[#07A3B1]">
@@ -316,7 +316,7 @@ export function ServicesShowcase() {
                 <h3 className="font-heading mt-3 text-[1.75rem] font-light leading-[1.15] tracking-[-0.03em] text-[#1D323A] sm:text-[2.25rem]">
                   {activeGroup.headline}
                 </h3>
-                <p className="mt-4 text-[15px] leading-relaxed text-[#3F3F3F]">
+                <p className="mt-4 text-[15px] leading-relaxed text-ink-secondary">
                   {activeGroup.summary}
                 </p>
 
@@ -356,7 +356,7 @@ export function ServicesShowcase() {
                     <p className="font-mono-tech text-xs font-medium text-[#07A3B1]">
                       Client example · {activeGroup.exampleClient}
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed text-[#3F3F3F]">
+                    <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
                       {activeGroup.exampleOutput}
                     </p>
                   </div>
@@ -392,7 +392,7 @@ export function ServicesShowcase() {
                     <h3 className="font-heading mt-3 text-[1.85rem] font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-[2.4rem]">
                       {group.headline}
                     </h3>
-                    <p className="mt-4 text-[15.5px] leading-relaxed text-[#3F3F3F]">
+                    <p className="mt-4 text-[15.5px] leading-relaxed text-ink-secondary">
                       {group.summary}
                     </p>
 
@@ -611,7 +611,7 @@ export function ServicesShowcase() {
                         {plan.name}
                       </h3>
                       {plan.featured && (
-                        <span className="rounded-full bg-[#07A3B1] px-2.5 py-0.5 text-[11px] font-medium text-white">
+                        <span className="rounded-full bg-teal-700 px-2.5 py-0.5 text-[11px] font-medium text-white">
                           Popular
                         </span>
                       )}
@@ -635,7 +635,7 @@ export function ServicesShowcase() {
                       <span className="text-xs text-[#5C7278]">{plan.unit}</span>
                     </div>
 
-                    <ul className="mt-7 space-y-3 text-[13px] text-[#3F3F3F]">
+                    <ul className="mt-7 space-y-3 text-[13px] text-ink-secondary">
                       {plan.inherits && (
                         <li className="flex items-start gap-2.5 font-semibold text-[#07A3B1]">
                           <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#07A3B1]" />
@@ -818,7 +818,7 @@ export function ServicesShowcase() {
                         )}
                       >
                         <div className="overflow-hidden">
-                          <p className="pr-6 pb-6 pl-[4.25rem] text-sm leading-[1.6] text-[#3F3F3F] sm:pr-10 sm:pb-7 sm:pl-[4.5rem] sm:text-[15px]">
+                          <p className="pr-6 pb-6 pl-[4.25rem] text-sm leading-[1.6] text-ink-secondary sm:pr-10 sm:pb-7 sm:pl-[4.5rem] sm:text-[15px]">
                             {item.answer}
                           </p>
                         </div>

@@ -52,7 +52,7 @@ export function VideoModalProvider({ children }: { children: ReactNode }) {
       {children}
       {activeVideo && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#06151A]/85 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-teal-950/85 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-label={activeVideo.filmTitle}
@@ -60,7 +60,7 @@ export function VideoModalProvider({ children }: { children: ReactNode }) {
             if (e.target === e.currentTarget) setActiveVideo(null);
           }}
         >
-          <div className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#07191F] text-[#E8F3F1] shadow-2xl">
+          <div className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-teal-950 text-[#E8F3F1] shadow-2xl">
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
               <div>
                 <p className="font-mono-tech text-xs text-[#8FD6C6]">
@@ -85,13 +85,13 @@ export function VideoModalProvider({ children }: { children: ReactNode }) {
                   type="button"
                   onClick={() => setActiveVideo(null)}
                   aria-label="Close video"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white hover:text-[#07191F]"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white hover:text-teal-950"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
-            <div className="aspect-video w-full bg-black">
+            <div className="aspect-video w-full bg-teal-950">
               <iframe
                 src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?autoplay=1&rel=0`}
                 title={activeVideo.filmTitle}

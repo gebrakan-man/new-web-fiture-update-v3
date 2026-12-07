@@ -108,7 +108,7 @@ export function CaseStudiesExplorer() {
   const featured = PORTFOLIO_CASES[0];
 
   return (
-    <div className="bg-[#F7F8F7] text-[#1D323A]">
+    <div className="bg-background text-[#1D323A]">
       {/* Bright Fiture Brand Xweather-Style Editorial Header Band */}
       <section
         data-nav-theme="light"
@@ -122,7 +122,7 @@ export function CaseStudiesExplorer() {
                 Real Healthcare Brands. Real Marketing Challenges. Strategic
                 Solutions.
               </h1>
-              <p className="max-w-md text-[15px] leading-relaxed text-[#3F3F3F]">
+              <p className="max-w-md text-[15px] leading-relaxed text-ink-secondary">
                 Nine documented portfolio engagements across women&apos;s
                 health, medical aesthetics, dermatology, mental health, and
                 regional healthcare groups.
@@ -152,7 +152,7 @@ export function CaseStudiesExplorer() {
         {selectedCategory === "all" && (
           <section
             data-nav-theme="light"
-            className="bg-[#F7F8F7] pt-16 pb-8 sm:pt-24 sm:pb-12"
+            className="bg-background pt-16 pb-8 sm:pt-24 sm:pb-12"
           >
             <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
               <div className="grid items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-16">
@@ -163,7 +163,7 @@ export function CaseStudiesExplorer() {
                   <h2 className="font-heading mt-4 text-3xl font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-[2.6rem]">
                     {featured.clinicName}
                   </h2>
-                  <p className="mt-4 text-[15px] leading-relaxed text-[#3F3F3F]">
+                  <p className="mt-4 text-[15px] leading-relaxed text-ink-secondary">
                     {featured.goal}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-[#5C7278]">
@@ -203,7 +203,7 @@ export function CaseStudiesExplorer() {
         {/* ================================================================
          * XWEATHER RENEWABLE ENERGY 1:1 INTERACTIVE 3-COLUMN LIFECYCLE SHOWCASE
          * ================================================================ */}
-        <section data-nav-theme="light" className="bg-[#F7F8F7] py-16 sm:py-24">
+        <section data-nav-theme="light" className="bg-background py-16 sm:py-24">
           <div className="xweather-container">
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
@@ -298,7 +298,7 @@ export function CaseStudiesExplorer() {
                         <p className="font-mono-tech text-xs text-[#07A3B1]">
                           Challenge &amp; objective
                         </p>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#3F3F3F]">
+                        <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                           {activeCase.goal}
                         </p>
                       </div>
@@ -335,7 +335,7 @@ export function CaseStudiesExplorer() {
                         <p className="text-xs font-semibold text-[#07A3B1]">
                           Singapore HCSA &amp; MOH compliance
                         </p>
-                        <p className="mt-1 text-xs leading-relaxed text-[#3F3F3F]">
+                        <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
                           Every script, landing page, and paid campaign was
                           reviewed against MOH advertising guidelines prior to
                           publication.
@@ -405,7 +405,7 @@ export function CaseStudiesExplorer() {
                     <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A] group-hover:text-[#07A3B1]">
                       {off.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#3F3F3F]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                       {off.body}
                     </p>
                   </div>

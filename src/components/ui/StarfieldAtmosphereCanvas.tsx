@@ -75,13 +75,14 @@ const FRAGMENT_SHADER = `
     vec2 px = gl_FragCoord.xy;
     float t = u_time;
 
-    // Base Fiture Health deep obsidian sky (#07191F)
-    vec3 obsidian = vec3(0.0275, 0.0980, 0.1216);
-    vec3 deepTeal = vec3(0.0392, 0.4824, 0.5333);  // #0A7B88
-    vec3 softMint = vec3(0.5608, 0.8392, 0.7765);  // #8FD6C6
-    vec3 mistGlow = vec3(0.8431, 0.9373, 0.9137);  // #D7EFE9
+    // Base Fiture Health brand deep teal sky (#053A42 -> #074852)
+    vec3 tealDeep = vec3(0.0196, 0.2275, 0.2588);  // #053A42 (teal-950)
+    vec3 tealBase = vec3(0.0275, 0.2824, 0.3216);  // #074852 (teal-900)
+    vec3 deepTeal = vec3(0.0392, 0.4824, 0.5333);  // #0A7B88 (teal-700)
+    vec3 mintCta  = vec3(0.6078, 0.8745, 0.8745);  // #9BDFDF (mint-cta)
+    vec3 iceGlow  = vec3(0.8980, 1.0000, 1.0000);  // #E5FFFF (ice)
 
-    vec3 color = obsidian;
+    vec3 color = mix(tealDeep, tealBase, smoothstep(0.0, 1.0, uv.y));
 
     // Homepage-only atmospheric light bloom (Xweather geometry, Fiture Health palette)
     if (u_showLight > 0.5) {
@@ -105,19 +106,19 @@ const FRAGMENT_SHADER = `
       // Soft atmospheric cloud texture modulation
       float cloud = 0.78 + 0.22 * atmWave(aspectUv * 1.6, t * 0.45);
 
-      // Seamless vertical falloff so bottom of footer settles smoothly into obsidian
+      // Seamless vertical falloff so bottom of footer settles smoothly into deep teal
       float verticalFade = smoothstep(0.08, 0.92, uv.y);
 
       float glowTeal = clamp((domeA * 0.72 + domeB * 0.55) * cloud * verticalFade, 0.0, 1.0);
       float glowMint = clamp(pow(domeA, 1.6) * 0.58 * cloud * verticalFade, 0.0, 1.0);
-      float glowMist = clamp(pow(domeA, 2.8) * 0.34 * cloud * verticalFade, 0.0, 1.0);
+      float glowIce = clamp(pow(domeA, 2.8) * 0.34 * cloud * verticalFade, 0.0, 1.0);
 
       color = mix(color, deepTeal, glowTeal * 0.68);
-      color = mix(color, softMint, glowMint * 0.52);
-      color = mix(color, mistGlow, glowMist * 0.42);
+      color = mix(color, mintCta, glowMint * 0.48);
+      color = mix(color, iceGlow, glowIce * 0.36);
     }
 
-    // 3-layer moving white starfield across the ENTIRE canvas (top to bottom, never cut off)
+    // 3-layer moving mint/ice starfield across the ENTIRE canvas
     // Calm diagonal drift speed matching Xweather
     float s1 = starLayer(px, 42.0, vec2(5.5, -2.8), t, 0.78, 1.15);
     float s2 = starLayer(px + 137.0, 68.0, vec2(9.5, -4.5), t, 0.82, 1.55);
@@ -127,7 +128,7 @@ const FRAGMENT_SHADER = `
 
     // Slight legibility softening near very bottom while keeping stars clearly visible everywhere
     float starVisibility = mix(0.62, 1.0, smoothstep(0.0, 0.55, uv.y));
-    vec3 starColor = mix(vec3(0.92, 0.98, 0.97), vec3(1.0, 1.0, 1.0), 0.7);
+    vec3 starColor = mix(mintCta, iceGlow, 0.65);
     color += starColor * stars * starVisibility * 0.85;
 
     gl_FragColor = vec4(color, 1.0);

@@ -182,7 +182,7 @@ function InlineReelPanel({
           <h3 className="font-heading mt-1 text-2xl font-medium tracking-[-0.03em] text-[#1D323A]">
             {item.cardTitle}
           </h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#3F3F3F]">
+          <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
             {item.strategyCopy}
           </p>
 
@@ -190,7 +190,7 @@ function InlineReelPanel({
             {item.metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="rounded-xl border border-[#DCECE9] bg-[#F6FBFA] px-3.5 py-3"
+                className="rounded-xl border border-[#DCECE9] bg-background px-3.5 py-3"
               >
                 <p className="font-heading text-2xl font-medium tracking-[-0.03em] text-[#1D323A] tabular-nums">
                   {metric.value}
@@ -341,7 +341,7 @@ export function ClinicalImpactSection() {
     <section
       id="clinical-impact"
       data-nav-theme="light"
-      className="relative z-10 w-full scroll-mt-[var(--header-height)] bg-[#F6FBFA] py-20 sm:py-28"
+      className="relative z-10 w-full scroll-mt-[var(--header-height)] bg-background py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center lg:mb-16">
@@ -381,7 +381,7 @@ export function ClinicalImpactSection() {
                       {item.heading}
                     </h3>
 
-                    <p className="text-[15.5px] leading-[1.6] text-[#3F3F3F] sm:text-base">
+                    <p className="text-[15.5px] leading-[1.6] text-ink-secondary sm:text-base">
                       {item.description}
                     </p>
 

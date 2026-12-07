@@ -101,13 +101,13 @@ export function InsightsSection() {
               key={metric.label}
               className="gsap-insight-kpi border-t border-[#D9E2E0] pt-6"
             >
-              <p className="font-heading tabular-nums text-5xl font-semibold tracking-[-0.035em] text-[#062830] sm:text-[3.5rem]">
+              <p className="font-heading tabular-nums text-5xl font-semibold tracking-[-0.035em] text-teal-900 sm:text-[3.5rem]">
                 <AnimatedCounter
                   target={metric.numericTarget}
                   suffix={metric.suffix}
                 />
               </p>
-              <p className="mt-3 text-base font-semibold text-[#062830]">
+              <p className="mt-3 text-base font-semibold text-teal-900">
                 {metric.label}
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-[#506C73]">
@@ -147,14 +147,14 @@ export function InsightsSection() {
 
             <div className="relative z-10 mt-8 flex items-center justify-between gap-4 border-t border-[#07A3B1]/15 pt-6">
               <div className="flex items-center gap-3.5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#07A3B1] text-xs font-semibold text-white">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal-700 text-xs font-semibold text-white">
                   {featuredTestimonial.initials}
                 </span>
                 <div>
                   <p className="text-[15px] font-medium text-[#1D323A]">
                     {featuredTestimonial.author}
                   </p>
-                  <p className="text-[13.5px] text-[#3F3F3F]">
+                  <p className="text-[13.5px] text-ink-secondary">
                     {featuredTestimonial.role}, {featuredTestimonial.clinic}
                   </p>
                 </div>
@@ -192,17 +192,17 @@ export function InsightsSection() {
                   {pair.map((item) => (
                     <article
                       key={item.id}
-                      className="flex flex-1 flex-col justify-between rounded-[2rem] bg-[#F7F8F7] p-7 text-[#062830] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EFF4F3] sm:p-8"
+                      className="flex flex-1 flex-col justify-between rounded-[2rem] bg-background p-7 text-teal-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EFF4F3] sm:p-8"
                     >
                       <p className="text-[15.5px] leading-[1.6] text-[#324E55] sm:text-base">
                         &ldquo;{item.quote}&rdquo;
                       </p>
                       <div className="mt-6 flex items-center gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D7EFE9] text-xs font-semibold text-[#064E59]">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D7EFE9] text-xs font-semibold text-teal-800">
                           {item.initials}
                         </span>
                         <div>
-                          <p className="text-[15px] font-medium text-[#062830]">
+                          <p className="text-[15px] font-medium text-teal-900">
                             {item.author}
                           </p>
                           <p className="text-[13.5px] text-[#506C73]">
@@ -232,8 +232,8 @@ export function InsightsSection() {
                 className={cn(
                   "cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 active:scale-[0.97]",
                   testimonialPage === idx
-                    ? "bg-[#062830] text-white shadow-sm"
-                    : "bg-[#EFF3F2] text-[#506C73] hover:-translate-y-0.5 hover:bg-[#D7EFE9] hover:text-[#062830] hover:shadow-sm"
+                    ? "bg-teal-900 text-white shadow-sm"
+                    : "bg-[#EFF3F2] text-[#506C73] hover:-translate-y-0.5 hover:bg-[#D7EFE9] hover:text-teal-900 hover:shadow-sm"
                 )}
               >
                 {idx === 0 ? "Clinicians" : "More partners"}
@@ -253,7 +253,7 @@ export function InsightsSection() {
             </div>
             <Link
               href="/case-studies"
-              className="group inline-flex items-center gap-2 text-[15px] font-medium text-[#064E59] transition-colors hover:text-[#0A7B88]"
+              className="group inline-flex items-center gap-2 text-[15px] font-medium text-teal-800 transition-colors hover:text-[#0A7B88]"
             >
               <span>Explore all 9 case studies</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -267,7 +267,7 @@ export function InsightsSection() {
                 href={`/case-studies/${cs.slug}`}
                 className="gsap-case-card group flex flex-col transition-transform duration-300 ease-out hover:-translate-y-1.5"
               >
-                <div className="aspect-[4/3.6] w-full overflow-hidden rounded-[1.25rem] bg-[#EFF3F2] transition-shadow duration-300 ease-out group-hover:shadow-[0_24px_48px_-24px_rgba(6,40,48,0.24)]">
+                <div className="aspect-[4/3.6] w-full overflow-hidden rounded-[1.25rem] bg-[#EFF3F2] transition-shadow duration-300 ease-out group-hover:shadow-[0_24px_48px_-24px_rgba(7,72,82,0.24)]">
                   <img
                     src={cs.image}
                     alt={cs.clinicName}
@@ -280,7 +280,7 @@ export function InsightsSection() {
                     <p className="font-mono-tech text-[13px] font-medium text-[#506C73]">
                       {cs.segment}
                     </p>
-                    <h4 className="font-heading mt-1.5 text-xl font-semibold leading-[1.2] tracking-[-0.02em] text-[#062830] transition-colors duration-200 group-hover:text-[#0A7B88]">
+                    <h4 className="font-heading mt-1.5 text-xl font-semibold leading-[1.2] tracking-[-0.02em] text-teal-900 transition-colors duration-200 group-hover:text-[#0A7B88]">
                       {cs.clinicName}
                     </h4>
                     <p className="mt-2 line-clamp-3 text-[15px] leading-[1.55] text-[#506C73]">

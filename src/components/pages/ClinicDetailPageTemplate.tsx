@@ -40,14 +40,14 @@ export function ClinicDetailPageTemplate({
   ).slice(0, 3);
 
   return (
-    <div className="bg-[#F7F8F7] pt-[var(--header-height)] text-[#1D323A]">
+    <div className="bg-background pt-[var(--header-height)] text-[#1D323A]">
       {/* ================================================================
        * BAND 1 — EXACT XWEATHER INDUSTRY DETAIL HERO (renewable_0.png)
        * Asymmetric [1.15fr_0.85fr] light header + wide edge-rounded photo
        * ================================================================ */}
       <section
         data-nav-theme="light"
-        className="bg-[#F7F8F7] pt-12 pb-16 sm:pt-18 sm:pb-24"
+        className="bg-background pt-12 pb-16 sm:pt-18 sm:pb-24"
       >
         <div className="xweather-container">
           <Link
@@ -66,7 +66,7 @@ export function ClinicDetailPageTemplate({
             </div>
 
             <div className="space-y-6 lg:max-w-md lg:justify-self-end">
-              <p className="text-[15.5px] leading-[1.68] text-[#3F3F3F]">
+              <p className="text-[15.5px] leading-[1.68] text-ink-secondary">
                 {data.heroSummary}
               </p>
               <div className="flex flex-wrap items-center gap-4">
@@ -98,7 +98,7 @@ export function ClinicDetailPageTemplate({
        * BAND 2 — XWEATHER EDITORIAL LEAD-IN + 4-STAGE PATIENT JOURNEY TIMELINE
        * Exact renewable_1.png geometry
        * ================================================================ */}
-      <section data-nav-theme="light" className="bg-[#F7F8F7] pb-20 sm:pb-28">
+      <section data-nav-theme="light" className="bg-background pb-20 sm:pb-28">
         <div className="xweather-container">
           <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
@@ -108,7 +108,7 @@ export function ClinicDetailPageTemplate({
               <h2 className="font-heading max-w-3xl text-[2rem] font-light leading-[1.1] tracking-[-0.035em] text-[#1D323A] sm:text-[2.7rem]">
                 {data.leadHeading}
               </h2>
-              <div className="mt-6 max-w-2xl space-y-4 text-[15.5px] leading-[1.7] text-[#3F3F3F]">
+              <div className="mt-6 max-w-2xl space-y-4 text-[15.5px] leading-[1.7] text-ink-secondary">
                 {data.leadParagraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -230,7 +230,7 @@ export function ClinicDetailPageTemplate({
                     <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A] group-hover:text-[#07A3B1]">
                       {svc.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-[1.65] text-[#3F3F3F]">
+                    <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
                       {svc.description}
                     </p>
                   </div>
@@ -282,7 +282,7 @@ export function ClinicDetailPageTemplate({
       {relatedCases.length > 0 && (
         <section
           data-nav-theme="light"
-          className="border-t border-[#E3ECEA] bg-[#F7F8F7] py-20 sm:py-24"
+          className="border-t border-[#E3ECEA] bg-background py-20 sm:py-24"
         >
           <div className="xweather-container">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -360,7 +360,7 @@ export function ClinicDetailPageTemplate({
                     className={cn(
                       "overflow-hidden rounded-[1.25rem] border transition-colors",
                       isOpen
-                        ? "border-[#8FD6C6] bg-[#F6FBFA]"
+                        ? "border-[#8FD6C6] bg-background"
                         : "border-[#DCEAE7] bg-white hover:border-[#BCE0EE]"
                     )}
                   >
@@ -392,7 +392,7 @@ export function ClinicDetailPageTemplate({
                       )}
                     >
                       <div className="overflow-hidden">
-                        <p className="pr-6 pb-6 pl-[4rem] text-sm leading-[1.68] text-[#3F3F3F] sm:pr-10 sm:pl-[4.25rem] sm:text-[15px]">
+                        <p className="pr-6 pb-6 pl-[4rem] text-sm leading-[1.68] text-ink-secondary sm:pr-10 sm:pl-[4.25rem] sm:text-[15px]">
                           {item.answer}
                         </p>
                       </div>

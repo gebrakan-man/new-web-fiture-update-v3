@@ -73,7 +73,7 @@ export default async function CaseStudyDetailPage({
   );
 
   return (
-    <div className="bg-[#F7F8F7] text-[#1D323A]">
+    <div className="bg-background text-[#1D323A]">
       {/* BRIGHT FITURE BRAND HERO (Exact Xweather Protect geometry) */}
       <section
         data-nav-theme="light"
@@ -117,7 +117,7 @@ export default async function CaseStudyDetailPage({
             </div>
 
             <div className="space-y-5 lg:col-span-5">
-              <p className="text-[15.5px] leading-relaxed text-[#3F3F3F]">
+              <p className="text-[15.5px] leading-relaxed text-ink-secondary">
                 {item.goal}
               </p>
               <div className="flex flex-wrap items-center gap-4">
@@ -150,7 +150,7 @@ export default async function CaseStudyDetailPage({
               <h2 className="font-heading mt-4 text-3xl font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-[2.5rem]">
                 Built for HCSA-aligned patient trust.
               </h2>
-              <p className="mt-4 text-[15.5px] leading-[1.68] text-[#3F3F3F]">
+              <p className="mt-4 text-[15.5px] leading-[1.68] text-ink-secondary">
                 {item.contextNote}
               </p>
 
@@ -192,7 +192,7 @@ export default async function CaseStudyDetailPage({
        * ================================================================ */}
       <section
         data-nav-theme="light"
-        className="border-t border-[#E3ECEA] bg-[#F7F8F7] py-20 text-[#1D323A] sm:py-28"
+        className="border-t border-[#E3ECEA] bg-background py-20 text-[#1D323A] sm:py-28"
       >
         <div className="xweather-container">
           <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
@@ -259,7 +259,7 @@ export default async function CaseStudyDetailPage({
                 className="group flex flex-col border-b border-[#D9E2E0] pb-6 transition-colors hover:border-[#07A3B1]"
               >
                 <div className="mb-3 flex items-center justify-between text-xs">
-                  <span className="rounded-[4px] border border-[#D4E4E1] bg-[#F7F8F7] px-2.5 py-0.5 font-mono-tech text-[#07A3B1]">
+                  <span className="rounded-[4px] border border-[#D4E4E1] bg-background px-2.5 py-0.5 font-mono-tech text-[#07A3B1]">
                     {cs.segment}
                   </span>
                 </div>

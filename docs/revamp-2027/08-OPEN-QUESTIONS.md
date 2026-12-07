@@ -100,6 +100,11 @@
 
 ## Decisions added by the agent during the build
 
+### Q20. Primary button WCAG AA contrast choice (DEFAULT APPLIED)
+- **Context:** White text on `#07A3B1` yields ~3.05:1 contrast, failing WCAG AA for normal-size button labels (`04-DESIGN-SYSTEM.md` §2.4).
+- **Default:** Primary filled buttons and white-text badges use `--color-teal-700` (`#0A7B88`, hover `#08506D`) with `#FFFFFF` text (~5.10:1 contrast, AA pass for all sizes). `--color-primary` (`#07A3B1`) remains active for accents, focus rings, icons, and hover borders.
+- **Where:** `src/app/globals.css`, `src/components/layout/XweatherNavbar.tsx`, `src/components/home/InsightsSection.tsx`, `src/components/pages/ServicesShowcase.tsx`
+
 <!-- Append here:
 ### QNN. <short title> (DEFAULT APPLIED | CLIENT INPUT NEEDED)
 - **Context:** …

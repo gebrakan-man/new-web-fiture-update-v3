@@ -67,7 +67,7 @@ export function GetStartedSection() {
     <section
       id="get-started"
       data-nav-theme="light"
-      className="bg-[#F6FBFA] py-24 sm:py-32"
+      className="bg-background py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Exact Gridora Huge Rounded Container in Bright Fiture Brand Mint-Sky Palette */}
@@ -82,7 +82,7 @@ export function GetStartedSection() {
                   Let&apos;s Strategise Your Growth.
                 </h2>
 
-                <p className="mt-4 text-base leading-[1.6] text-[#3F3F3F] sm:text-[17px]">
+                <p className="mt-4 text-base leading-[1.6] text-ink-secondary sm:text-[17px]">
                   Share a few details about your practice or healthcare brand
                   and our Singapore strategists will prepare a focused review
                   around your commercial objectives.
@@ -104,7 +104,7 @@ export function GetStartedSection() {
                 </ul>
               </div>
 
-              <div className="mt-10 border-t border-[#07A3B1]/15 pt-6 text-sm leading-relaxed text-[#3F3F3F]">
+              <div className="mt-10 border-t border-[#07A3B1]/15 pt-6 text-sm leading-relaxed text-ink-secondary">
                 <p>
                   No obligation. Most strategy calls are scheduled within one
                   working day in Singapore ({SITE_META.hours}).
@@ -131,18 +131,18 @@ export function GetStartedSection() {
             </div>
 
             {/* Right White Form Card (exact Gridora rounded white form container) */}
-            <div className="rounded-[1.75rem] bg-white p-6 text-[#062830] shadow-2xl sm:p-8 lg:col-span-7">
+            <div className="rounded-[1.75rem] bg-white p-6 text-teal-900 shadow-2xl sm:p-8 lg:col-span-7">
               {submitted ? (
                 <div className="py-12 text-center">
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#D7EFE9] text-[#0A7B88]">
                     <CheckCircle2 className="h-6 w-6" />
                   </div>
-                  <h3 className="font-heading mt-5 text-2xl font-medium tracking-tight text-[#062830]">
+                  <h3 className="font-heading mt-5 text-2xl font-medium tracking-tight text-teal-900">
                     Thank you — enquiry received
                   </h3>
                   <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#506C73]">
                     Our Singapore healthcare team will review{" "}
-                    <strong className="font-medium text-[#062830]">
+                    <strong className="font-medium text-teal-900">
                       {form.clinic || "your clinic"}
                     </strong>{" "}
                     and respond within one working day via email or WhatsApp.
@@ -160,7 +160,7 @@ export function GetStartedSection() {
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="h-11 cursor-pointer rounded-full border border-[#D9E2E0] px-5 text-sm font-medium text-[#062830] transition-colors hover:bg-[#F7F8F7]"
+                      className="h-11 cursor-pointer rounded-full border border-[#D9E2E0] px-5 text-sm font-medium text-teal-900 transition-colors hover:bg-background"
                     >
                       Send another enquiry
                     </button>
@@ -169,7 +169,7 @@ export function GetStartedSection() {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div>
-                    <h3 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-[#062830]">
+                    <h3 className="font-heading text-2xl font-semibold tracking-[-0.02em] text-teal-900">
                       Request your strategy session
                     </h3>
                     <p className="mt-1 text-sm text-[#506C73]">
@@ -181,7 +181,7 @@ export function GetStartedSection() {
                     <div>
                       <label
                         htmlFor="fh-fullname"
-                        className="mb-1.5 block text-[13.5px] font-medium text-[#062830]"
+                        className="mb-1.5 block text-[13.5px] font-medium text-teal-900"
                       >
                         Full name <span className="text-[#0A7B88]">*</span>
                       </label>
@@ -194,14 +194,14 @@ export function GetStartedSection() {
                         onChange={(e) =>
                           setForm({ ...form, fullName: e.target.value })
                         }
-                        className="h-12 w-full rounded-xl border border-[#CBD7D4] bg-white px-4 text-[15px] text-[#062830] placeholder:text-[#5B757B] focus:border-[#0A7B88] focus:outline-none"
+                        className="h-12 w-full rounded-xl border border-[#CBD7D4] bg-white px-4 text-[15px] text-teal-900 placeholder:text-[#5B757B] focus:border-[#0A7B88] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="fh-email"
-                        className="mb-1.5 block text-[13.5px] font-medium text-[#062830]"
+                        className="mb-1.5 block text-[13.5px] font-medium text-teal-900"
                       >
                         Work email <span className="text-[#0A7B88]">*</span>
                       </label>
@@ -214,14 +214,14 @@ export function GetStartedSection() {
                         onChange={(e) =>
                           setForm({ ...form, email: e.target.value })
                         }
-                        className="h-12 w-full rounded-xl border border-[#CBD7D4] bg-white px-4 text-[15px] text-[#062830] placeholder:text-[#5B757B] focus:border-[#0A7B88] focus:outline-none"
+                        className="h-12 w-full rounded-xl border border-[#CBD7D4] bg-white px-4 text-[15px] text-teal-900 placeholder:text-[#5B757B] focus:border-[#0A7B88] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="fh-clinic"
-                        className="mb-1.5 block text-[13.5px] font-medium text-[#062830]"
+                        className="mb-1.5 block text-[13.5px] font-medium text-teal-900"
                       >
                         Clinic or practice{" "}
                         <span className="text-[#0A7B88]">*</span>
@@ -235,14 +235,14 @@ export function GetStartedSection() {
                         onChange={(e) =>
                           setForm({ ...form, clinic: e.target.value })
                         }
-                        className="h-12 w-full rounded-xl border border-[#CBD7D4] bg-white px-4 text-[15px] text-[#062830] placeholder:text-[#5B757B] focus:border-[#0A7B88] focus:outline-none"
+                        className="h-12 w-full rounded-xl border border-[#CBD7D4] bg-white px-4 text-[15px] text-teal-900 placeholder:text-[#5B757B] focus:border-[#0A7B88] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="fh-role"
-                        className="mb-1.5 block text-[13.5px] font-medium text-[#062830]"
+                        className="mb-1.5 block text-[13.5px] font-medium text-teal-900"
                       >
                         Your role{" "}
                         <span className="font-normal text-[#506C73]">
@@ -255,7 +255,7 @@ export function GetStartedSection() {
                         onChange={(e) =>
                           setForm({ ...form, role: e.target.value })
                         }
-                        className="h-12 w-full rounded-xl border border-[#CBD7D4] bg-white px-4 text-[15px] text-[#062830] focus:border-[#0A7B88] focus:outline-none"
+                        className="h-12 w-full rounded-xl border border-[#CBD7D4] bg-white px-4 text-[15px] text-teal-900 focus:border-[#0A7B88] focus:outline-none"
                       >
                         <option value="">Choose a role</option>
                         <option value="Medical Director / Doctor">
@@ -275,7 +275,7 @@ export function GetStartedSection() {
                   <div>
                     <label
                       htmlFor="fh-profile"
-                      className="mb-1.5 block text-[13.5px] font-medium text-[#062830]"
+                      className="mb-1.5 block text-[13.5px] font-medium text-teal-900"
                     >
                       Practice profile{" "}
                       <span className="font-normal text-[#506C73]">
@@ -288,7 +288,7 @@ export function GetStartedSection() {
                       onChange={(e) =>
                         setForm({ ...form, profile: e.target.value })
                       }
-                      className="h-12 w-full rounded-xl border border-[#CBD7D4] bg-white px-4 text-[15px] text-[#062830] focus:border-[#0A7B88] focus:outline-none"
+                      className="h-12 w-full rounded-xl border border-[#CBD7D4] bg-white px-4 text-[15px] text-teal-900 focus:border-[#0A7B88] focus:outline-none"
                     >
                       <option value="">Choose your clinic type</option>
                       {PRACTICE_PROFILES.map((p) => (
@@ -300,7 +300,7 @@ export function GetStartedSection() {
                   </div>
 
                   <div>
-                    <span className="mb-2 block text-[13.5px] font-medium text-[#062830]">
+                    <span className="mb-2 block text-[13.5px] font-medium text-teal-900">
                       What would you like to improve?{" "}
                       <span className="font-normal text-[#506C73]">
                         (optional)
@@ -317,8 +317,8 @@ export function GetStartedSection() {
                             className={cn(
                               "cursor-pointer rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors",
                               active
-                                ? "bg-[#D7EFE9] text-[#064E59] ring-1 ring-[#0A7B88]/35"
-                                : "bg-[#F7F8F7] text-[#324E55] ring-1 ring-[#D9E2E0] hover:bg-[#EFF3F2]"
+                                ? "bg-[#D7EFE9] text-teal-800 ring-1 ring-[#0A7B88]/35"
+                                : "bg-background text-[#324E55] ring-1 ring-[#D9E2E0] hover:bg-[#EFF3F2]"
                             )}
                           >
                             {topic}
@@ -331,7 +331,7 @@ export function GetStartedSection() {
                   <div>
                     <label
                       htmlFor="fh-notes"
-                      className="mb-1.5 block text-[13.5px] font-medium text-[#062830]"
+                      className="mb-1.5 block text-[13.5px] font-medium text-teal-900"
                     >
                       Anything we should know?{" "}
                       <span className="font-normal text-[#506C73]">
@@ -346,14 +346,14 @@ export function GetStartedSection() {
                       onChange={(e) =>
                         setForm({ ...form, notes: e.target.value })
                       }
-                      className="w-full resize-none rounded-xl border border-[#CBD7D4] bg-white px-4 py-3 text-[15px] text-[#062830] placeholder:text-[#5B757B] focus:border-[#0A7B88] focus:outline-none"
+                      className="w-full resize-none rounded-xl border border-[#CBD7D4] bg-white px-4 py-3 text-[15px] text-teal-900 placeholder:text-[#5B757B] focus:border-[#0A7B88] focus:outline-none"
                     />
                   </div>
 
                   {formError && (
                     <p
                       role="alert"
-                      className="rounded-xl bg-[#07191F]/[0.05] px-4 py-2.5 text-sm font-medium text-[#9A2E2E]"
+                      className="rounded-xl bg-teal-950/[0.05] px-4 py-2.5 text-sm font-medium text-[#9A2E2E]"
                     >
                       {formError}
                     </p>
@@ -364,7 +364,7 @@ export function GetStartedSection() {
                       By submitting, you agree to our{" "}
                       <Link
                         href="/privacy"
-                        className="underline decoration-[#0A7B88]/40 underline-offset-2 hover:text-[#062830]"
+                        className="underline decoration-[#0A7B88]/40 underline-offset-2 hover:text-teal-900"
                       >
                         privacy policy
                       </Link>

@@ -100,7 +100,7 @@ export function AboutSection() {
     <section
       id="about"
       data-nav-theme="light"
-      className="bg-[#F6FBFA] py-24 sm:py-32"
+      className="bg-background py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
@@ -119,11 +119,11 @@ export function AboutSection() {
             className="relative overflow-hidden rounded-[1.5rem] bg-[#EAF2F1] p-5 sm:p-8"
             style={{
               backgroundImage:
-                "linear-gradient(to right, rgba(6, 40, 48, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(6, 40, 48, 0.055) 1px, transparent 1px)",
+                "linear-gradient(to right, rgba(7,72,82, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(7,72,82, 0.055) 1px, transparent 1px)",
               backgroundSize: "40px 40px",
             }}
           >
-            <div className="overflow-hidden rounded-[1.15rem] bg-white shadow-[0_24px_54px_-32px_rgba(6,40,48,0.22)]">
+            <div className="overflow-hidden rounded-[1.15rem] bg-white shadow-[0_24px_54px_-32px_rgba(7,72,82,0.22)]">
               <img
                 src={MEDIA_ASSETS.aboutTeam.src}
                 alt={MEDIA_ASSETS.aboutTeam.alt}
@@ -134,7 +134,7 @@ export function AboutSection() {
                   <p className="text-[13px] font-medium text-[#0A7B88]">
                     {activePillar.badge}
                   </p>
-                  <p className="mt-0.5 text-[15px] font-semibold text-[#062830]">
+                  <p className="mt-0.5 text-[15px] font-semibold text-teal-900">
                     {activePillar.title}
                   </p>
                 </div>
@@ -192,7 +192,7 @@ export function AboutSection() {
                     <span
                       className={cn(
                         "font-heading text-xl font-medium tracking-[-0.02em] transition-colors duration-200 sm:text-[1.4rem]",
-                        isOpen ? "text-[#062830]" : "text-[#324E55]"
+                        isOpen ? "text-teal-900" : "text-[#324E55]"
                       )}
                     >
                       {pillar.title}
@@ -229,7 +229,7 @@ export function AboutSection() {
                         <div className="mt-5">
                           <Link
                             href={pillar.ctaHref}
-                            className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#062830] transition-colors hover:text-[#0A7B88]"
+                            className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-teal-900 transition-colors hover:text-[#0A7B88]"
                           >
                             <span>{pillar.ctaLabel}</span>
                             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -265,11 +265,11 @@ export function AboutSection() {
                 )}
               >
                 <Icon
-                  className="h-6 w-6 text-[#062830]"
+                  className="h-6 w-6 text-teal-900"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
-                <h3 className="font-heading mt-6 text-xl font-semibold tracking-[-0.02em] text-[#062830]">
+                <h3 className="font-heading mt-6 text-xl font-semibold tracking-[-0.02em] text-teal-900">
                   {pillar.title}
                 </h3>
                 <p className="mt-2.5 text-[15px] leading-[1.6] text-[#506C73]">

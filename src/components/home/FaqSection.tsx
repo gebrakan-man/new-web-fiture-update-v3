@@ -34,7 +34,7 @@ export function FaqSection() {
 
             <Link
               href="/#get-started"
-              className="group mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-[#064E59] transition-colors hover:text-[#0A7B88]"
+              className="group mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-teal-800 transition-colors hover:text-[#0A7B88]"
             >
               <span>Talk to a healthcare strategist</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -63,11 +63,11 @@ export function FaqSection() {
                           "h-6 w-6 transition-transform duration-300 ease-out",
                           isOpen
                             ? "rotate-0 text-[#0A7B88]"
-                            : "rotate-180 text-[#062830]"
+                            : "rotate-180 text-teal-900"
                         )}
                       />
                     </span>
-                    <span className="font-heading text-lg font-medium leading-[1.35] tracking-[-0.015em] text-[#062830] sm:text-[1.35rem]">
+                    <span className="font-heading text-lg font-medium leading-[1.35] tracking-[-0.015em] text-teal-900 sm:text-[1.35rem]">
                       {item.question}
                     </span>
                   </button>

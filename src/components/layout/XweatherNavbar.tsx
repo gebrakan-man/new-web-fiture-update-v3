@@ -432,7 +432,7 @@ export function XweatherNavbar() {
           setMobileOpen(false);
         }}
         className={cn(
-          "fixed inset-0 z-40 bg-[#07191F]/15 backdrop-blur-[10px] transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)]",
+          "fixed inset-0 z-40 bg-teal-950/15 backdrop-blur-[10px] transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)]",
           isOverlayOpen
             ? "visible opacity-100"
             : "pointer-events-none invisible opacity-0"
@@ -447,18 +447,18 @@ export function XweatherNavbar() {
           "fixed inset-x-0 top-0 z-50 h-[var(--header-height)] backdrop-blur-xl transition-colors duration-300",
           isDark
             ? scrolled || openMenu
-              ? "bg-[#07191F]/90 text-white"
-              : "bg-[#07191F]/35 text-white"
+              ? "bg-teal-950/90 text-white"
+              : "bg-teal-950/35 text-white"
             : scrolled || openMenu
-              ? "bg-[#F7F8F7]/92 text-[#062830]"
-              : "bg-[#F7F8F7]/85 text-[#062830]"
+              ? "bg-background/92 text-teal-900"
+              : "bg-background/85 text-teal-900"
         )}
       >
       <div className="xweather-container h-full">
         <div
           className={cn(
             "relative grid h-full grid-cols-[1fr_auto] items-center gap-4 border-b transition-colors duration-300 xl:grid-cols-[1fr_auto_1fr] xl:gap-6",
-            isDark ? "border-white/20" : "border-[#062830]/15"
+            isDark ? "border-white/20" : "border-teal-900/15"
           )}
         >
           {/* Left: Brand Logo */}
@@ -500,8 +500,8 @@ export function XweatherNavbar() {
                               ? "border-white text-white"
                               : "border-transparent text-[#E8F3F1] hover:border-white hover:text-white"
                             : isActive
-                              ? "border-[#062830] text-[#062830]"
-                              : "border-transparent text-[#062830]/85 hover:border-[#062830] hover:text-[#062830]"
+                              ? "border-teal-900 text-teal-900"
+                              : "border-transparent text-teal-900/85 hover:border-teal-900 hover:text-teal-900"
                         )}
                       >
                         {item.label}
@@ -539,8 +539,8 @@ export function XweatherNavbar() {
                             ? "border-white text-white"
                             : "border-transparent text-[#E8F3F1] hover:border-white hover:text-white"
                           : isOpen
-                            ? "border-[#062830] text-[#062830]"
-                            : "border-transparent text-[#062830]/85 hover:border-[#062830] hover:text-[#062830]"
+                            ? "border-teal-900 text-teal-900"
+                            : "border-transparent text-teal-900/85 hover:border-teal-900 hover:text-teal-900"
                       )}
                     >
                       <span>{item.label}</span>
@@ -573,7 +573,7 @@ export function XweatherNavbar() {
                 "rounded-full border xl:rounded-lg xl:border-transparent",
                 isDark
                   ? "border-white/15 text-white hover:bg-white/10"
-                  : "border-[#062830]/15 text-[#062830] hover:bg-[#062830]/8"
+                  : "border-teal-900/15 text-teal-900 hover:bg-teal-900/8"
               )}
             >
               <Search className="h-4 w-4" />
@@ -591,7 +591,7 @@ export function XweatherNavbar() {
                 "rounded-full border xl:w-auto xl:rounded-lg xl:border-transparent xl:px-3 xl:text-[15px] xl:font-medium",
                 isDark
                   ? "border-white/15 text-white hover:bg-white/10"
-                  : "border-[#062830]/15 text-[#062830] hover:bg-[#062830]/8"
+                  : "border-teal-900/15 text-teal-900 hover:bg-teal-900/8"
               )}
             >
               <MessageCircle className="h-4 w-4 shrink-0" />
@@ -635,10 +635,10 @@ export function XweatherNavbar() {
               className={cn(
                 "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 xl:hidden",
                 mobileOpen
-                  ? "border-white bg-white text-[#062830]"
+                  ? "border-white bg-white text-teal-900"
                   : isDark
-                    ? "border-white/15 text-white hover:bg-white hover:text-[#062830]"
-                    : "border-[#062830]/15 text-[#062830] hover:bg-[#062830] hover:text-white"
+                    ? "border-white/15 text-white hover:bg-white hover:text-teal-900"
+                    : "border-teal-900/15 text-teal-900 hover:bg-teal-900 hover:text-white"
               )}
             >
               {mobileOpen ? (
@@ -656,7 +656,7 @@ export function XweatherNavbar() {
               className="nav-dropdown-enter absolute top-full -left-4 -right-4 hidden pt-2 xl:block 2xl:-left-8 2xl:-right-8"
               onMouseEnter={() => setOpenMenu(activeDropdown.id)}
             >
-              <div className="flex flex-row gap-8 rounded-lg border border-[#062830]/10 bg-white p-7 text-[#062830] shadow-[0_32px_70px_-24px_rgba(6,40,48,0.35)] 2xl:p-8">
+              <div className="flex flex-row gap-8 rounded-lg border border-teal-900/10 bg-white p-7 text-teal-900 shadow-[0_32px_70px_-24px_rgba(7,72,82,0.35)] 2xl:p-8">
                 {/* Left categories column */}
                 <div className="flex-1 space-y-6">
                   {activeDropdown.categories.map((cat, idx) => (
@@ -665,7 +665,7 @@ export function XweatherNavbar() {
                       className={cn(
                         "flex gap-6",
                         idx < activeDropdown.categories!.length - 1 &&
-                          "border-b border-[#062830]/10 pb-6"
+                          "border-b border-teal-900/10 pb-6"
                       )}
                     >
                       <h4 className="font-mono-tech w-44 shrink-0 pt-0.5 text-[13px] font-medium tracking-[-0.01em] text-[#506C73]">
@@ -677,9 +677,9 @@ export function XweatherNavbar() {
                             key={link.title}
                             href={link.href}
                             onClick={() => setOpenMenu(null)}
-                            className="group block rounded-md p-1.5 -m-1.5 transition-colors hover:bg-[#F7F8F7]"
+                            className="group block rounded-md p-1.5 -m-1.5 transition-colors hover:bg-background"
                           >
-                            <p className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-[#062830] transition-colors group-hover:text-[#0A7B88]">
+                            <p className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-teal-900 transition-colors group-hover:text-[#0A7B88]">
                               {link.title}
                             </p>
                             <p className="mt-1 text-[13.5px] leading-snug text-[#506C73]">
@@ -716,7 +716,7 @@ export function XweatherNavbar() {
                       <Link
                         href={activeDropdown.featured.ctaHref}
                         onClick={() => setOpenMenu(null)}
-                        className="inline-flex h-9 items-center justify-center rounded-lg bg-[#07A3B1] px-4 text-sm font-medium tracking-tight text-white transition-colors hover:bg-[#068996]"
+                        className="inline-flex h-9 items-center justify-center rounded-lg bg-teal-700 px-4 text-sm font-medium tracking-tight text-white transition-colors hover:bg-teal-800"
                       >
                         {activeDropdown.featured.ctaLabel}
                       </Link>
@@ -729,8 +729,8 @@ export function XweatherNavbar() {
 
           {/* Quick Search Popover */}
           {searchOpen && (
-            <div className="absolute top-full right-0 mt-2 w-full max-w-md rounded-lg border border-[#062830]/12 bg-white p-4 text-[#062830] shadow-2xl">
-              <div className="flex items-center gap-2 border-b border-[#062830]/10 pb-3">
+            <div className="absolute top-full right-0 mt-2 w-full max-w-md rounded-lg border border-teal-900/12 bg-white p-4 text-teal-900 shadow-2xl">
+              <div className="flex items-center gap-2 border-b border-teal-900/10 pb-3">
                 <Search className="h-4 w-4 text-[#506C73]" />
                 <input
                   type="text"
@@ -738,13 +738,13 @@ export function XweatherNavbar() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search services, clinic cases, HCSA guides..."
-                  className="w-full bg-transparent text-sm text-[#062830] placeholder:text-[#506C73] focus:outline-none"
+                  className="w-full bg-transparent text-sm text-teal-900 placeholder:text-[#506C73] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setSearchOpen(false)}
                   aria-label="Close search"
-                  className="cursor-pointer rounded p-1 text-[#506C73] hover:bg-[#F7F8F7] hover:text-[#062830]"
+                  className="cursor-pointer rounded p-1 text-[#506C73] hover:bg-background hover:text-teal-900"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -756,7 +756,7 @@ export function XweatherNavbar() {
                       <Link
                         href={item.href}
                         onClick={() => setSearchOpen(false)}
-                        className="flex items-center justify-between rounded-md px-2.5 py-2 text-sm text-[#062830] transition-colors hover:bg-[#EFF3F2]"
+                        className="flex items-center justify-between rounded-md px-2.5 py-2 text-sm text-teal-900 transition-colors hover:bg-[#EFF3F2]"
                       >
                         <span>{item.label}</span>
                         <span className="font-mono-tech text-[11px] text-[#0A7B88]">
@@ -767,8 +767,8 @@ export function XweatherNavbar() {
                   ))}
                 </ul>
               ) : (
-                <div className="mt-3 rounded-lg bg-[#F7F8F7] p-4 text-center">
-                  <p className="text-sm font-medium text-[#062830]">
+                <div className="mt-3 rounded-lg bg-background p-4 text-center">
+                  <p className="text-sm font-medium text-teal-900">
                     No results found for &ldquo;{searchQuery}&rdquo;
                   </p>
                   <p className="mt-1 text-xs text-[#506C73]">
@@ -779,14 +779,14 @@ export function XweatherNavbar() {
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="cursor-pointer rounded-md border border-[#CBD7D4] bg-white px-3 py-1.5 text-xs font-medium text-[#062830] transition-colors hover:bg-[#EFF3F2]"
+                      className="cursor-pointer rounded-md border border-[#CBD7D4] bg-white px-3 py-1.5 text-xs font-medium text-teal-900 transition-colors hover:bg-[#EFF3F2]"
                     >
                       Clear search
                     </button>
                     <Link
                       href="/services"
                       onClick={() => setSearchOpen(false)}
-                      className="rounded-md bg-[#064E59] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#07191F]"
+                      className="rounded-md bg-teal-800 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-teal-950"
                     >
                       Browse services
                     </Link>
@@ -801,7 +801,7 @@ export function XweatherNavbar() {
       {/* Mobile Floating White Drawer (exact Xweather mobile menu card) */}
       {mobileOpen && (
         <div
-          className="fixed inset-x-4 top-[calc(var(--header-height)+12px)] z-50 flex h-[calc(100svh-var(--header-height)-28px)] flex-col overflow-hidden rounded-lg border border-[#062830]/12 bg-white text-[#062830] shadow-2xl xl:hidden"
+          className="fixed inset-x-4 top-[calc(var(--header-height)+12px)] z-50 flex h-[calc(100svh-var(--header-height)-28px)] flex-col overflow-hidden rounded-lg border border-teal-900/12 bg-white text-teal-900 shadow-2xl xl:hidden"
           role="dialog"
           aria-label="Mobile menu"
         >
@@ -813,7 +813,7 @@ export function XweatherNavbar() {
                     key={item.id}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between border-b border-[#062830]/10 py-4 text-base font-normal text-[#062830]"
+                    className="flex items-center justify-between border-b border-teal-900/10 py-4 text-base font-normal text-teal-900"
                   >
                     <span>{item.label}</span>
                     <ArrowRight className="h-4 w-4 text-[#506C73]" />
@@ -826,7 +826,7 @@ export function XweatherNavbar() {
               return (
                 <div
                   key={item.id}
-                  className="border-b border-[#062830]/10 last:border-b-0"
+                  className="border-b border-teal-900/10 last:border-b-0"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <Link
@@ -837,7 +837,7 @@ export function XweatherNavbar() {
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }
                       }}
-                      className="flex-1 py-4 text-base font-normal text-[#062830] transition-colors active:text-[#0A7B88]"
+                      className="flex-1 py-4 text-base font-normal text-teal-900 transition-colors active:text-[#0A7B88]"
                     >
                       {item.label}
                     </Link>
@@ -848,7 +848,7 @@ export function XweatherNavbar() {
                       onClick={() =>
                         setMobileAccordion(expanded ? null : item.id)
                       }
-                      className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#506C73] transition-colors hover:bg-[#062830]/5 active:bg-[#062830]/10"
+                      className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#506C73] transition-colors hover:bg-teal-900/5 active:bg-teal-900/10"
                     >
                       <ChevronDown
                         className={cn(
@@ -873,7 +873,7 @@ export function XweatherNavbar() {
                                 onClick={() => setMobileOpen(false)}
                                 className="block"
                               >
-                                <p className="text-sm font-medium text-[#062830]">
+                                <p className="text-sm font-medium text-teal-900">
                                   {link.title}
                                 </p>
                                 <p className="text-xs text-[#506C73]">

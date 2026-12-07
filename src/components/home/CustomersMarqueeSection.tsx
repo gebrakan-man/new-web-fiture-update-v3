@@ -10,7 +10,7 @@ export function CustomersMarqueeSection() {
     <section
       id="customers"
       data-nav-theme="light"
-      className="bg-[#F6FBFA] py-14 sm:py-20"
+      className="bg-background py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-center text-[15px] font-medium text-[#5C7278]">

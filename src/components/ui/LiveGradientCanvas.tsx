@@ -58,16 +58,17 @@ const FRAGMENT_SHADER = `
     float mA = smoothstep(-0.65, 0.85, flowA);
     float mB = smoothstep(-0.55, 0.9, flowB);
 
-    // Subtle radial vignette so edges settle naturally into obsidian #07191F
+    // Subtle radial vignette so edges settle naturally into brand deep teal (#053A42 -> #074852)
     float dist = length(uv - vec2(0.5, 0.42));
     float vignette = 1.0 - smoothstep(0.2, 0.95, dist);
 
-    // Fiture Health brand palette
-    vec3 obsidian = vec3(0.0275, 0.0980, 0.1216); // #07191F
-    vec3 deepTeal = vec3(0.0392, 0.4824, 0.5333); // #0A7B88
-    vec3 softMint = vec3(0.5608, 0.8392, 0.7765); // #8FD6C6
+    // Fiture Health brand teal palette
+    vec3 tealDeep = vec3(0.0196, 0.2275, 0.2588); // #053A42 (teal-950)
+    vec3 tealBase = vec3(0.0275, 0.2824, 0.3216); // #074852 (teal-900)
+    vec3 deepTeal = vec3(0.0392, 0.4824, 0.5333); // #0A7B88 (teal-700)
+    vec3 softMint = vec3(0.6078, 0.8745, 0.8745); // #9BDFDF (mint-cta)
 
-    vec3 color = obsidian;
+    vec3 color = mix(tealDeep, tealBase, 0.5 + 0.5 * vignette);
     color = mix(color, deepTeal, mA * u_intensity * (0.45 + 0.55 * vignette));
     color = mix(color, softMint, mB * mA * u_intensity * 0.38 * (0.35 + 0.65 * vignette));
 
@@ -168,7 +169,7 @@ export const LiveGradientCanvas = React.memo(function LiveGradientCanvas({
         canvas.width = w;
         canvas.height = h;
         gl.viewport(0, 0, w, h);
-        // Immediately redraw on resize so the cleared WebGL buffer never flashes black
+        // Immediately redraw on resize so the cleared WebGL buffer never flashes empty
         drawNow(performance.now());
       }
     };

@@ -51,13 +51,13 @@ export default async function ResourceArticleDetailPage({
   const recommendedServices = SERVICE_GROUPS.slice(0, 3);
 
   return (
-    <div className="bg-[#F7F8F7] pt-[var(--header-height)] text-[#1D323A]">
+    <div className="bg-background pt-[var(--header-height)] text-[#1D323A]">
       {/* ================================================================
        * BAND 1 — XWEATHER EDITORIAL ARTICLE HERO (renewable_0.png)
        * ================================================================ */}
       <section
         data-nav-theme="light"
-        className="bg-[#F7F8F7] pt-12 pb-14 sm:pt-18 sm:pb-20"
+        className="bg-background pt-12 pb-14 sm:pt-18 sm:pb-20"
       >
         <div className="xweather-container">
           <Link
@@ -86,7 +86,7 @@ export default async function ResourceArticleDetailPage({
                 </span>
                 <span>· {article.date}</span>
               </div>
-              <p className="text-[15.5px] leading-[1.68] text-[#3F3F3F]">
+              <p className="text-[15.5px] leading-[1.68] text-ink-secondary">
                 {article.excerpt}
               </p>
             </div>
@@ -121,7 +121,7 @@ export default async function ResourceArticleDetailPage({
                     <span className="font-mono-tech mt-0.5 text-xs text-[#07A3B1]">
                       0{idx + 1}
                     </span>
-                    <span className="leading-relaxed text-[#3F3F3F]">{t}</span>
+                    <span className="leading-relaxed text-ink-secondary">{t}</span>
                   </li>
                 ))}
               </ul>
@@ -136,7 +136,7 @@ export default async function ResourceArticleDetailPage({
             {/* Right 8-col Main Clinical Editorial Prose */}
             <article className="lg:col-span-8">
               <XweatherLabel>Clinical marketing brief</XweatherLabel>
-              <div className="mt-6 space-y-6 text-base leading-[1.8] text-[#3F3F3F] sm:text-[17px]">
+              <div className="mt-6 space-y-6 text-base leading-[1.8] text-ink-secondary sm:text-[17px]">
                 {article.body.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -201,7 +201,7 @@ export default async function ResourceArticleDetailPage({
        * ================================================================ */}
       <section
         data-nav-theme="light"
-        className="border-t border-[#E3ECEA] bg-[#F7F8F7] py-20 sm:py-24"
+        className="border-t border-[#E3ECEA] bg-background py-20 sm:py-24"
       >
         <div className="xweather-container">
           <div className="flex flex-wrap items-end justify-between gap-4">

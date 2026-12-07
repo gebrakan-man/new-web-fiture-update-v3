@@ -97,7 +97,7 @@ export function XweatherHero() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(233, 242, 240, 0.32) 34%, rgba(233, 242, 240, 0.88) 68%, #E9F2F0 92%, #F6FBFA 100%)",
+                "linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(233, 242, 240, 0.32) 34%, rgba(233, 242, 240, 0.88) 68%, #E9F2F0 92%, #F3F8F7 100%)",
             }}
           />
           <div
@@ -140,7 +140,7 @@ export function XweatherHero() {
 
           {/* Right Block: Value Prop Paragraph + Bright Brand CTAs */}
           <div className="hero-gsap-item flex flex-col gap-6 border-t border-[#1D323A]/15 pt-6 lg:max-w-[440px] lg:border-t-0 lg:pt-0 2xl:max-w-[500px]">
-            <p className="text-base leading-[1.6] text-[#3F3F3F] sm:text-[17px] 2xl:text-lg">
+            <p className="text-base leading-[1.6] text-ink-secondary sm:text-[17px] 2xl:text-lg">
               We combine healthcare industry expertise, business strategy,
               creative intelligence and AI-powered marketing to strengthen your
               positioning and drive sustainable business growth.

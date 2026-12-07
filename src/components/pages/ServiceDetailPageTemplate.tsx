@@ -113,7 +113,7 @@ export function ServiceDetailPageTemplate({
       : activeCapFallback.client;
 
   return (
-    <div ref={rootRef} className="bg-[#F7F8F7] text-[#1D323A]">
+    <div ref={rootRef} className="bg-background text-[#1D323A]">
       {/* ================================================================
        * BAND 1 — XWEATHER PROTECT FULL-BLEED BRIGHT HERO (Asymmetric Bottom Split)
        * Exact geometry of new-web-fiture.vercel.app/services + xweather.com
@@ -178,7 +178,7 @@ export function ServiceDetailPageTemplate({
 
             {/* Right column: concise editorial brief + CTA + inline link */}
             <div className="gsap-svc-hero flex flex-col gap-6 lg:max-w-[420px]">
-              <p className="text-[15.5px] leading-[1.65] text-[#3F3F3F]">
+              <p className="text-[15.5px] leading-[1.65] text-ink-secondary">
                 {data.heroBody}
               </p>
 
@@ -275,7 +275,7 @@ export function ServiceDetailPageTemplate({
        * BAND 2 — XWEATHER EDITORIAL LEAD-IN + HORIZONTAL HAIRLINE TIMELINE
        * Modeled 1:1 on Xweather Renewable Energy editorial band
        * ================================================================ */}
-      <section data-nav-theme="light" className="bg-[#F7F8F7] py-20 sm:py-28">
+      <section data-nav-theme="light" className="bg-background py-20 sm:py-28">
         <div className="xweather-container">
           {/* Asymmetric 12-col Xweather editorial narrative */}
           <div className="gsap-svc-lift grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
@@ -286,7 +286,7 @@ export function ServiceDetailPageTemplate({
               <h2 className="font-heading max-w-3xl text-[2rem] font-light leading-[1.1] tracking-[-0.035em] text-[#1D323A] sm:text-[2.75rem]">
                 {data.opportunity.heading}
               </h2>
-              <div className="mt-6 max-w-2xl space-y-4 text-[15.5px] leading-[1.7] text-[#3F3F3F]">
+              <div className="mt-6 max-w-2xl space-y-4 text-[15.5px] leading-[1.7] text-ink-secondary">
                 {data.opportunity.intro.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -420,7 +420,7 @@ export function ServiceDetailPageTemplate({
                     <span>{data.landscapeNotice.updatedLabel}</span>
                   </p>
                 )}
-                <div className="mt-5 space-y-3 text-sm leading-[1.68] text-[#3F3F3F]">
+                <div className="mt-5 space-y-3 text-sm leading-[1.68] text-ink-secondary">
                   {data.landscapeNotice.paragraphs.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
@@ -449,7 +449,7 @@ export function ServiceDetailPageTemplate({
                       <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A]">
                         {pl.name}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-[1.65] text-[#3F3F3F]">
+                      <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
                         {pl.status}
                       </p>
                     </div>
@@ -518,7 +518,7 @@ export function ServiceDetailPageTemplate({
                       <h3 className="font-heading mt-3 text-[1.85rem] font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-[2.35rem]">
                         {item.title}
                       </h3>
-                      <p className="mt-4 text-[15.5px] leading-[1.68] text-[#3F3F3F]">
+                      <p className="mt-4 text-[15.5px] leading-[1.68] text-ink-secondary">
                         {item.description}
                       </p>
 
@@ -554,7 +554,7 @@ export function ServiceDetailPageTemplate({
                     <div
                       className={cn("lg:col-span-6", reversed && "lg:order-1")}
                     >
-                      <div className="group overflow-hidden rounded-2xl bg-[#F6FBFA]">
+                      <div className="group overflow-hidden rounded-2xl bg-background">
                         <div className="aspect-[16/10] w-full overflow-hidden">
                           <img
                             src={visual}
@@ -634,7 +634,7 @@ export function ServiceDetailPageTemplate({
                 <div
                   key={activeCap.title}
                   className={cn(
-                    "overflow-hidden rounded-2xl bg-[#F6FBFA] lg:col-span-7",
+                    "overflow-hidden rounded-2xl bg-background lg:col-span-7",
                     capDir === "down" && "blur-enter-down",
                     capDir === "up" && "blur-enter-up"
                   )}
@@ -653,7 +653,7 @@ export function ServiceDetailPageTemplate({
                     <h3 className="font-heading mt-3 text-2xl font-light leading-snug tracking-[-0.025em] text-[#1D323A] sm:text-3xl">
                       {activeCap.title.replace(/^\d+\.\s*/, "")}
                     </h3>
-                    <p className="mt-4 text-[15.5px] leading-[1.68] text-[#3F3F3F]">
+                    <p className="mt-4 text-[15.5px] leading-[1.68] text-ink-secondary">
                       {activeCap.description}
                     </p>
 
@@ -719,7 +719,7 @@ export function ServiceDetailPageTemplate({
       {data.processSteps && (
         <section
           data-nav-theme="light"
-          className="border-t border-[#E3ECEA] bg-[#F7F8F7] py-20 sm:py-28"
+          className="border-t border-[#E3ECEA] bg-background py-20 sm:py-28"
         >
           <div className="xweather-container">
             <div className="gsap-svc-lift grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
@@ -780,7 +780,7 @@ export function ServiceDetailPageTemplate({
               <h2 className="font-heading mt-4 text-3xl font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-[2.35rem]">
                 {data.whoWeWorkWith.heading}
               </h2>
-              <p className="mt-4 text-sm leading-[1.68] text-[#3F3F3F]">
+              <p className="mt-4 text-sm leading-[1.68] text-ink-secondary">
                 {data.whoWeWorkWith.intro}
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -815,7 +815,7 @@ export function ServiceDetailPageTemplate({
                       {seg.subtitle}
                     </p>
                   )}
-                  <p className="mt-2.5 text-sm leading-[1.65] text-[#3F3F3F]">
+                  <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
                     {seg.description}
                   </p>
                 </div>
@@ -868,7 +868,7 @@ export function ServiceDetailPageTemplate({
        * ================================================================ */}
       <section
         data-nav-theme="light"
-        className="border-t border-[#E3ECEA] bg-[#F7F8F7] py-20 sm:py-28"
+        className="border-t border-[#E3ECEA] bg-background py-20 sm:py-28"
       >
         <div className="xweather-container">
           <div className="grid items-start gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
@@ -930,7 +930,7 @@ export function ServiceDetailPageTemplate({
                       )}
                     >
                       <div className="overflow-hidden">
-                        <p className="pr-6 pb-6 pl-[4rem] text-sm leading-[1.68] text-[#3F3F3F] sm:pr-10 sm:pl-[4.25rem] sm:text-[15px]">
+                        <p className="pr-6 pb-6 pl-[4rem] text-sm leading-[1.68] text-ink-secondary sm:pr-10 sm:pl-[4.25rem] sm:text-[15px]">
                           {item.answer}
                         </p>
                       </div>

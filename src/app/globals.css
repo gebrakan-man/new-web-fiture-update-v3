@@ -20,33 +20,42 @@
 
 @theme inline {
   /* ================================================================
-   * FITURE HEALTH BRIGHT BRAND PALETTE (fiturehealth.com)
-   * Pure white, soft mint mist (#E9F2F0), Fiture Mint (#8FD6C6),
-   * Sky-Ice Blue (#BCE0EE), Clinical Aqua-Teal (#07A3B1), Slate Ink
+   * FITURE HEALTH BRAND TEAL PALETTE (Revamp 2027)
+   * Deep Teal (#053A42 / #074852 / #08506D), Clinical Teal (#0A7B88 / #07A3B1),
+   * Mint (#8FD6C6 / #9BDFDF), Sky (#BCE0EE), Ice (#E5FFFF / #F5FFFF)
    * ================================================================ */
 
+  /* Brand Teal Ramp (#053A42 is darkest allowed surface) */
+  --color-teal-950: #053A42;
+  --color-teal-900: #074852;
+  --color-teal-800: #08506D;
+  --color-teal-700: #0A7B88;
+  --color-teal-400: #53B1CB;
+  --color-teal-300: #65BCBC;
+  --color-glass-teal: #7ECCCB;
+  --color-mint-wall: #81B6B0;
+  --color-mint-cta: #9BDFDF;
+  --color-ice: #E5FFFF;
+  --color-ice-50: #F5FFFF;
+
   /* Surfaces */
-  --color-background: #F6FBFA;
+  --color-background: #F3F8F7;
   --color-card: #FFFFFF;
   --color-secondary: #E9F2F0;
   --color-muted: #EDF5F3;
   --color-mist: #E9F2F0;
   --color-sky: #BCE0EE;
   --color-sky-soft: #E5F4FA;
-  --color-obsidian: #0B252E;
-  --color-obsidian-deep: #07191F;
-  --color-obsidian-card: #0F2F39;
-  --color-obsidian-foreground: #E9F5F3;
 
   /* Ink / Foreground */
   --color-foreground: #1D323A;
-  --color-ink-secondary: #3F3F3F;
+  --color-ink-secondary: #36545A;
   --color-muted-foreground: #5C7278;
   --color-sage: #7D9B9F;
 
-  /* Fiture Brand Accents (fiturehealth.com) */
+  /* Fiture Brand Accents */
   --color-primary: #07A3B1;
-  --color-primary-strong: #067A87;
+  --color-primary-strong: #0A7B88;
   --color-primary-foreground: #FFFFFF;
   --color-mint: #8FD6C6;
   --color-mint-bright: #AAD8DD;
@@ -69,6 +78,21 @@
   --header-height: 60px;
   --container-px: 16px;
   --radius: 0.875rem;
+  --grad-hero: linear-gradient(160deg, #074852 0%, #0A7B88 55%, #65BCBC 100%);
+  --grad-ice: linear-gradient(180deg, #F5FFFF 0%, #E5FFFF 100%);
+  --grad-mint-sky: linear-gradient(135deg, #E5FFFF 0%, #BCE0EE 50%, #8FD6C6 100%);
+}
+
+.bg-grad-hero {
+  background: var(--grad-hero);
+}
+
+.bg-grad-ice {
+  background: var(--grad-ice);
+}
+
+.bg-grad-mint-sky {
+  background: var(--grad-mint-sky);
 }
 
 @media (min-width: 640px) {
@@ -95,7 +119,7 @@ html {
 }
 
 body {
-  background-color: #F6FBFA;
+  background-color: #F3F8F7;
   color: #1D323A;
   font-family: var(--font-sans);
   font-size: 16px;
@@ -187,10 +211,10 @@ p {
 .hero-architectural-ribs {
   background-image: repeating-linear-gradient(
     -14deg,
-    rgba(143, 214, 198, 0.05) 0px,
-    rgba(143, 214, 198, 0.05) 2px,
-    rgba(7, 25, 31, 0) 2px,
-    rgba(7, 25, 31, 0) 32px
+    rgba(143, 214, 198, 0.06) 0px,
+    rgba(143, 214, 198, 0.06) 2px,
+    rgba(7, 72, 82, 0) 2px,
+    rgba(7, 72, 82, 0) 32px
   );
 }
 
@@ -220,15 +244,15 @@ p {
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    #000 10%,
-    #000 90%,
+    #1D323A 10%,
+    #1D323A 90%,
     transparent 100%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    #000 10%,
-    #000 90%,
+    #1D323A 10%,
+    #1D323A 90%,
     transparent 100%
   );
 }
@@ -268,14 +292,14 @@ p {
 .gridora-faq-item {
   border-radius: 1rem;
   border: 1px solid #D9E2E0;
-  background-color: #F7F8F7;
+  background-color: #F3F8F7;
   transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .gridora-faq-item[open] {
   background-color: #FFFFFF;
   border-color: rgba(10, 123, 136, 0.28);
-  box-shadow: 0 20px 44px -32px rgba(6, 40, 48, 0.25);
+  box-shadow: 0 20px 44px -32px rgba(7, 72, 82, 0.25);
 }
 
 .gridora-faq-item > summary {
@@ -546,7 +570,7 @@ p {
 
 /* ================================================================
  * COLLECTUI TACTILE 3D BEVEL + HORIZONTAL EXPANDING ARROW BUTTONS
- * 1:1 recreation in Fiture Health clinical teal, obsidian & mint
+ * 1:1 recreation in Fiture Health clinical teal, deep teal & mint
  * ================================================================ */
 @layer components {
 .tactile-btn {
@@ -595,7 +619,7 @@ p {
   transform: translateX(0);
 }
 
-/* Primary Clinical Aqua-Teal — fiturehealth.com Brand */
+/* Primary Clinical Teal (#0A7B88 with #FFFFFF passes WCAG AA >= 5.1:1) */
 .tactile-btn-primary,
 .gridora-btn-primary,
 .gridora-btn-teal {
@@ -603,12 +627,12 @@ p {
   align-items: center;
   justify-content: center;
   border-radius: 0.875rem;
-  background: #07A3B1;
+  background: #0A7B88;
   color: #FFFFFF;
   font-weight: 500;
   letter-spacing: -0.01em;
   border: 1px solid transparent;
-  box-shadow: 0 10px 24px -12px rgba(7, 163, 177, 0.55);
+  box-shadow: 0 10px 24px -12px rgba(7, 72, 82, 0.45);
   cursor: pointer;
   transition:
     transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
@@ -620,8 +644,8 @@ p {
 .tactile-btn-primary:hover,
 .gridora-btn-primary:hover,
 .gridora-btn-teal:hover {
-  background: #068996;
-  box-shadow: 0 14px 28px -12px rgba(7, 163, 177, 0.65);
+  background: #08506D;
+  box-shadow: 0 14px 28px -12px rgba(7, 72, 82, 0.55);
 }
 
 .tactile-btn-primary:active,
@@ -632,27 +656,27 @@ p {
 
 /* Soft Mint — Brand Surface CTA */
 .tactile-btn-mint {
-  background: #8FD6C6;
-  color: #1D323A;
+  background: #9BDFDF;
+  color: #053A42;
   border: 1px solid transparent;
-  box-shadow: 0 10px 24px -14px rgba(29, 50, 58, 0.3);
+  box-shadow: 0 10px 24px -14px rgba(7, 72, 82, 0.28);
 }
 
 .tactile-btn-mint:hover {
-  background: #A5E0D3;
+  background: #8FD6C6;
 }
 
 /* Deep Teal — High-Contrast Brand Button */
 .tactile-btn-dark {
-  background: #1D3E4C;
+  background: #074852;
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 10px 24px -14px rgba(29, 50, 58, 0.35);
+  border: 1px solid rgba(229, 255, 255, 0.18);
+  box-shadow: 0 10px 24px -14px rgba(5, 58, 66, 0.42);
 }
 
 .tactile-btn-dark:hover {
-  background: #14323F;
-  border-color: rgba(255, 255, 255, 0.26);
+  background: #053A42;
+  border-color: rgba(229, 255, 255, 0.28);
 }
 
 /* Secondary Light — Clean Crisp White (for bright brand surfaces) */
@@ -712,12 +736,12 @@ p {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(6, 40, 48, 0.22);
+  background: rgba(7, 72, 82, 0.24);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(6, 40, 48, 0.4);
+  background: rgba(7, 72, 82, 0.42);
 }
 
 @media (prefers-reduced-motion: reduce) {

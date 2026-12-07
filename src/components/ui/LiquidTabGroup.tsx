@@ -107,11 +107,11 @@ export function LiquidTabGroup<T extends string>({
               "relative z-10 cursor-pointer whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7B88] sm:text-sm",
               isDark
                 ? active
-                  ? "text-[#07191F]"
+                  ? "text-teal-950"
                   : "text-[#C5D8DB] hover:bg-white/[0.08] hover:text-white"
                 : active
                   ? "text-white"
-                  : "text-[#506C73] hover:bg-white/60 hover:text-[#062830]"
+                  : "text-[#506C73] hover:bg-white/60 hover:text-teal-900"
             )}
           >
             {opt.label}

@@ -69,14 +69,14 @@ export function ClinicsOverview() {
   const repeatedClients = [...VERIFIED_CLIENTS, ...VERIFIED_CLIENTS];
 
   return (
-    <div className="bg-[#F7F8F7] pt-[var(--header-height)] text-[#1D323A]">
+    <div className="bg-background pt-[var(--header-height)] text-[#1D323A]">
       {/* ================================================================
        * BAND 1 — EXACT XWEATHER INDUSTRY HERO (renewable_0.png)
        * Light asymmetric [1.15fr_0.85fr] top header + wide edge-rounded photo
        * ================================================================ */}
       <section
         data-nav-theme="light"
-        className="bg-[#F7F8F7] pt-14 pb-16 sm:pt-20 sm:pb-24"
+        className="bg-background pt-14 pb-16 sm:pt-20 sm:pb-24"
       >
         <div className="xweather-container">
           <div className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
@@ -88,7 +88,7 @@ export function ClinicsOverview() {
             </div>
 
             <div className="space-y-6 lg:max-w-md lg:justify-self-end">
-              <p className="text-[15.5px] leading-[1.68] text-[#3F3F3F]">
+              <p className="text-[15.5px] leading-[1.68] text-ink-secondary">
                 From aesthetic, orthopaedic, dental, eye and paediatric clinics
                 to multi-branch medical groups and pharmaceutical brands across
                 Singapore &amp; Malaysia.
@@ -122,7 +122,7 @@ export function ClinicsOverview() {
        * BAND 2 — XWEATHER EDITORIAL LEAD-IN + 4-STAGE HORIZONTAL TIMELINE
        * Exact renewable_1.png geometry
        * ================================================================ */}
-      <section data-nav-theme="light" className="bg-[#F7F8F7] pb-20 sm:pb-28">
+      <section data-nav-theme="light" className="bg-background pb-20 sm:pb-28">
         <div className="xweather-container">
           <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
@@ -133,7 +133,7 @@ export function ClinicsOverview() {
                 Different medical specialties. Different patient decision
                 journeys.
               </h2>
-              <div className="mt-6 max-w-2xl space-y-4 text-[15.5px] leading-[1.7] text-[#3F3F3F]">
+              <div className="mt-6 max-w-2xl space-y-4 text-[15.5px] leading-[1.7] text-ink-secondary">
                 <p>
                   A patient comparing aesthetic treatments in Orchard searches,
                   evaluates and books very differently from a parent looking for
@@ -264,7 +264,7 @@ export function ClinicsOverview() {
                     <p className="font-mono-tech text-xs text-[#07A3B1]">
                       How patients search
                     </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#3F3F3F]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
                       {activeClinic.searchQueries.google
                         .slice(0, 3)
                         .join(" · ")}
@@ -338,7 +338,7 @@ export function ClinicsOverview() {
               <h2 className="font-heading mt-4 text-3xl font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-[2.4rem]">
                 Structured for every stage of healthcare growth.
               </h2>
-              <p className="mt-4 text-sm leading-[1.68] text-[#3F3F3F]">
+              <p className="mt-4 text-sm leading-[1.68] text-ink-secondary">
                 Whether you are an individual specialist building authority, a
                 newly opening clinic, a multi-branch group or a regional
                 pharmaceutical brand.
@@ -361,7 +361,7 @@ export function ClinicsOverview() {
                     <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A] group-hover:text-[#07A3B1]">
                       {arch.label}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-[1.65] text-[#3F3F3F]">
+                    <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
                       {arch.heroSummary}
                     </p>
                   </div>
@@ -384,7 +384,7 @@ export function ClinicsOverview() {
                     <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A] group-hover:text-[#07A3B1]">
                       {WHO_WE_WORK_WITH[2].title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-[1.65] text-[#3F3F3F]">
+                    <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
                       {WHO_WE_WORK_WITH[2].body}
                     </p>
                   </div>

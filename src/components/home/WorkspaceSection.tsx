@@ -46,7 +46,7 @@ const WORKSPACE_PROFILES: Record<ClinicProfileKey, WorkspaceProfile> = {
     trajectoryLabel: "Month 6 · Organic + Search Momentum",
     mix: [
       { label: "Doctor-led Reels", pct: 38, color: "#0A7B88" },
-      { label: "Medical SEO & SEM", pct: 31, color: "#064E59" },
+      { label: "Medical SEO & SEM", pct: 31, color: "#08506D" },
       { label: "Meta Lead Ads", pct: 21, color: "#5EC2B1" },
       { label: "KOL & Profile", pct: 10, color: "#9AB7BC" },
     ],
@@ -63,7 +63,7 @@ const WORKSPACE_PROFILES: Record<ClinicProfileKey, WorkspaceProfile> = {
     chartPoints: [18, 34, 49, 64, 79, 91],
     trajectoryLabel: "Month 6 · Specialist Authority Lift",
     mix: [
-      { label: "Medical SEO & SEM", pct: 42, color: "#064E59" },
+      { label: "Medical SEO & SEM", pct: 42, color: "#08506D" },
       { label: "Doctor-led Video", pct: 29, color: "#0A7B88" },
       { label: "GP Partnerships", pct: 19, color: "#5EC2B1" },
       { label: "Social Stewardship", pct: 10, color: "#9AB7BC" },
@@ -82,7 +82,7 @@ const WORKSPACE_PROFILES: Record<ClinicProfileKey, WorkspaceProfile> = {
     trajectoryLabel: "Month 6 · Multi-Branch Scale",
     mix: [
       { label: "Doctor-led Video", pct: 34, color: "#0A7B88" },
-      { label: "Multi-Branch SEO", pct: 32, color: "#064E59" },
+      { label: "Multi-Branch SEO", pct: 32, color: "#08506D" },
       { label: "Regional Paid Ads", pct: 24, color: "#5EC2B1" },
       { label: "GP & Pharma", pct: 10, color: "#9AB7BC" },
     ],
@@ -248,7 +248,7 @@ export function WorkspaceSection() {
             Everything Your Healthcare Brand
             <br className="hidden sm:block" /> Needs to Grow.
           </h2>
-          <p className="mt-4 text-base leading-[1.6] text-[#3F3F3F] sm:text-[17px]">
+          <p className="mt-4 text-base leading-[1.6] text-ink-secondary sm:text-[17px]">
             From patient acquisition and brand positioning to creative
             production and AI-powered digital visibility, we bring your
             healthcare marketing needs together under one integrated strategy.
@@ -287,7 +287,7 @@ export function WorkspaceSection() {
                     "relative z-10 cursor-pointer whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#07A3B1]",
                     active
                       ? "text-white"
-                      : "text-[#3F3F3F] hover:text-[#07A3B1]"
+                      : "text-ink-secondary hover:text-[#07A3B1]"
                   )}
                 >
                   {WORKSPACE_PROFILES[key].label}
@@ -345,14 +345,14 @@ export function WorkspaceSection() {
           {/* Top Bar */}
           <div className="border-b border-[#D9E2E0] pb-5">
             <div className="min-w-0">
-              <h3 className="font-heading text-xl font-semibold tracking-[-0.02em] text-[#062830]">
+              <h3 className="font-heading text-xl font-semibold tracking-[-0.02em] text-teal-900">
                 Clinic Growth Blueprint
               </h3>
               <p className="mt-1 text-sm text-[#506C73]">{data.subtitle}</p>
             </div>
           </div>
 
-          {/* Flicker-free directional blur content (never drops to 0 opacity so #F7F8F7 grey never flashes) */}
+          {/* Flicker-free directional blur content (never drops to 0 opacity so #F3F8F7 grey never flashes) */}
           <div
             ref={dashboardScopeRef}
             key={profile}
@@ -371,7 +371,7 @@ export function WorkspaceSection() {
                 >
                   <p className="text-sm text-[#506C73]">{kpi.title}</p>
                   <div className="mt-2 flex items-baseline gap-2">
-                    <span className="font-heading tabular-nums text-3xl font-semibold tracking-[-0.03em] text-[#062830] sm:text-[2.15rem]">
+                    <span className="font-heading tabular-nums text-3xl font-semibold tracking-[-0.03em] text-teal-900 sm:text-[2.15rem]">
                       {kpi.value}
                     </span>
                     {kpi.unit && (
@@ -388,14 +388,14 @@ export function WorkspaceSection() {
               <div className="flex flex-col justify-between rounded-2xl bg-white p-6 lg:col-span-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h4 className="font-heading text-lg font-semibold tracking-[-0.015em] text-[#062830]">
+                    <h4 className="font-heading text-lg font-semibold tracking-[-0.015em] text-teal-900">
                       Patient discovery trajectory
                     </h4>
                     <p className="mt-1 text-sm text-[#506C73]">
                       Compounding Medical SEO &amp; doctor-led video
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D7EFE9] px-3.5 py-1.5 text-[13px] font-medium text-[#064E59]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D7EFE9] px-3.5 py-1.5 text-[13px] font-medium text-teal-800">
                     <TrendingUp className="h-3.5 w-3.5" />
                     {data.trajectoryLabel}
                   </span>
@@ -470,7 +470,7 @@ export function WorkspaceSection() {
                     <span>M3</span>
                     <span>M4</span>
                     <span>M5</span>
-                    <span className="font-semibold text-[#062830]">M6</span>
+                    <span className="font-semibold text-teal-900">M6</span>
                   </div>
                 </div>
 
@@ -499,7 +499,7 @@ export function WorkspaceSection() {
                           style={{ backgroundColor: seg.color }}
                         />
                         <span>{seg.label}</span>
-                        <strong className="font-semibold tabular-nums text-[#062830]">
+                        <strong className="font-semibold tabular-nums text-teal-900">
                           {seg.pct}%
                         </strong>
                       </span>
@@ -582,7 +582,7 @@ export function WorkspaceSection() {
                   <p className="mt-1 text-xs font-semibold text-[#07A3B1]">
                     {svc.tagline}
                   </p>
-                  <p className="mt-2 text-[14.5px] leading-[1.6] text-[#3F3F3F]">
+                  <p className="mt-2 text-[14.5px] leading-[1.6] text-ink-secondary">
                     {svc.summary}
                   </p>
                   <span className="mt-2.5 inline-flex items-center gap-1 text-sm font-medium text-[#07A3B1] group-hover:text-[#1D323A]">

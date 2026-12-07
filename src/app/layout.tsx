@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col bg-[#F6FBFA] text-[#1D323A] antialiased">
+      <body className="flex min-h-screen flex-col bg-background text-[#1D323A] antialiased">
         <SmoothScrollProvider>
           <VideoModalProvider>
             <XweatherNavbar />

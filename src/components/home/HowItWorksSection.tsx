@@ -140,7 +140,7 @@ export function HowItWorksSection() {
     <section
       id="how-it-works"
       data-nav-theme="light"
-      className="bg-[#F6FBFA] py-24 sm:py-32"
+      className="bg-background py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header */}
@@ -213,14 +213,14 @@ export function HowItWorksSection() {
                       className={cn(
                         "rounded-[1.5rem] border bg-white p-6 transition-[opacity,transform,filter,border-color,box-shadow] duration-700 ease-out sm:p-7",
                         isReached
-                          ? "translate-y-0 border-[#0A7B88]/30 opacity-100 blur-0 shadow-[0_22px_48px_-32px_rgba(6,40,48,0.26)]"
+                          ? "translate-y-0 border-[#0A7B88]/30 opacity-100 blur-0 shadow-[0_22px_48px_-32px_rgba(7,72,82,0.26)]"
                           : "translate-y-3 border-[#D9E2E0]/80 opacity-35 blur-[6px] shadow-none"
                       )}
                     >
                       <span className="font-mono-tech text-[13px] font-medium text-[#0A7B88] md:hidden">
                         {step.phase}
                       </span>
-                      <h3 className="mt-1 text-xl font-semibold tracking-[-0.015em] text-[#062830] md:mt-0">
+                      <h3 className="mt-1 text-xl font-semibold tracking-[-0.015em] text-teal-900 md:mt-0">
                         {step.title}
                       </h3>
                       <p className="mt-2.5 text-[15px] leading-[1.6] text-[#506C73] sm:text-base">
@@ -232,7 +232,7 @@ export function HowItWorksSection() {
                       className={cn(
                         "font-heading text-4xl font-light tracking-[-0.04em] transition-[color,opacity,filter] duration-700 ease-out lg:text-5xl",
                         isReached
-                          ? "text-[#062830] opacity-100 blur-0"
+                          ? "text-teal-900 opacity-100 blur-0"
                           : "text-[#CBD7D4] opacity-40 blur-[4px]"
                       )}
                     >
@@ -274,7 +274,7 @@ export function HowItWorksSection() {
                       className={cn(
                         "font-heading text-4xl font-light tracking-[-0.04em] transition-[color,opacity,filter] duration-700 ease-out lg:text-5xl",
                         isReached
-                          ? "text-[#062830] opacity-100 blur-0"
+                          ? "text-teal-900 opacity-100 blur-0"
                           : "text-[#CBD7D4] opacity-40 blur-[4px]"
                       )}
                     >
@@ -285,14 +285,14 @@ export function HowItWorksSection() {
                       className={cn(
                         "rounded-[1.5rem] border bg-white p-6 transition-[opacity,transform,filter,border-color,box-shadow] duration-700 ease-out sm:p-7",
                         isReached
-                          ? "translate-y-0 border-[#0A7B88]/30 opacity-100 blur-0 shadow-[0_22px_48px_-32px_rgba(6,40,48,0.26)]"
+                          ? "translate-y-0 border-[#0A7B88]/30 opacity-100 blur-0 shadow-[0_22px_48px_-32px_rgba(7,72,82,0.26)]"
                           : "translate-y-3 border-[#D9E2E0]/80 opacity-35 blur-[6px] shadow-none"
                       )}
                     >
                       <span className="font-mono-tech text-[13px] font-medium text-[#0A7B88] md:hidden">
                         {step.phase}
                       </span>
-                      <h3 className="mt-1 text-xl font-semibold tracking-[-0.015em] text-[#062830] md:mt-0">
+                      <h3 className="mt-1 text-xl font-semibold tracking-[-0.015em] text-teal-900 md:mt-0">
                         {step.title}
                       </h3>
                       <p className="mt-2.5 text-[15px] leading-[1.6] text-[#506C73] sm:text-base">
@@ -312,7 +312,7 @@ export function HowItWorksSection() {
           <div className="lg:col-span-6">
             <span className="gridora-eyebrow">Human in the loop</span>
 
-            <h3 className="font-heading mt-4 text-[2rem] font-medium leading-[1.08] tracking-[-0.03em] text-[#062830] sm:text-[2.65rem] lg:text-[2.95rem]">
+            <h3 className="font-heading mt-4 text-[2rem] font-medium leading-[1.08] tracking-[-0.03em] text-teal-900 sm:text-[2.65rem] lg:text-[2.95rem]">
               Three core pillars,
               <br />
               one clinical team.
@@ -337,16 +337,16 @@ export function HowItWorksSection() {
                     className={cn(
                       "group flex w-full cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all duration-300 ease-out active:scale-[0.99]",
                       isSelected
-                        ? "border-[#0A7B88]/30 bg-white shadow-[0_18px_38px_-24px_rgba(6,40,48,0.24)]"
-                        : "border-transparent bg-transparent hover:-translate-y-1 hover:border-[#D9E2E0] hover:bg-white hover:shadow-[0_16px_32px_-22px_rgba(6,40,48,0.18)]"
+                        ? "border-[#0A7B88]/30 bg-white shadow-[0_18px_38px_-24px_rgba(7,72,82,0.24)]"
+                        : "border-transparent bg-transparent hover:-translate-y-1 hover:border-[#D9E2E0] hover:bg-white hover:shadow-[0_16px_32px_-22px_rgba(7,72,82,0.18)]"
                     )}
                   >
                     <span
                       className={cn(
                         "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-300",
                         isSelected
-                          ? "bg-[#064E59] text-white"
-                          : "bg-[#E8F1EF] text-[#324E55] group-hover:bg-[#D7EFE9] group-hover:text-[#064E59]"
+                          ? "bg-teal-800 text-white"
+                          : "bg-[#E8F1EF] text-[#324E55] group-hover:bg-[#D7EFE9] group-hover:text-teal-800"
                       )}
                     >
                       <Icon className="h-4.5 w-4.5" strokeWidth={1.75} />
@@ -356,8 +356,8 @@ export function HowItWorksSection() {
                         className={cn(
                           "text-[17px] font-semibold tracking-[-0.015em] transition-colors duration-200",
                           isSelected
-                            ? "text-[#062830]"
-                            : "text-[#324E55] group-hover:text-[#062830]"
+                            ? "text-teal-900"
+                            : "text-[#324E55] group-hover:text-teal-900"
                         )}
                       >
                         {cap.title}
@@ -444,7 +444,7 @@ export function HowItWorksSection() {
                     </span>
                   </div>
 
-                  <p className="mt-4 text-[15px] leading-relaxed text-[#3F3F3F]">
+                  <p className="mt-4 text-[15px] leading-relaxed text-ink-secondary">
                     {activeCap.summary}
                   </p>
 

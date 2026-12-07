@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#F6FBFA]">
+    <div className="bg-background">
       {/* Bright Fiture Brand Header + Exact Borderless Duna-Style Direct Contact Strip */}
       <section
         data-nav-theme="light"

@@ -145,7 +145,7 @@ export function GridoraFooter() {
   return (
     <div
       data-nav-theme="dark"
-      className="relative z-20 overflow-hidden bg-[#07191F] text-white"
+      className="relative z-20 overflow-hidden bg-teal-950 text-white"
     >
       {/* Unified continuous WebGL starfield (+ atmospheric light on Homepage only) — zero seam/cutoff */}
       <StarfieldAtmosphereCanvas showLight={isHome} />
@@ -198,7 +198,7 @@ export function GridoraFooter() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={social.label}
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#07191F]"
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-teal-950"
                       >
                         <Icon className="h-4 w-4" strokeWidth={1.75} />
                       </a>
@@ -219,7 +219,7 @@ export function GridoraFooter() {
               </p>
 
               {subscribed ? (
-                <div className="flex items-center gap-2 rounded-xl border border-[#8FD6C6]/25 bg-[#0B222A] px-4 py-3 text-sm text-[#D7EFE9]">
+                <div className="flex items-center gap-2 rounded-xl border border-[#8FD6C6]/25 bg-teal-950 px-4 py-3 text-sm text-[#D7EFE9]">
                   <Check className="h-4 w-4 shrink-0 text-[#8FD6C6]" />
                   <span>Subscribed — look out for our next clinical brief.</span>
                 </div>
@@ -228,7 +228,7 @@ export function GridoraFooter() {
                   <form
                     onSubmit={handleSubscribe}
                     noValidate
-                    className="flex items-center rounded-xl border border-white/15 bg-[#0B222A] p-1 focus-within:border-[#8FD6C6]/50"
+                    className="flex items-center rounded-xl border border-white/15 bg-teal-950 p-1 focus-within:border-[#8FD6C6]/50"
                   >
                     <label htmlFor="footer-newsletter-email" className="sr-only">
                       Enter email

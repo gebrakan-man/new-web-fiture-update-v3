@@ -51,14 +51,14 @@ const SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <div className="bg-[#F7F8F7] pt-[var(--header-height)]">
+    <div className="bg-background pt-[var(--header-height)]">
       <section data-nav-theme="light" className="py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl border-b border-[#D9E2E0] pb-10">
             <p className="font-mono-tech text-xs text-[#0A7B88]">
               Last updated · August 2024 (Reviewed 2026)
             </p>
-            <h1 className="font-heading mt-3 text-4xl font-light tracking-[-0.04em] text-[#062830] sm:text-5xl">
+            <h1 className="font-heading mt-3 text-4xl font-light tracking-[-0.04em] text-teal-900 sm:text-5xl">
               Privacy policy
             </h1>
             <p className="mt-4 text-base leading-relaxed text-[#506C73]">
@@ -96,7 +96,7 @@ export default function PrivacyPage() {
                   id={s.id}
                   className="scroll-mt-28 rounded-[1.5rem] border border-[#D9E2E0] bg-white p-7 sm:p-8"
                 >
-                  <h2 className="font-heading text-xl font-medium tracking-tight text-[#062830]">
+                  <h2 className="font-heading text-xl font-medium tracking-tight text-teal-900">
                     {s.title}
                   </h2>
                   <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-[#324E55]">

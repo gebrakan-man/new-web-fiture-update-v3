@@ -81,7 +81,7 @@ export function SolutionsPipelineSection() {
       id="solutions"
       ref={wrapperRef}
       data-nav-theme="light"
-      className="relative bg-[#F7F8F7] py-20 lg:h-[310svh] lg:py-0"
+      className="relative bg-background py-20 lg:h-[310svh] lg:py-0"
     >
       <div className="lg:sticky lg:top-0 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden lg:py-16">
         {/* Top Header + Interactive 3-Node Horizontal Progress Stepper */}
@@ -150,7 +150,7 @@ export function SolutionsPipelineSection() {
                           "relative flex h-5 w-5 items-center justify-center rounded-full border transition-all duration-300",
                           reached
                             ? "border-[#0A7B88]/35 bg-[#D7EFE9] shadow-[0_0_10px_2px_rgba(10,123,136,0.28)]"
-                            : "border-[#CBD7D4] bg-[#F7F8F7] group-hover/step:border-[#0A7B88]/45"
+                            : "border-[#CBD7D4] bg-background group-hover/step:border-[#0A7B88]/45"
                         )}
                       >
                         {isCurrent && (
@@ -169,7 +169,7 @@ export function SolutionsPipelineSection() {
                         className={cn(
                           "mt-2.5 text-[15px] font-medium transition-colors duration-200",
                           reached
-                            ? "text-[#062830]"
+                            ? "text-teal-900"
                             : "text-[#8DA2A6] group-hover/step:text-[#324E55]"
                         )}
                       >
@@ -203,7 +203,7 @@ export function SolutionsPipelineSection() {
                 <span className="h-px w-8 bg-[#0A7B88]" />
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#064E59] hover:text-[#0A7B88]"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-800 hover:text-[#0A7B88]"
                 >
                   <span>Full menu</span>
                   <ArrowRight className="h-4 w-4" />
@@ -211,7 +211,7 @@ export function SolutionsPipelineSection() {
               </div>
             </div>
 
-            {/* STAGE 01 / 03 — Bright Luminous Fiture Brand Mint-Sky Card (Zero Black!) */}
+            {/* STAGE 01 / 03 — Bright Luminous Fiture Brand Mint-Sky Card (Brand Teal Palette) */}
             <article className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] border border-[#C6E4E1] bg-gradient-to-br from-[#E4F5F2] via-[#D6EFF2] to-[#BCE0EE] p-7 text-[#1D323A] sm:p-9 lg:w-[42rem] lg:shrink-0 lg:flex-row lg:items-center lg:gap-8">
               <img
                 src={MEDIA_ASSETS.solutionsStage1Bg.src}
@@ -231,7 +231,7 @@ export function SolutionsPipelineSection() {
                   A Decade in Healthcare. Not Just Digital Marketing.
                 </h3>
 
-                <p className="mt-3.5 text-[15px] leading-[1.6] text-[#3F3F3F] sm:text-base">
+                <p className="mt-3.5 text-[15px] leading-[1.6] text-ink-secondary sm:text-base">
                   100+ healthcare brands served across aesthetics, dermatology,
                   dental, specialist medicine &amp; pharma — built around
                   business growth, not content calendars.
@@ -292,7 +292,7 @@ export function SolutionsPipelineSection() {
               </div>
 
               {/* Right Data Widget */}
-              <div className="mt-6 flex w-full shrink-0 flex-col gap-5 rounded-2xl bg-[#F6FBFA] p-5 lg:mt-0 lg:w-68">
+              <div className="mt-6 flex w-full shrink-0 flex-col gap-5 rounded-2xl bg-background p-5 lg:mt-0 lg:w-68">
                 <div className="flex items-center gap-4">
                   <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
                     <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
@@ -374,7 +374,7 @@ export function SolutionsPipelineSection() {
               </div>
 
               {/* Right Bar Chart Visual */}
-              <div className="mt-6 flex w-full shrink-0 flex-col justify-between rounded-2xl bg-[#F6FBFA] p-5 lg:mt-0 lg:w-64">
+              <div className="mt-6 flex w-full shrink-0 flex-col justify-between rounded-2xl bg-background p-5 lg:mt-0 lg:w-64">
                 <div className="flex items-center justify-between text-xs text-[#5C7278]">
                   <span>Client retention</span>
                   <span className="font-semibold text-[#07A3B1]">90% rate</span>
@@ -437,11 +437,11 @@ export function SolutionsPipelineSection() {
                       )}
                     >
                       <Icon
-                        className="h-5 w-5 text-[#062830] transition-colors duration-200 group-hover:text-[#0A7B88]"
+                        className="h-5 w-5 text-teal-900 transition-colors duration-200 group-hover:text-[#0A7B88]"
                         strokeWidth={1.6}
                         aria-hidden="true"
                       />
-                      <h4 className="font-heading mt-3.5 text-lg font-medium tracking-[-0.02em] text-[#062830] transition-colors duration-200 group-hover:text-[#0A7B88]">
+                      <h4 className="font-heading mt-3.5 text-lg font-medium tracking-[-0.02em] text-teal-900 transition-colors duration-200 group-hover:text-[#0A7B88]">
                         {seg.title}
                       </h4>
                       <p className="mt-1.5 text-sm leading-relaxed text-[#506C73]">

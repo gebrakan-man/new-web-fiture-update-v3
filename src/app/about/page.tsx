@@ -64,14 +64,14 @@ export default function AboutPage() {
   const repeatedClients = [...VERIFIED_CLIENTS, ...VERIFIED_CLIENTS];
 
   return (
-    <div className="bg-[#F7F8F7] pt-[var(--header-height)] text-[#1D323A]">
+    <div className="bg-background pt-[var(--header-height)] text-[#1D323A]">
       {/* ================================================================
        * BAND 1 — EXACT XWEATHER EDITORIAL HERO (renewable_0.png)
        * Light asymmetric [1.15fr_0.85fr] header + wide full-width clinic photo
        * ================================================================ */}
       <section
         data-nav-theme="light"
-        className="bg-[#F7F8F7] pt-14 pb-16 sm:pt-20 sm:pb-24"
+        className="bg-background pt-14 pb-16 sm:pt-20 sm:pb-24"
       >
         <div className="xweather-container">
           <div className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
@@ -84,7 +84,7 @@ export default function AboutPage() {
             </div>
 
             <div className="space-y-6 lg:max-w-md lg:justify-self-end">
-              <p className="text-[15.5px] leading-[1.68] text-[#3F3F3F]">
+              <p className="text-[15.5px] leading-[1.68] text-ink-secondary">
                 Headquartered in Singapore, Fiture Health combines a decade of
                 healthcare industry experience, business strategy, creative
                 intelligence and AI-powered marketing for doctors, clinics and
@@ -158,7 +158,7 @@ export default function AboutPage() {
        * BAND 3 — XWEATHER EDITORIAL STORY + 4-STAGE APPROACH TIMELINE
        * Exact renewable_1.png geometry + Cheryl's WHO WE ARE copy
        * ================================================================ */}
-      <section data-nav-theme="light" className="bg-[#F7F8F7] py-20 sm:py-28">
+      <section data-nav-theme="light" className="bg-background py-20 sm:py-28">
         <div className="xweather-container">
           <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
@@ -168,7 +168,7 @@ export default function AboutPage() {
               <h2 className="font-heading max-w-3xl text-[2rem] font-light leading-[1.1] tracking-[-0.035em] text-[#1D323A] sm:text-[2.75rem]">
                 Medical Understanding. Creative Intelligence. Business Strategy.
               </h2>
-              <div className="mt-6 max-w-2xl space-y-4 text-[15.5px] leading-[1.7] text-[#3F3F3F]">
+              <div className="mt-6 max-w-2xl space-y-4 text-[15.5px] leading-[1.7] text-ink-secondary">
                 <p>
                   Healthcare marketing requires a different approach. Patients
                   are making important decisions about their health. Doctors are
@@ -234,7 +234,7 @@ export default function AboutPage() {
               <h2 className="font-heading mt-4 text-3xl font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-[2.45rem]">
                 Five pillars behind our 90% client retention rate.
               </h2>
-              <p className="mt-4 text-sm leading-[1.68] text-[#3F3F3F]">
+              <p className="mt-4 text-sm leading-[1.68] text-ink-secondary">
                 Not just an agency — an integrated healthcare growth partner
                 working as an extension of your clinical or commercial team.
               </p>
@@ -257,7 +257,7 @@ export default function AboutPage() {
                   <h3 className="font-heading mt-2 text-xl font-normal leading-snug tracking-[-0.02em] text-[#1D323A]">
                     {pillar.headline}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-[1.65] text-[#3F3F3F]">
+                  <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
                     {pillar.body[0]}
                   </p>
                   {pillar.footerLine && (
@@ -317,7 +317,7 @@ export default function AboutPage() {
        * ================================================================ */}
       <section
         data-nav-theme="light"
-        className="border-t border-[#E3ECEA] bg-[#F7F8F7] py-20 sm:py-24"
+        className="border-t border-[#E3ECEA] bg-background py-20 sm:py-24"
       >
         <div className="xweather-container">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

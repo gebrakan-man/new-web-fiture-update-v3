@@ -58,7 +58,7 @@ export const MEDIA_ASSETS = {
   heroAtmosphere: {
     id: "hero-backdrop-primary",
     section: "Homepage Hero (Xweather style)",
-    placement: "Full-bleed sticky backdrop with obsidian multiply tint",
+    placement: "Full-bleed sticky backdrop with deep teal multiply tint",
     src: "/images/hero/hero-atmosphere.png",
     fallbackSrc: "/images/hero/vidaskin-film-still.webp",
     alt: "Fiture Health clinical film and digital production atmosphere",
