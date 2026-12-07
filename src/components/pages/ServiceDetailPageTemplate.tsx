@@ -13,8 +13,11 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import type { ServiceDetailPageData } from "@/data/services-detail-data";
-import { VERIFIED_CLIENTS } from "@/data/site-data";
+import type {
+  ServiceDetailPageData,
+  ServiceExtraSection,
+} from "@/data/services/types";
+import { SITE_META, VERIFIED_CLIENTS } from "@/data/site-data";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { PatientDiscoveryMap } from "@/components/shared/PatientDiscoveryMap";
 import { cn } from "@/lib/utils";
@@ -22,20 +25,185 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(ScrollTrigger);
 
 const CAPABILITY_VISUAL_FALLBACKS = [
-  { src: "/images/portfolio/ezra-full.jpg", client: "EZRA Clinic" },
-  { src: "/images/portfolio/illumia-full.jpg", client: "Illumia Medical" },
-  { src: "/images/portfolio/dermally-full.jpg", client: "DermAlly Specialist Skin" },
-  { src: "/images/portfolio/papilia-full.jpg", client: "Papilla Hair Care" },
-  { src: "/images/portfolio/tsc-full.jpg", client: "The Skincare Clinic" },
-  { src: "/images/portfolio/msd-full.jpg", client: "MSDermatology" },
+  "/images/portfolio/ezra-full.jpg",
+  "/images/portfolio/illumia-full.jpg",
+  "/images/portfolio/dermally-full.jpg",
+  "/images/portfolio/papilia-full.jpg",
+  "/images/portfolio/tsc-full.jpg",
+  "/images/portfolio/msd-full.jpg",
 ];
 
 function XweatherLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-mono-tech inline-flex items-center gap-2 text-xs text-[#07A3B1]">
-      <span className="h-1.5 w-1.5 shrink-0 bg-[#07A3B1]" aria-hidden="true" />
+    <p className="font-mono-tech inline-flex items-center gap-2 text-xs text-teal-700">
+      <span className="h-1.5 w-1.5 shrink-0 bg-teal-700" aria-hidden="true" />
       <span>{children}</span>
     </p>
+  );
+}
+
+function ExtraSectionBand({ sec }: { sec: ServiceExtraSection }) {
+  return (
+    <section
+      data-nav-theme="light"
+      className="bg-grad-ice relative overflow-hidden border-t border-[#E3ECEA] py-20 sm:py-28"
+    >
+      <div className="xweather-container relative z-10">
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            {sec.eyebrow && <XweatherLabel>{sec.eyebrow}</XweatherLabel>}
+          </div>
+          <div className="lg:col-span-8">
+            <h2 className="font-heading max-w-3xl text-[2rem] font-light leading-[1.1] tracking-[-0.035em] text-[#1D323A] sm:text-[2.65rem]">
+              {sec.heading}
+            </h2>
+            {sec.paragraphs && sec.paragraphs.length > 0 && (
+              <div className="mt-5 max-w-3xl space-y-4 text-[15.5px] leading-[1.7] text-ink-secondary">
+                {sec.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {sec.questions && sec.questions.length > 0 && (
+          <div className="glass-card mt-10 p-6 sm:p-8">
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {sec.questions.map((q, idx) => (
+                <li
+                  key={q}
+                  className="flex items-start gap-3 rounded-2xl bg-white/75 px-4 py-3 text-[15px] text-teal-900"
+                >
+                  <span className="font-mono-tech mt-0.5 text-xs font-semibold text-teal-700">
+                    0{idx + 1}
+                  </span>
+                  <span>{q}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {sec.chips && sec.chips.length > 0 && (
+          <div className="mt-8 flex flex-wrap gap-2">
+            {sec.chips.map((c) => (
+              <span
+                key={c}
+                className="glass-chip px-3.5 py-1.5 text-xs font-medium text-teal-900 sm:text-[13px]"
+              >
+                {c}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {sec.items && sec.items.length > 0 && (
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {sec.items.map((item) => (
+              <div
+                key={item.title + (item.subtitle ?? "")}
+                className="glass-card flex h-full flex-col justify-between p-6 sm:p-7"
+              >
+                <div>
+                  <h3 className="font-heading text-xl font-medium tracking-[-0.02em] text-teal-900">
+                    {item.title}
+                  </h3>
+                  {item.subtitle && (
+                    <p className="mt-1 text-xs font-medium text-teal-700">
+                      {item.subtitle}
+                    </p>
+                  )}
+                  {item.description && (
+                    <p className="mt-3 text-sm leading-[1.65] text-ink-secondary">
+                      {item.description}
+                    </p>
+                  )}
+                  {item.extraParagraphs &&
+                    item.extraParagraphs.map((ep) => (
+                      <p
+                        key={ep}
+                        className="mt-2.5 text-sm leading-[1.65] text-ink-secondary"
+                      >
+                        {ep}
+                      </p>
+                    ))}
+                  {item.bullets && item.bullets.length > 0 && (
+                    <ul className="mt-4 space-y-2 border-t border-teal-900/10 pt-4">
+                      {item.bullets.map((b) => (
+                        <li
+                          key={b}
+                          className="flex items-start gap-2 text-sm text-teal-900"
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {item.ctaLabel && item.ctaHref && (
+                  <div className="mt-5 pt-2">
+                    <Link
+                      href={item.ctaHref}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 hover:text-teal-900"
+                    >
+                      <span>{item.ctaLabel}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {sec.steps && sec.steps.length > 0 && (
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {sec.steps.map((st) => (
+              <div key={st.number + st.title} className="glass-card p-6">
+                <p className="font-mono-tech text-xs font-semibold text-teal-700">
+                  {st.number}
+                </p>
+                <h3 className="font-heading mt-2 text-lg font-medium text-teal-900">
+                  {st.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
+                  {st.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {(sec.closingLine || sec.ctaLabel) && (
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-teal-900/10 pt-7">
+            {sec.closingLine && (
+              <p className="font-heading text-base font-medium text-teal-800">
+                {sec.closingLine}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center gap-3">
+              {sec.ctaLabel && sec.ctaHref && (
+                <TactileButton href={sec.ctaHref} variant="primary" size="md">
+                  {sec.ctaLabel}
+                </TactileButton>
+              )}
+              {sec.secondaryCtaLabel && sec.secondaryCtaHref && (
+                <TactileButton
+                  href={sec.secondaryCtaHref}
+                  variant="secondary"
+                  size="md"
+                >
+                  {sec.secondaryCtaLabel}
+                </TactileButton>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -55,7 +223,6 @@ export function ServiceDetailPageTemplate({
     setOpenFaqIdx(0);
   }, [data.slug]);
 
-  // Subtle non-blocking GSAP entrance (never locks elements at opacity: 0)
   useEffect(() => {
     const scope = rootRef.current;
     if (!scope) return;
@@ -100,27 +267,70 @@ export function ServiceDetailPageTemplate({
   const useAlternatingSplits = data.capabilities.items.length <= 3;
   const activeCap =
     data.capabilities.items[activeCapIdx] ?? data.capabilities.items[0];
-  const activeCapFallback =
-    CAPABILITY_VISUAL_FALLBACKS[
-      activeCapIdx % CAPABILITY_VISUAL_FALLBACKS.length
-    ];
   const activeCapVisual =
     activeCap?.image ??
-    (activeCapIdx === 0 ? showcaseImage : activeCapFallback.src);
-  const activeCapClient =
-    activeCapIdx === 0
-      ? (data.showcaseClient ?? activeCapFallback.client)
-      : activeCapFallback.client;
+    (activeCapIdx === 0
+      ? showcaseImage
+      : CAPABILITY_VISUAL_FALLBACKS[
+          activeCapIdx % CAPABILITY_VISUAL_FALLBACKS.length
+        ]);
+
+  const extraAfter = (field: ServiceExtraSection["afterField"]) =>
+    (data.extraSections ?? []).filter((s) => s.afterField === field);
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: data.faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://fiturehealth.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: "https://fiturehealth.com/services",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: data.eyebrow,
+        item: `https://fiturehealth.com/services/${data.slug}`,
+      },
+    ],
+  };
 
   return (
     <div ref={rootRef} className="bg-background text-[#1D323A]">
-      {/* ================================================================
-       * BAND 1 — XWEATHER PROTECT FULL-BLEED BRIGHT HERO (Asymmetric Bottom Split)
-       * Exact geometry of new-web-fiture.vercel.app/services + xweather.com
-       * ================================================================ */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
+      {/* BAND 1 — HERO */}
       <section
         data-nav-theme="light"
-        className="relative z-10 flex min-h-[76svh] w-full flex-col justify-end overflow-clip bg-gradient-to-br from-[#F9FDFC] via-[#EAF6F4] to-[#CBE8F3] pt-[calc(var(--header-height)+3rem)] pb-14 text-[#1D323A] sm:min-h-[80svh] sm:pb-20"
+        className="bg-grad-mint-sky relative z-10 flex min-h-[76svh] w-full flex-col justify-end overflow-clip pt-[calc(var(--header-height)+3rem)] pb-14 text-[#1D323A] sm:min-h-[80svh] sm:pb-20"
       >
         <div
           aria-hidden="true"
@@ -129,29 +339,28 @@ export function ServiceDetailPageTemplate({
           <img
             src={heroImage}
             alt=""
-            className="h-full w-full object-cover object-center opacity-20 mix-blend-multiply"
+            className="h-full w-full object-cover object-center opacity-18 mix-blend-multiply"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(249,253,252,0.48) 0%, rgba(233,242,240,0.78) 58%, #E9F2F0 100%)",
+                "linear-gradient(180deg, rgba(245,255,255,0.52) 0%, rgba(229,255,255,0.72) 58%, rgba(243,248,247,0.92) 100%)",
             }}
           />
         </div>
 
         <div className="xweather-container">
           <div className="flex flex-col justify-between gap-8 pt-6 lg:flex-row lg:items-end lg:gap-12 lg:pt-10">
-            {/* Left column: quiet breadcrumb + light display H1 + proof checks */}
-            <div className="max-w-[740px] space-y-5">
-              <div className="gsap-svc-hero flex flex-wrap items-center gap-2 font-mono-tech text-xs text-[#07A3B1]">
+            <div className="max-w-[760px] space-y-5">
+              <div className="gsap-svc-hero flex flex-wrap items-center gap-2 font-mono-tech text-xs font-semibold tracking-[0.06em] uppercase text-teal-800">
                 <Link
                   href="/services"
                   className="transition-colors hover:text-[#1D323A]"
                 >
                   Services
                 </Link>
-                <span className="text-[#07A3B1]/50">/</span>
+                <span className="text-teal-700/50">/</span>
                 <span>{data.eyebrow}</span>
               </div>
 
@@ -159,30 +368,42 @@ export function ServiceDetailPageTemplate({
                 {data.heroHeadline}
               </h1>
 
-              <p className="gsap-svc-hero font-heading max-w-2xl text-base font-normal text-[#07A3B1] sm:text-lg">
-                {data.heroSubheadline}
-              </p>
+              {data.heroSubheadline && (
+                <p className="gsap-svc-hero font-heading max-w-2xl text-base font-medium text-teal-800 sm:text-lg">
+                  {data.heroSubheadline}
+                </p>
+              )}
 
-              <ul className="gsap-svc-hero flex flex-col gap-x-6 gap-y-2 pt-1 text-sm font-medium text-[#1D323A] sm:flex-row sm:flex-wrap">
-                {data.highlightsBar.map((item) => (
-                  <li key={item} className="inline-flex items-center gap-2">
-                    <Check
-                      className="h-4 w-4 shrink-0 text-[#07A3B1]"
-                      strokeWidth={2.2}
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              {data.highlightsBar.length > 0 && (
+                <ul className="gsap-svc-hero flex flex-col gap-x-6 gap-y-2 pt-1 text-sm font-medium text-[#1D323A] sm:flex-row sm:flex-wrap">
+                  {data.highlightsBar.map((item) => (
+                    <li key={item} className="inline-flex items-center gap-2">
+                      <Check
+                        className="h-4 w-4 shrink-0 text-teal-700"
+                        strokeWidth={2.2}
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
-            {/* Right column: concise editorial brief + CTA + inline link */}
-            <div className="gsap-svc-hero flex flex-col gap-6 lg:max-w-[420px]">
+            <div className="gsap-svc-hero flex flex-col gap-5 lg:max-w-[460px]">
               <p className="text-[15.5px] leading-[1.65] text-ink-secondary">
                 {data.heroBody}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4">
+              {data.heroExtraParagraphs?.map((p) => (
+                <p
+                  key={p}
+                  className="text-[15px] leading-[1.65] text-ink-secondary"
+                >
+                  {p}
+                </p>
+              ))}
+
+              <div className="flex flex-wrap items-center gap-4 pt-1">
                 <TactileButton
                   href={data.primaryCta.href}
                   variant="primary"
@@ -192,7 +413,7 @@ export function ServiceDetailPageTemplate({
                 </TactileButton>
                 <Link
                   href={data.secondaryCta.href}
-                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#07A3B1] transition-colors hover:text-[#1D323A]"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-800 transition-colors hover:text-[#1D323A]"
                 >
                   <span>{data.secondaryCta.label}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -203,36 +424,41 @@ export function ServiceDetailPageTemplate({
         </div>
       </section>
 
-      {/* ================================================================
-       * BAND 1B — BORDERLESS METRICS STRIP (OPTIONAL) + CLIENT MARQUEE
-       * ================================================================ */}
+      {/* BAND 1B — FEATURED STATS (OPTIONAL) + CLIENT MARQUEE */}
       <section
         data-nav-theme="light"
         className="border-b border-[#E3ECEA] bg-white"
       >
         {data.featuredStats && data.featuredStats.length > 0 && (
-          <div className="xweather-container border-b border-[#E3ECEA] py-12 sm:py-16">
-            <div className="grid gap-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#D9E2E0]">
-              {data.featuredStats.map((st, idx) => (
-                <div
-                  key={st.label}
-                  className={cn(
-                    "py-1",
-                    idx === 0
-                      ? "sm:pr-10"
-                      : idx === data.featuredStats!.length - 1
-                        ? "sm:pl-10"
-                        : "sm:px-10"
-                  )}
-                >
-                  <p className="font-heading tabular-nums text-4xl font-light tracking-[-0.035em] text-[#1D323A] sm:text-5xl">
-                    {st.value}
-                  </p>
-                  <p className="mt-2 text-sm font-medium text-[#5C7278]">
-                    {st.label}
-                  </p>
-                </div>
-              ))}
+          <div className="bg-grad-ice border-b border-[#E3ECEA] py-12 sm:py-16">
+            <div className="xweather-container">
+              <div
+                className={cn(
+                  "grid gap-5",
+                  data.featuredStats.length >= 4
+                    ? "sm:grid-cols-2 lg:grid-cols-3"
+                    : "sm:grid-cols-3"
+                )}
+              >
+                {data.featuredStats.map((st) => (
+                  <div
+                    key={st.value + st.label}
+                    className="glass-card flex h-full flex-col justify-between p-6"
+                  >
+                    <p className="font-heading tabular-nums text-3xl font-medium tracking-[-0.03em] text-teal-900 sm:text-4xl">
+                      {st.value}
+                    </p>
+                    <p className="mt-2 text-sm font-medium text-ink-secondary">
+                      {st.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              {data.featuredStatsDisclaimer && (
+                <p className="mt-4 text-xs italic text-muted-foreground">
+                  {data.featuredStatsDisclaimer}
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -243,12 +469,12 @@ export function ServiceDetailPageTemplate({
               {repeatedClients.map((client, idx) => (
                 <div
                   key={`${client.name}-${idx}`}
-                  className="flex shrink-0 items-center justify-center px-2 opacity-65 transition-opacity hover:opacity-100"
+                  className="flex shrink-0 items-center justify-center px-2 opacity-60 transition-opacity hover:opacity-100"
                 >
                   <img
                     src={client.logo}
                     alt={client.name}
-                    className={`${client.heightClass} w-auto max-w-[130px] object-contain brightness-0`}
+                    className={`${client.heightClass} w-auto max-w-[130px] object-contain`}
                   />
                 </div>
               ))}
@@ -257,9 +483,7 @@ export function ServiceDetailPageTemplate({
         </div>
       </section>
 
-      {/* ================================================================
-       * CLIENT BRIEF: SQUARE PATIENT DISCOVERY MAP ON SEO, GEO & AEO PAGE
-       * ================================================================ */}
+      {/* SQUARE PATIENT DISCOVERY MAP (SEO/GEO/AEO page) */}
       {data.showSquareDiscoveryMap && (
         <section
           data-nav-theme="light"
@@ -271,13 +495,9 @@ export function ServiceDetailPageTemplate({
         </section>
       )}
 
-      {/* ================================================================
-       * BAND 2 — XWEATHER EDITORIAL LEAD-IN + HORIZONTAL HAIRLINE TIMELINE
-       * Modeled 1:1 on Xweather Renewable Energy editorial band
-       * ================================================================ */}
+      {/* BAND 2 — OPPORTUNITY / EXPERIENCE / DIFFERENCE */}
       <section data-nav-theme="light" className="bg-background py-20 sm:py-28">
         <div className="xweather-container">
-          {/* Asymmetric 12-col Xweather editorial narrative */}
           <div className="gsap-svc-lift grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
               <XweatherLabel>{data.opportunity.eyebrow}</XweatherLabel>
@@ -291,23 +511,28 @@ export function ServiceDetailPageTemplate({
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <p className="mt-6 font-heading text-base font-medium text-[#07A3B1]">
-                {data.opportunity.closingLine}
-              </p>
+              {data.opportunity.closingLine && (
+                <p className="mt-6 font-heading text-base font-medium text-teal-800">
+                  {data.opportunity.closingLine}
+                </p>
+              )}
+              {data.opportunity.ctaLabel && data.opportunity.ctaHref && (
+                <div className="mt-6">
+                  <TactileButton
+                    href={data.opportunity.ctaHref}
+                    variant="secondary"
+                    size="md"
+                  >
+                    {data.opportunity.ctaLabel}
+                  </TactileButton>
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Optional Search Intent Comparison — Borderless Editorial Ledger */}
           {data.opportunity.searchComparisons && (
             <div className="gsap-svc-lift mt-16 border-t border-[#D9E2E0] pt-12">
-              <div
-                className={cn(
-                  "grid gap-10 lg:gap-14",
-                  data.opportunity.searchComparisons.rightItems
-                    ? "lg:grid-cols-12"
-                    : "lg:grid-cols-12"
-                )}
-              >
+              <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
                 <div
                   className={cn(
                     data.opportunity.searchComparisons.rightItems
@@ -315,7 +540,7 @@ export function ServiceDetailPageTemplate({
                       : "lg:col-start-5 lg:col-span-8"
                   )}
                 >
-                  <div className="flex items-center gap-2 font-mono-tech text-xs text-[#07A3B1]">
+                  <div className="flex items-center gap-2 font-mono-tech text-xs text-teal-700">
                     <Search className="h-3.5 w-3.5" />
                     <span>{data.opportunity.searchComparisons.leftTitle}</span>
                   </div>
@@ -337,14 +562,14 @@ export function ServiceDetailPageTemplate({
                 </div>
 
                 {data.opportunity.searchComparisons.rightItems && (
-                  <div className="rounded-2xl bg-gradient-to-br from-[#EAF7F5] via-[#DFF2F0] to-[#CBE8F3]/75 p-7 sm:p-9 lg:col-span-7">
-                    <div className="flex items-center gap-2 font-mono-tech text-xs text-[#07A3B1]">
+                  <div className="bg-grad-mint-sky rounded-3xl p-7 sm:p-9 lg:col-span-7">
+                    <div className="flex items-center gap-2 font-mono-tech text-xs text-teal-800">
                       <Sparkles className="h-3.5 w-3.5" />
                       <span>
                         {data.opportunity.searchComparisons.rightTitle}
                       </span>
                     </div>
-                    <ul className="mt-5 divide-y divide-[#07A3B1]/15 border-t border-[#07A3B1]/15">
+                    <ul className="mt-5 divide-y divide-teal-900/15 border-t border-teal-900/15">
                       {data.opportunity.searchComparisons.rightItems.map(
                         (q) => (
                           <li
@@ -362,61 +587,53 @@ export function ServiceDetailPageTemplate({
             </div>
           )}
 
-          {/* Optional Opportunity Pillars — Exact Xweather Horizontal Hairline Timeline */}
           {data.opportunity.cards && data.opportunity.cards.length > 0 && (
-            <div className="gsap-svc-lift mt-20">
-              <div
-                className={cn(
-                  "grid gap-10 border-t border-[#D9E2E0] pt-8 sm:grid-cols-2 lg:gap-8",
-                  data.opportunity.cards.length === 3
-                    ? "lg:grid-cols-3"
-                    : "lg:grid-cols-4"
-                )}
-              >
-                {data.opportunity.cards.map((pillar, idx) => (
-                  <div key={pillar.title} className="relative flex flex-col">
-                    <span
-                      aria-hidden="true"
-                      className="mb-5 hidden h-2 w-2 -translate-y-[36px] bg-white ring-1 ring-[#07A3B1] lg:block"
-                    />
-                    <div className="inline-flex w-fit items-center overflow-hidden rounded-[4px] border border-[#CFE5E2] bg-white text-xs">
-                      <span className="border-r border-[#CFE5E2] px-2.5 py-1.5 font-mono-tech text-[#07A3B1]">
-                        0{idx + 1}
-                      </span>
-                      <span className="px-3 py-1.5 font-medium text-[#1D323A]">
-                        {pillar.title}
-                      </span>
-                    </div>
-                    <p className="mt-4 text-sm leading-[1.68] text-[#5C7278]">
-                      {pillar.description}
-                    </p>
+            <div className="gsap-svc-lift mt-16 grid gap-10 border-t border-[#D9E2E0] pt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+              {data.opportunity.cards.map((card, idx) => (
+                <div key={card.title} className="relative flex flex-col">
+                  <div className="inline-flex w-fit items-center overflow-hidden rounded-lg border border-[#CFE5E2] bg-white text-xs">
+                    <span className="border-r border-[#CFE5E2] px-2.5 py-1.5 font-mono-tech text-teal-700">
+                      0{idx + 1}
+                    </span>
+                    <span className="px-3 py-1.5 font-medium text-[#1D323A]">
+                      {card.title}
+                    </span>
                   </div>
-                ))}
-              </div>
+                  {card.subtitle && (
+                    <p className="mt-3 text-xs font-medium text-teal-700">
+                      {card.subtitle}
+                    </p>
+                  )}
+                  <p className="mt-3 text-sm leading-[1.68] text-ink-secondary">
+                    {card.description}
+                  </p>
+                </div>
+              ))}
             </div>
           )}
         </div>
       </section>
 
-      {/* ================================================================
-       * OPTIONAL LANDSCAPE NOTICE (ChatGPT & AI Advertising Eligibility)
-       * Exact Xweather Unboxed 2-Column Hairline Grid on Bright Brand Tint
-       * ================================================================ */}
+      {extraAfter("opportunity").map((sec) => (
+        <ExtraSectionBand key={sec.heading} sec={sec} />
+      ))}
+
+      {/* OPTIONAL LANDSCAPE NOTICE (ChatGPT / AI Ads) */}
       {data.landscapeNotice && (
         <section
           data-nav-theme="light"
-          className="bg-gradient-to-br from-[#E9F2F0] via-[#DCF1EE] to-[#CBE8F3] py-20 text-[#1D323A] sm:py-28"
+          className="bg-grad-mint-sky py-20 sm:py-24"
         >
           <div className="xweather-container">
-            <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:sticky lg:top-28 lg:col-span-4">
+            <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-5">
                 <XweatherLabel>{data.landscapeNotice.eyebrow}</XweatherLabel>
-                <h2 className="font-heading mt-4 text-3xl font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-[2.35rem]">
+                <h2 className="font-heading mt-4 text-3xl font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-[2.45rem]">
                   {data.landscapeNotice.heading}
                 </h2>
                 {data.landscapeNotice.updatedLabel && (
-                  <p className="mt-4 inline-flex items-center gap-1.5 rounded-[4px] border border-[#07A3B1]/25 bg-white/80 px-3 py-1 font-mono-tech text-xs text-[#1D323A]">
-                    <Info className="h-3.5 w-3.5 text-[#07A3B1]" />
+                  <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-1.5 text-xs font-medium text-teal-900">
+                    <Info className="h-3.5 w-3.5 text-teal-700" />
                     <span>{data.landscapeNotice.updatedLabel}</span>
                   </p>
                 )}
@@ -425,9 +642,14 @@ export function ServiceDetailPageTemplate({
                     <p key={p}>{p}</p>
                   ))}
                 </div>
+                {data.landscapeNotice.footnote && (
+                  <p className="mt-4 text-xs leading-relaxed text-teal-900">
+                    {data.landscapeNotice.footnote}
+                  </p>
+                )}
                 {data.landscapeNotice.ctaLabel &&
                   data.landscapeNotice.ctaHref && (
-                    <div className="mt-7">
+                    <div className="mt-6">
                       <TactileButton
                         href={data.landscapeNotice.ctaHref}
                         variant="primary"
@@ -439,39 +661,31 @@ export function ServiceDetailPageTemplate({
                   )}
               </div>
 
-              <div className="lg:col-span-8">
-                <div className="grid gap-x-10 gap-y-1 border-t border-[#07A3B1]/20 sm:grid-cols-2">
+              <div className="lg:col-span-7">
+                {data.landscapeNotice.subHeading && (
+                  <h3 className="font-heading mb-4 text-xl font-medium text-teal-900">
+                    {data.landscapeNotice.subHeading}
+                  </h3>
+                )}
+                <div className="grid gap-4">
                   {data.landscapeNotice.platforms.map((pl) => (
-                    <div
-                      key={pl.name}
-                      className="border-b border-[#07A3B1]/20 py-7"
-                    >
-                      <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A]">
+                    <div key={pl.name} className="glass-card p-5 sm:p-6">
+                      <h4 className="font-heading text-lg font-medium text-teal-900">
                         {pl.name}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
+                      </h4>
+                      <p className="mt-2 text-sm leading-[1.65] text-ink-secondary">
                         {pl.status}
                       </p>
                     </div>
                   ))}
                 </div>
-                {data.landscapeNotice.footnote && (
-                  <p className="mt-6 text-xs text-[#5C7278]">
-                    {data.landscapeNotice.footnote}
-                  </p>
-                )}
               </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* ================================================================
-       * BAND 3 — CORE CAPABILITIES
-       * <= 3 items: Exact /services#video-content Alternating Borderless Splits
-       * >= 4 items: Exact Xweather Interactive Left Hairline Index + Stage Split
-       * ZERO repetitive bordered box grids!
-       * ================================================================ */}
+      {/* BAND 3 — CORE CAPABILITIES */}
       <section data-nav-theme="light" className="bg-white py-20 sm:py-28">
         <div className="xweather-container">
           <div className="gsap-svc-lift grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
@@ -482,27 +696,25 @@ export function ServiceDetailPageTemplate({
               <h2 className="font-heading max-w-3xl text-[2rem] font-light leading-[1.1] tracking-[-0.035em] text-[#1D323A] sm:text-[2.75rem]">
                 {data.capabilities.heading}
               </h2>
-              <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.68] text-[#5C7278]">
-                {data.capabilities.intro}
-              </p>
+              {data.capabilities.intro && (
+                <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.68] text-ink-secondary">
+                  {data.capabilities.intro}
+                </p>
+              )}
             </div>
           </div>
 
           {useAlternatingSplits ? (
-            /* Exact new-web-fiture.vercel.app/services#video-content Alternating Borderless Splits */
             <div className="mt-16 space-y-20 border-t border-[#E3ECEA] pt-16 sm:mt-20 sm:space-y-28">
               {data.capabilities.items.map((item, idx) => {
                 const reversed = idx % 2 === 1;
-                const fallbackItem =
-                  CAPABILITY_VISUAL_FALLBACKS[
-                    idx % CAPABILITY_VISUAL_FALLBACKS.length
-                  ];
                 const visual =
-                  item.image ?? (idx === 0 ? showcaseImage : fallbackItem.src);
-                const visualClient =
-                  idx === 0
-                    ? (data.showcaseClient ?? fallbackItem.client)
-                    : fallbackItem.client;
+                  item.image ??
+                  (idx === 0
+                    ? showcaseImage
+                    : CAPABILITY_VISUAL_FALLBACKS[
+                        idx % CAPABILITY_VISUAL_FALLBACKS.length
+                      ]);
                 return (
                   <div
                     key={item.title}
@@ -511,7 +723,7 @@ export function ServiceDetailPageTemplate({
                     <div
                       className={cn("lg:col-span-6", reversed && "lg:order-2")}
                     >
-                      <p className="font-mono-tech text-xs text-[#07A3B1]">
+                      <p className="font-mono-tech text-xs text-teal-700">
                         0{idx + 1}
                         {item.subtitle ? ` · ${item.subtitle}` : ""}
                       </p>
@@ -521,6 +733,14 @@ export function ServiceDetailPageTemplate({
                       <p className="mt-4 text-[15.5px] leading-[1.68] text-ink-secondary">
                         {item.description}
                       </p>
+                      {item.extraParagraphs?.map((ep) => (
+                        <p
+                          key={ep}
+                          className="mt-3 text-[15px] leading-[1.68] text-ink-secondary"
+                        >
+                          {ep}
+                        </p>
+                      ))}
 
                       {item.bullets && (
                         <ul className="mt-7 grid gap-x-6 gap-y-3 border-t border-[#E3ECEA] pt-6 sm:grid-cols-2">
@@ -529,24 +749,34 @@ export function ServiceDetailPageTemplate({
                               key={b}
                               className="flex items-start gap-2.5 text-sm text-[#1D323A]"
                             >
-                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#07A3B1]" />
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
                               <span>{b}</span>
                             </li>
                           ))}
                         </ul>
                       )}
 
-                      {item.ctaLabel && item.ctaHref && (
-                        <div className="mt-7">
-                          <Link
-                            href={item.ctaHref}
-                            className="group inline-flex items-center gap-2 text-sm font-medium text-[#07A3B1] transition-colors hover:text-[#1D323A]"
-                          >
-                            <span>{item.ctaLabel}</span>
-                            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#07A3B1]/25 transition-all group-hover:border-[#07A3B1] group-hover:bg-[#07A3B1] group-hover:text-white">
-                              <ArrowUpRight className="h-3.5 w-3.5" />
-                            </span>
-                          </Link>
+                      {(item.ctaLabel || item.secondaryCtaLabel) && (
+                        <div className="mt-7 flex flex-wrap items-center gap-4">
+                          {item.ctaLabel && item.ctaHref && (
+                            <Link
+                              href={item.ctaHref}
+                              className="group inline-flex items-center gap-2 text-sm font-medium text-teal-700 transition-colors hover:text-[#1D323A]"
+                            >
+                              <span>{item.ctaLabel}</span>
+                              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-teal-700/25 transition-all group-hover:border-teal-700 group-hover:bg-teal-700 group-hover:text-white">
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                              </span>
+                            </Link>
+                          )}
+                          {item.secondaryCtaLabel && item.secondaryCtaHref && (
+                            <Link
+                              href={item.secondaryCtaHref}
+                              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-800 underline underline-offset-4 hover:text-[#1D323A]"
+                            >
+                              <span>{item.secondaryCtaLabel}</span>
+                            </Link>
+                          )}
                         </div>
                       )}
                     </div>
@@ -554,23 +784,13 @@ export function ServiceDetailPageTemplate({
                     <div
                       className={cn("lg:col-span-6", reversed && "lg:order-1")}
                     >
-                      <div className="group overflow-hidden rounded-2xl bg-background">
+                      <div className="group overflow-hidden rounded-3xl bg-background">
                         <div className="aspect-[16/10] w-full overflow-hidden">
                           <img
                             src={visual}
                             alt={item.title}
                             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                           />
-                        </div>
-                        <div className="px-6 py-4">
-                          <p className="font-mono-tech text-xs text-[#07A3B1]">
-                            {visualClient}
-                          </p>
-                          <p className="mt-1 text-sm text-[#5C7278]">
-                            {idx === 0
-                              ? data.showcaseCaption
-                              : item.subtitle ?? item.title}
-                          </p>
                         </div>
                       </div>
                     </div>
@@ -579,52 +799,75 @@ export function ServiceDetailPageTemplate({
               })}
             </div>
           ) : (
-            /* Exact Xweather Interactive Left Hairline Index + Right Split Stage */
+            /* Interactive Left Index (all descriptions & bullets rendered cleanly) + Right Stage */
             <div className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="border-t border-[#D9E2E0] lg:col-span-5">
+              <div className="border-t border-[#D9E2E0] lg:col-span-6">
                 {data.capabilities.items.map((item, idx) => {
                   const isSelected = idx === activeCapIdx;
-                  const cleanTitle = item.title.replace(/^\d+\.\s*/, "");
                   return (
                     <button
                       key={item.title}
                       type="button"
                       onClick={() => handleSelectCapability(idx)}
                       className={cn(
-                        "group flex w-full cursor-pointer items-center justify-between gap-4 border-b border-[#D9E2E0] py-4 text-left transition-all duration-200",
+                        "group flex w-full cursor-pointer flex-col border-b border-[#D9E2E0] py-5 text-left transition-colors duration-200",
                         isSelected
                           ? "text-[#1D323A]"
-                          : "text-[#5C7278] hover:translate-x-1 hover:text-[#1D323A]"
+                          : "text-ink-secondary hover:text-[#1D323A]"
                       )}
                     >
-                      <div className="flex items-start gap-3">
-                        <span
-                          className={cn(
-                            "mt-2 h-2 w-2 shrink-0 transition-colors duration-200",
-                            isSelected
-                              ? "bg-[#07A3B1]"
-                              : "bg-[#CBD7D4] group-hover:bg-[#07A3B1]/60"
-                          )}
-                        />
-                        <div>
-                          <p
+                      <div className="flex w-full items-start justify-between gap-4">
+                        <div className="flex items-start gap-3">
+                          <span
                             className={cn(
-                              "font-heading text-lg leading-snug tracking-[-0.02em]",
-                              isSelected ? "font-medium" : "font-normal"
+                              "mt-2 h-2 w-2 shrink-0 transition-colors duration-200",
+                              isSelected
+                                ? "bg-teal-700"
+                                : "bg-[#CBD7D4] group-hover:bg-teal-700/60"
                             )}
-                          >
-                            {cleanTitle}
-                          </p>
-                          {item.subtitle && (
-                            <p className="mt-0.5 text-xs text-[#5C7278]">
-                              {item.subtitle}
+                          />
+                          <div>
+                            <p className="font-heading text-lg font-medium leading-snug tracking-[-0.02em] text-teal-900">
+                              {item.title}
                             </p>
-                          )}
+                            {item.subtitle && (
+                              <p className="mt-1 text-xs font-medium text-teal-700">
+                                {item.subtitle}
+                              </p>
+                            )}
+                          </div>
                         </div>
+                        <span className="font-mono-tech shrink-0 text-xs text-muted-foreground">
+                          0{idx + 1}
+                        </span>
                       </div>
-                      <span className="font-mono-tech shrink-0 text-xs text-[#5C7278]">
-                        0{idx + 1}
-                      </span>
+
+                      <p className="mt-2.5 pl-5 text-sm leading-[1.65] text-ink-secondary">
+                        {item.description}
+                      </p>
+
+                      {item.extraParagraphs?.map((ep) => (
+                        <p
+                          key={ep}
+                          className="mt-2 pl-5 text-sm leading-[1.6] text-ink-secondary"
+                        >
+                          {ep}
+                        </p>
+                      ))}
+
+                      {item.bullets && item.bullets.length > 0 && (
+                        <ul className="mt-3 grid gap-1.5 pl-5 sm:grid-cols-2">
+                          {item.bullets.map((b) => (
+                            <li
+                              key={b}
+                              className="flex items-start gap-2 text-xs text-teal-900"
+                            >
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </button>
                   );
                 })}
@@ -634,57 +877,29 @@ export function ServiceDetailPageTemplate({
                 <div
                   key={activeCap.title}
                   className={cn(
-                    "overflow-hidden rounded-2xl bg-background lg:col-span-7",
+                    "overflow-hidden rounded-3xl bg-background lg:sticky lg:top-28 lg:col-span-6",
                     capDir === "down" && "blur-enter-down",
                     capDir === "up" && "blur-enter-up"
                   )}
                 >
-                  <div className="aspect-[16/9] w-full overflow-hidden bg-[#E9F2F0]">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-ice">
                     <img
                       src={activeCapVisual}
                       alt={activeCap.title}
                       className="h-full w-full object-cover object-[center_22%]"
                     />
                   </div>
-                  <div className="p-7 sm:p-9">
-                    <p className="font-mono-tech text-xs text-[#07A3B1]">
-                      0{activeCapIdx + 1} · {activeCap.subtitle ?? activeCapClient}
+                  <div className="p-7 sm:p-8">
+                    <p className="font-mono-tech text-xs text-teal-700">
+                      0{activeCapIdx + 1}
+                      {activeCap.subtitle ? ` · ${activeCap.subtitle}` : ""}
                     </p>
-                    <h3 className="font-heading mt-3 text-2xl font-light leading-snug tracking-[-0.025em] text-[#1D323A] sm:text-3xl">
-                      {activeCap.title.replace(/^\d+\.\s*/, "")}
+                    <h3 className="font-heading mt-2.5 text-2xl font-light leading-snug tracking-[-0.025em] text-[#1D323A]">
+                      {activeCap.title}
                     </h3>
-                    <p className="mt-4 text-[15.5px] leading-[1.68] text-ink-secondary">
+                    <p className="mt-3.5 text-[15px] leading-[1.68] text-ink-secondary">
                       {activeCap.description}
                     </p>
-
-                    {activeCap.bullets && (
-                      <ul className="mt-6 grid gap-2.5 border-t border-[#D9E2E0] pt-5 sm:grid-cols-2">
-                        {activeCap.bullets.map((b) => (
-                          <li
-                            key={b}
-                            className="flex items-start gap-2 text-sm text-[#1D323A]"
-                          >
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#07A3B1]" />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#D9E2E0] pt-5">
-                      <p className="text-xs leading-relaxed text-[#5C7278]">
-                        {data.showcaseCaption}
-                      </p>
-                      {activeCap.ctaHref && activeCap.ctaLabel && (
-                        <Link
-                          href={activeCap.ctaHref}
-                          className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-[#07A3B1] hover:text-[#1D323A]"
-                        >
-                          <span>{activeCap.ctaLabel}</span>
-                          <ArrowUpRight className="h-4 w-4" />
-                        </Link>
-                      )}
-                    </div>
                   </div>
                 </div>
               )}
@@ -694,7 +909,7 @@ export function ServiceDetailPageTemplate({
           {(data.capabilities.closingLine || data.capabilities.ctaLabel) && (
             <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[#E3ECEA] pt-8">
               {data.capabilities.closingLine && (
-                <p className="font-heading text-base font-medium text-[#07A3B1]">
+                <p className="font-heading text-base font-medium text-teal-800">
                   {data.capabilities.closingLine}
                 </p>
               )}
@@ -712,10 +927,11 @@ export function ServiceDetailPageTemplate({
         </div>
       </section>
 
-      {/* ================================================================
-       * BAND 4 — OPTIONAL STRATEGIC PROCESS (Exact Xweather Horizontal Timeline)
-       * Zero boxes, zero circular numbered badges
-       * ================================================================ */}
+      {extraAfter("capabilities").map((sec) => (
+        <ExtraSectionBand key={sec.heading} sec={sec} />
+      ))}
+
+      {/* BAND 4 — OPTIONAL PROCESS / STRATEGY STEPS */}
       {data.processSteps && (
         <section
           data-nav-theme="light"
@@ -731,44 +947,80 @@ export function ServiceDetailPageTemplate({
                   {data.processSteps.heading}
                 </h2>
                 {data.processSteps.intro && (
-                  <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.68] text-[#5C7278]">
+                  <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.68] text-ink-secondary">
                     {data.processSteps.intro}
                   </p>
                 )}
+                {data.processSteps.introParagraphs?.map((p) => (
+                  <p
+                    key={p}
+                    className="mt-3 max-w-2xl text-[15.5px] leading-[1.68] text-ink-secondary"
+                  >
+                    {p}
+                  </p>
+                ))}
               </div>
             </div>
 
-            <div className="gsap-svc-lift mt-16 grid gap-x-8 gap-y-12 border-t border-[#D9E2E0] pt-8 sm:grid-cols-2 lg:grid-cols-3">
+            {data.processSteps.questions &&
+              data.processSteps.questions.length > 0 && (
+                <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+                  {data.processSteps.questions.map((q) => (
+                    <li
+                      key={q}
+                      className="rounded-2xl border border-[#D5E6E3] bg-white px-5 py-4 text-[15px] font-medium text-teal-900"
+                    >
+                      {q}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+            <div className="gsap-svc-lift mt-14 grid gap-x-8 gap-y-12 border-t border-[#D9E2E0] pt-8 sm:grid-cols-2 lg:grid-cols-3">
               {data.processSteps.steps.map((st) => (
-                <div key={st.number} className="flex flex-col">
-                  <div className="inline-flex w-fit items-center overflow-hidden rounded-[4px] border border-[#CFE5E2] bg-white text-xs">
-                    <span className="border-r border-[#CFE5E2] px-2.5 py-1.5 font-mono-tech text-[#07A3B1]">
+                <div key={st.number + st.title} className="flex flex-col">
+                  <div className="inline-flex w-fit items-center overflow-hidden rounded-lg border border-[#CFE5E2] bg-white text-xs">
+                    <span className="border-r border-[#CFE5E2] px-2.5 py-1.5 font-mono-tech text-teal-700">
                       {st.number}
                     </span>
                     <span className="px-3 py-1.5 font-medium text-[#1D323A]">
                       {st.title}
                     </span>
                   </div>
-                  <p className="mt-4 text-sm leading-[1.68] text-[#5C7278]">
+                  <p className="mt-4 text-sm leading-[1.68] text-ink-secondary">
                     {st.description}
                   </p>
                 </div>
               ))}
             </div>
 
-            {data.processSteps.closingLine && (
-              <p className="mt-12 font-heading text-base font-medium text-[#07A3B1]">
-                {data.processSteps.closingLine}
-              </p>
+            {(data.processSteps.closingLine || data.processSteps.ctaLabel) && (
+              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#D9E2E0] pt-6">
+                {data.processSteps.closingLine && (
+                  <p className="font-heading text-base font-medium text-teal-800">
+                    {data.processSteps.closingLine}
+                  </p>
+                )}
+                {data.processSteps.ctaLabel && data.processSteps.ctaHref && (
+                  <TactileButton
+                    href={data.processSteps.ctaHref}
+                    variant="primary"
+                    size="md"
+                  >
+                    {data.processSteps.ctaLabel}
+                  </TactileButton>
+                )}
+              </div>
             )}
           </div>
         </section>
       )}
 
-      {/* ================================================================
-       * BAND 5 — WHO WE WORK WITH (Exact Xweather "Offering" 2-Col Unboxed Hairline Grid)
-       * Bright Fiture Mint-Sky Surface, border-b dividers only
-       * ================================================================ */}
+      {extraAfter("processSteps").map((sec) => (
+        <ExtraSectionBand key={sec.heading} sec={sec} />
+      ))}
+
+      {/* BAND 5 — WHO WE WORK WITH (Glass Cards over --grad-mint-sky) */}
       <section
         data-nav-theme="light"
         className="bg-grad-mint-sky py-20 text-[#1D323A] sm:py-28"
@@ -783,21 +1035,19 @@ export function ServiceDetailPageTemplate({
               <p className="mt-4 text-sm leading-[1.68] text-ink-secondary">
                 {data.whoWeWorkWith.intro}
               </p>
+              {data.whoWeWorkWith.closingLine && (
+                <p className="mt-4 text-sm font-medium text-teal-900">
+                  {data.whoWeWorkWith.closingLine}
+                </p>
+              )}
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <TactileButton
                   href={data.whoWeWorkWith.ctaHref ?? "/contact"}
                   variant="primary"
                   size="md"
                 >
-                  {data.whoWeWorkWith.ctaLabel ?? "Speak to our strategists"}
+                  {data.whoWeWorkWith.ctaLabel ?? "Speak to Our Team"}
                 </TactileButton>
-                <Link
-                  href="/clinics"
-                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-800 hover:text-[#1D323A]"
-                >
-                  <span>Browse clinic specialties</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
               </div>
             </div>
 
@@ -825,10 +1075,11 @@ export function ServiceDetailPageTemplate({
         </div>
       </section>
 
-      {/* ================================================================
-       * BAND 6 — PERFORMANCE & ATTRIBUTION (Exact Xweather "Validation" Vertical Ledger)
-       * Pure white surface, Left 5-col intro, Right 7-col divide-y ledger
-       * ================================================================ */}
+      {extraAfter("whoWeWorkWith").map((sec) => (
+        <ExtraSectionBand key={sec.heading} sec={sec} />
+      ))}
+
+      {/* BAND 6 — PERFORMANCE & PORTFOLIO */}
       <section data-nav-theme="light" className="bg-white py-20 sm:py-28">
         <div className="xweather-container">
           <div className="gsap-svc-lift grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
@@ -837,12 +1088,28 @@ export function ServiceDetailPageTemplate({
               <h2 className="font-heading mt-4 text-3xl font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-[2.45rem]">
                 {data.performance.heading}
               </h2>
-              <p className="mt-4 text-[15.5px] leading-[1.68] text-[#5C7278]">
+              <p className="mt-4 text-[15.5px] leading-[1.68] text-ink-secondary">
                 {data.performance.intro}
               </p>
               {data.performance.closingLine && (
-                <p className="mt-6 font-heading text-sm font-medium text-[#07A3B1]">
+                <p className="mt-6 font-heading text-sm font-medium text-teal-800">
                   {data.performance.closingLine}
+                </p>
+              )}
+              {data.performance.ctaLabel && data.performance.ctaHref && (
+                <div className="mt-6">
+                  <TactileButton
+                    href={data.performance.ctaHref}
+                    variant="secondary"
+                    size="md"
+                  >
+                    {data.performance.ctaLabel}
+                  </TactileButton>
+                </div>
+              )}
+              {data.performance.highlightsBar && (
+                <p className="mt-5 text-xs font-medium text-muted-foreground">
+                  {data.performance.highlightsBar.join(" · ")}
                 </p>
               )}
             </div>
@@ -853,9 +1120,11 @@ export function ServiceDetailPageTemplate({
                   <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A]">
                     {m.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-[1.65] text-[#5C7278]">
-                    {m.description}
-                  </p>
+                  {m.description && (
+                    <p className="mt-2 text-sm leading-[1.65] text-ink-secondary">
+                      {m.description}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
@@ -863,9 +1132,11 @@ export function ServiceDetailPageTemplate({
         </div>
       </section>
 
-      {/* ================================================================
-       * BAND 7 — PEPPERMINT 2-COLUMN STICKY FAQ (Exact /services pattern)
-       * ================================================================ */}
+      {extraAfter("performance").map((sec) => (
+        <ExtraSectionBand key={sec.heading} sec={sec} />
+      ))}
+
+      {/* BAND 7 — FAQ */}
       <section
         data-nav-theme="light"
         className="border-t border-[#E3ECEA] bg-background py-20 sm:py-28"
@@ -873,17 +1144,13 @@ export function ServiceDetailPageTemplate({
         <div className="xweather-container">
           <div className="grid items-start gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
             <div className="lg:sticky lg:top-28">
-              <XweatherLabel>Frequently asked questions</XweatherLabel>
+              <XweatherLabel>Frequently Asked Questions</XweatherLabel>
               <h2 className="font-heading mt-4 text-[2rem] font-light leading-[1.08] tracking-[-0.035em] text-[#1D323A] sm:text-[2.65rem]">
                 {data.faqHeading}
               </h2>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#5C7278]">
-                Have specific questions on HCSA boundaries, timelines, or how
-                this connects with your clinic&apos;s wider growth channels?
-              </p>
               <div className="mt-6">
                 <TactileButton href="/contact" variant="primary" size="md">
-                  Speak to Our Team
+                  Let&apos;s Strategise Your Growth ↗
                 </TactileButton>
               </div>
             </div>
@@ -895,7 +1162,7 @@ export function ServiceDetailPageTemplate({
                   <div
                     key={item.question}
                     className={cn(
-                      "overflow-hidden rounded-[1.25rem] border transition-colors duration-200",
+                      "overflow-hidden rounded-3xl border transition-colors duration-200",
                       isOpen
                         ? "border-[#8FD6C6] bg-white"
                         : "border-[#DCEAE7] bg-white/85 hover:border-[#BCE0EE]"
@@ -912,7 +1179,7 @@ export function ServiceDetailPageTemplate({
                         className={cn(
                           "mt-1 h-5 w-5 shrink-0 transition-transform duration-300 ease-out",
                           isOpen
-                            ? "rotate-0 text-[#07A3B1]"
+                            ? "rotate-0 text-teal-700"
                             : "rotate-180 text-[#1D323A]"
                         )}
                       />
@@ -943,24 +1210,25 @@ export function ServiceDetailPageTemplate({
         </div>
       </section>
 
-      {/* ================================================================
-       * BAND 8 — CONNECTED SERVICES (Xweather Unboxed Hairline Row) +
-       * HORIZONTAL NEXT-STEP FEATURE STRIP (Exact Xweather renewable_9.png)
-       * ================================================================ */}
+      {extraAfter("faqs").map((sec) => (
+        <ExtraSectionBand key={sec.heading} sec={sec} />
+      ))}
+
+      {/* BAND 8 — CONNECTED SERVICES + FINAL CTA */}
       <section data-nav-theme="light" className="bg-white py-20 sm:py-24">
         <div className="xweather-container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <XweatherLabel>Connected services</XweatherLabel>
+              <XweatherLabel>Related Services</XweatherLabel>
               <h2 className="font-heading mt-3 text-2xl font-light tracking-[-0.03em] text-[#1D323A] sm:text-3xl">
-                Build an integrated healthcare marketing system.
+                Everything Your Healthcare Brand Needs to Grow.
               </h2>
             </div>
             <Link
               href="/services"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#07A3B1] hover:text-[#1D323A]"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 hover:text-[#1D323A]"
             >
-              <span>All healthcare services</span>
+              <span>All services</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -970,19 +1238,19 @@ export function ServiceDetailPageTemplate({
               <Link
                 key={rl.href}
                 href={rl.href}
-                className="group flex flex-col justify-between border-b border-[#D9E2E0] py-7 transition-colors hover:border-[#07A3B1]"
+                className="group flex flex-col justify-between border-b border-[#D9E2E0] py-7 transition-colors hover:border-teal-700"
               >
                 <div>
-                  <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A] transition-colors group-hover:text-[#07A3B1]">
+                  <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A] transition-colors group-hover:text-teal-700">
                     {rl.label}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-[1.65] text-[#5C7278]">
+                  <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
                     {rl.description}
                   </p>
                 </div>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#1D323A] group-hover:text-[#07A3B1]">
-                  <span>Learn more</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D4E4E1] transition-all group-hover:border-[#07A3B1] group-hover:bg-[#07A3B1] group-hover:text-white">
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#1D323A] group-hover:text-teal-700">
+                  <span>Explore</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D4E4E1] transition-all group-hover:border-teal-700 group-hover:bg-teal-700 group-hover:text-white">
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </span>
@@ -990,17 +1258,24 @@ export function ServiceDetailPageTemplate({
             ))}
           </div>
 
-          {/* Exact Xweather Bottom Horizontal Feature Strip (Zero Centered Gradient Box!) */}
+          {/* Final CTA Strip */}
           <div className="mt-20 grid items-center gap-8 border-t border-[#D9E2E0] pt-14 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <XweatherLabel>Next step</XweatherLabel>
-              <p className="mt-3 text-sm font-medium text-[#07A3B1]">
+              {data.finalCta.eyebrow && (
+                <XweatherLabel>{data.finalCta.eyebrow}</XweatherLabel>
+              )}
+              {data.finalCta.brandLine && (
+                <p className="mt-3 font-heading text-sm font-semibold text-teal-900">
+                  {data.finalCta.brandLine}
+                </p>
+              )}
+              <p className="mt-2 text-sm font-medium text-teal-700">
                 {data.finalCta.tagline}
               </p>
             </div>
 
             <div className="grid items-center gap-7 border-b border-[#D9E2E0] pb-12 sm:grid-cols-[240px_1fr] lg:col-span-8">
-              <div className="overflow-hidden rounded-xl bg-[#E9F2F0]">
+              <div className="overflow-hidden rounded-2xl bg-ice">
                 <img
                   src={showcaseImage}
                   alt={data.finalCta.heading}
@@ -1011,20 +1286,30 @@ export function ServiceDetailPageTemplate({
                 <h2 className="font-heading text-2xl font-light leading-snug tracking-[-0.025em] text-[#1D323A] sm:text-[1.85rem]">
                   {data.finalCta.heading}
                 </h2>
-                <p className="mt-2.5 text-sm leading-[1.65] text-[#5C7278]">
+                <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
                   {data.finalCta.body}
                 </p>
+                {data.finalCta.extraParagraphs?.map((p) => (
+                  <p
+                    key={p}
+                    className="mt-2 text-sm leading-[1.65] text-ink-secondary"
+                  >
+                    {p}
+                  </p>
+                ))}
                 <div className="mt-5 flex flex-wrap items-center gap-4">
                   <TactileButton href="/contact" variant="primary" size="md">
                     {data.finalCta.primaryLabel}
                   </TactileButton>
-                  <Link
-                    href="/contact"
-                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#07A3B1] hover:text-[#1D323A]"
+                  <a
+                    href={SITE_META.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-teal-700 hover:text-[#1D323A]"
                   >
                     <span>{data.finalCta.secondaryLabel}</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>

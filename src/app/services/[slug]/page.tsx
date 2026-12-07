@@ -20,8 +20,14 @@ export async function generateMetadata({
   const page = SERVICE_DETAIL_PAGES[slug];
   if (!page) return {};
   return {
-    title: page.metaTitle,
+    title: { absolute: page.metaTitle },
     description: page.metaDescription,
+    alternates: { canonical: `/services/${slug}` },
+    openGraph: {
+      title: page.metaTitle,
+      description: page.metaDescription,
+      type: "website",
+    },
   };
 }
 

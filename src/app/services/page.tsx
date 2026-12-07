@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import { ServicesShowcase } from "@/components/pages/ServicesShowcase";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Medical & Healthcare Marketing Services Singapore",
   description:
-    "Fourteen specialised healthcare marketing capabilities — Medical SEO, Medical SEM, doctor-led video production, compliant Meta campaigns, and 450+ GP partnerships.",
+    "Fiture Health is a specialised medical and healthcare marketing agency in Singapore, combining healthcare expertise, original creative production, digital marketing and AI-driven strategies.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
