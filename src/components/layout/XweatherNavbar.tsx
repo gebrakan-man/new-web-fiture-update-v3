@@ -58,20 +58,18 @@ const NAV_CONFIG: NavDropdownConfig[] = [
         items: [
           {
             title: "Clinic Social Media Marketing",
-            description:
-              "Done-for-you social media management for medical clinics in Singapore.",
+            description: "Grow Your Clinic. Not Just Your Following.",
             href: "/services/clinic-social-media-marketing",
           },
           {
             title: "Instagram & Facebook Marketing",
             description:
-              "Strategic Instagram & Facebook marketing built specifically for medical clinics.",
+              "Social Media Marketing That Turns Patient Attention Into Clinic Growth.",
             href: "/services/instagram-facebook-marketing-for-clinics",
           },
           {
             title: "All Services",
-            description:
-              "Integrated healthcare marketing solutions designed to attract patients and grow clinics.",
+            description: "Everything Your Healthcare Brand Needs to Grow.",
             href: "/services",
           },
         ],
@@ -82,31 +80,31 @@ const NAV_CONFIG: NavDropdownConfig[] = [
           {
             title: "Google Ads for Clinics",
             description:
-              "Appear at the exact moment patients are actively searching for a doctor.",
+              "Your Future Patients Are Searching on Google Right Now. Make Sure They Find Your Clinic.",
             href: "/services/google-ads-for-clinics",
           },
           {
             title: "Meta Ads for Clinics",
             description:
-              "Revenue-led Instagram and Facebook campaigns with in-house healthcare creatives.",
+              "500% Medical Clinic Revenue Growth. Here's the Strategy Behind It.",
             href: "/services/meta-ads-for-clinics",
           },
           {
             title: "ChatGPT & AI Advertising",
             description:
-              "Be visible where patients are starting to search — AI search and ChatGPT.",
+              "Be Found Where Patients Are Now Asking for Healthcare Recommendations.",
             href: "/services/chatgpt-ai-advertising-for-clinics",
           },
           {
             title: "Medical SEO, GEO & AEO",
             description:
-              "Rank on Google, Google Maps and AI search platforms like ChatGPT and Perplexity.",
+              "Be Found on Google, ChatGPT & AI Search When Patients Look for Healthcare.",
             href: "/services/medical-seo-geo-aeo",
           },
           {
             title: "Google Business Profile",
             description:
-              "Be the first clinic patients see when they search on Google Maps.",
+              "Patients Search Google Maps Before Choosing a Clinic. Make Sure They Find Yours.",
             href: "/services/google-business-profile-for-clinics",
           },
         ],
@@ -117,13 +115,13 @@ const NAV_CONFIG: NavDropdownConfig[] = [
           {
             title: "Healthcare & Pharmaceutical Brand Marketing",
             description:
-              "Strategic marketing for healthcare, aesthetics and pharmaceutical brands.",
+              "Building Healthcare Brands Doctors Trust and Consumers Choose.",
             href: "/services/healthcare-pharmaceutical-brand-marketing",
           },
           {
             title: "Medical Website Design & Development",
             description:
-              "Websites designed to attract patients, build trust and drive enquiries.",
+              "Your Website Is Often Your Patient's First Consultation.",
             href: "/services/medical-clinic-healthcare-website-design",
           },
         ],
@@ -131,8 +129,7 @@ const NAV_CONFIG: NavDropdownConfig[] = [
     ],
     featured: {
       eyebrow: "Our Services",
-      title:
-        "Everything your clinic needs to attract patients, build trust and grow — under one roof.",
+      title: "Everything Your Healthcare Brand Needs to Grow.",
       ctaLabel: "All services",
       ctaHref: "/services",
       image: "/images/clinics/aesthetic-clinic.jpg",
@@ -148,37 +145,37 @@ const NAV_CONFIG: NavDropdownConfig[] = [
           {
             title: "Aesthetic Clinic",
             description:
-              "Treatment positioning, doctor-led reels and compliant aesthetic acquisition.",
+              "Differentiate your aesthetic clinic beyond promotional pricing.",
             href: "/clinics/aesthetic-clinic",
           },
           {
             title: "Orthopedic Clinic",
             description:
-              "Condition-led search visibility and specialist authority for orthopaedic practices.",
+              "Connect patients experiencing joint, spine and sports injuries with specialist care.",
             href: "/clinics/orthopedic-clinic",
           },
           {
             title: "Dental Clinic",
             description:
-              "Local Maps SEO, implant demand capture and neighbourhood patient growth.",
+              "Be the trusted dental clinic patients choose across Singapore.",
             href: "/clinics/dental-clinic",
           },
           {
             title: "Eye Clinic",
             description:
-              "Cataract, myopia and ophthalmology patient education and search visibility.",
+              "Earn patient confidence for sight-critical ophthalmology care.",
             href: "/clinics/eye-clinic",
           },
           {
             title: "Paediatric Clinic",
             description:
-              "Parent-focused local search, Maps visibility and reassuring doctor content.",
+              "Be the reassuring paediatric clinic parents find and trust first.",
             href: "/clinics/paediatric-clinic",
           },
           {
             title: "All Specialties",
             description:
-              "Explore healthcare marketing tailored to every medical specialty we serve.",
+              "Different Healthcare Businesses. Different Growth Strategies.",
             href: "/clinics",
           },
         ],
@@ -188,20 +185,19 @@ const NAV_CONFIG: NavDropdownConfig[] = [
         items: [
           {
             title: "Doctors & Specialists",
-            description:
-              "Marketing systems that generate consistent, quality patient enquiries.",
+            description: "Your Expertise Deserves to Be Seen.",
             href: "/clinics/doctors-specialists",
           },
           {
             title: "Medical Groups",
             description:
-              "Brand alignment across outlets, group-wide lead generation and digital infrastructure.",
+              "Beyond Branding. Built for Patient Acquisition and Revenue Growth.",
             href: "/clinics/medical-groups",
           },
           {
             title: "New Clinics",
             description:
-              "Build your digital foundation from scratch so you open to a waiting list.",
+              "Build Your Presence. Establishing your brand, digital presence and marketing foundation from day one.",
             href: "/clinics/new-clinics",
           },
         ],
@@ -209,8 +205,7 @@ const NAV_CONFIG: NavDropdownConfig[] = [
     ],
     featured: {
       eyebrow: "Who We Work With",
-      title:
-        "Trusted by over 50 clinics and healthcare brands across Singapore and Malaysia.",
+      title: "Trusted by Doctors, Clinics & Healthcare Brands.",
       ctaLabel: "Explore industries",
       ctaHref: "/clinics",
       image: "/images/clinics/medical-group.jpg",
@@ -226,19 +221,19 @@ const NAV_CONFIG: NavDropdownConfig[] = [
           {
             title: "Web Design & Development",
             description:
-              "Websites designed to attract patients, build trust and drive enquiries.",
+              "Your Website Is Often Your Patient's First Consultation.",
             href: "/portfolio/web-design-development",
           },
           {
             title: "Social Media Marketing",
             description:
-              "Real social media campaigns, doctor reels and clinic brand stories.",
+              "Over 10,000 Creative Assets a Year. Never the Same Story Twice.",
             href: "/portfolio/social-media-marketing",
           },
           {
             title: "All Work",
             description:
-              "Browse our healthcare websites, social media campaigns and clinic case studies.",
+              "Real Healthcare Brands. Real Marketing Challenges. Strategic Solutions.",
             href: "/portfolio",
           },
         ],
@@ -247,7 +242,7 @@ const NAV_CONFIG: NavDropdownConfig[] = [
     featured: {
       eyebrow: "Our Work",
       title:
-        "Real Campaigns. Real Healthcare Brands. Real Results.",
+        "Real Healthcare Brands. Real Marketing Challenges. Strategic Solutions.",
       ctaLabel: "View all work",
       ctaHref: "/portfolio",
       image: "/images/clinics/specialist-clinic.jpg",
@@ -262,20 +257,18 @@ const NAV_CONFIG: NavDropdownConfig[] = [
         items: [
           {
             title: "Articles",
-            description:
-              "Insights, guides and updates on healthcare marketing, compliance and digital growth.",
+            description: "Stay Informed. Stay Ahead.",
             href: "/resources",
           },
           {
             title: "Case Studies",
             description:
-              "16 documented healthcare marketing engagements across Singapore and Malaysia.",
+              "Behind every campaign is a business objective, a marketing challenge and a story worth communicating.",
             href: "/case-studies",
           },
           {
             title: "FAQs",
-            description:
-              "Answers on healthcare marketing, HCSA compliance, timelines and working with us.",
+            description: "Frequently Asked Questions",
             href: "/#faq",
           },
         ],
@@ -284,21 +277,23 @@ const NAV_CONFIG: NavDropdownConfig[] = [
         label: "Featured Articles",
         items: [
           {
-            title: "Beyond Social Media: Growing Your Clinic",
+            title:
+              "Beyond Social Media: Is Your Marketing Actually Growing Your Clinic?",
             description:
-              "How clinics build predictable patient enquiries beyond organic posting alone.",
+              "Why content alone isn't enough — and how clinics can align social media with patient acquisition and revenue.",
             href: "/resources/beyond-social-media-growing-your-clinic",
           },
           {
-            title: "SEO, GEO & AEO: Future of Healthcare Search",
+            title: "SEO, GEO & AEO: The Future of Healthcare Search",
             description:
-              "How AI search and Google Overviews are reshaping patient discovery in Singapore.",
+              "How patients are discovering doctors and clinics on Google, ChatGPT and AI-powered search platforms.",
             href: "/resources/seo-geo-aeo-future-of-healthcare-search",
           },
           {
-            title: "B2B vs B2C Healthcare & Pharma Marketing",
+            title:
+              "B2B vs B2C: Marketing Strategies for Healthcare & Pharmaceutical Brands",
             description:
-              "Navigating clinician engagement and consumer education across healthcare brands.",
+              "How medical brands engage doctors, healthcare professionals and consumers across multiple touchpoints.",
             href: "/resources/b2b-vs-b2c-healthcare-pharmaceutical-marketing",
           },
         ],

@@ -81,27 +81,30 @@ export function ClinicsOverview() {
         <div className="xweather-container">
           <div className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
             <div>
-              <XweatherLabel>Clinics &amp; healthcare sectors</XweatherLabel>
+              <XweatherLabel>Who We Work With</XweatherLabel>
               <h1 className="font-heading mt-4 text-[2.45rem] font-light leading-[1.06] tracking-[-0.04em] text-[#1D323A] sm:text-[3.6rem] 2xl:text-[4.25rem]">
-                Healthcare marketing engineered for every medical specialty.
+                Different Healthcare Businesses. Different Growth Strategies.
               </h1>
             </div>
 
             <div className="space-y-6 lg:max-w-md lg:justify-self-end">
               <p className="text-[15.5px] leading-[1.68] text-ink-secondary">
-                From aesthetic, orthopaedic, dental, eye and paediatric clinics
-                to multi-branch medical groups and pharmaceutical brands across
-                Singapore &amp; Malaysia.
+                Healthcare is not one uniform industry. The marketing strategy
+                required to position an individual specialist doctor is
+                different from the strategy required to grow a multi-branch
+                clinic group or launch a pharmaceutical product. We tailor our
+                strategies around the structure, goals and growth stage of your
+                healthcare business.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <TactileButton href="/contact" variant="primary" size="md">
-                  Let&apos;s Strategise Your Growth
+                  Let&apos;s Strategise Your Growth ↗
                 </TactileButton>
                 <Link
-                  href="/case-studies"
+                  href="/portfolio"
                   className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#07A3B1] hover:text-[#1D323A]"
                 >
-                  <span>View clinic portfolio</span>
+                  <span>Explore Our Work</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>

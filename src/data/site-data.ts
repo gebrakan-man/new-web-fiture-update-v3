@@ -737,7 +737,7 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     filterKey: "aesthetic",
     image: "/images/portfolio/cases/papilla.webp",
     logo: "/images/logos/papilla.png",
-    goal: "I want to be known as an innovative hair care center and the first to offer Salmon PDRN hair growth treatment.",
+    goal: "I want to be known as an innovative hair care centre and the first to offer Salmon PDRN hair growth treatment.",
     scopeOfWork: "Medical Social Media Marketing & Management | Viral Campaign",
     delivered: [
       "Medical Social Media Marketing & Management",

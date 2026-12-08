@@ -1,0 +1,11 @@
+_incoming
+docs
+scripts
+.next
+node_modules
+.git
+.agent
+.agents
+.claude
+.codex
+*.log

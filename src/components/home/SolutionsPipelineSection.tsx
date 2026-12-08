@@ -321,7 +321,7 @@ export function SolutionsPipelineSection() {
               return (
                 <article
                   key={seg.id}
-                  className="glass-card glass-card--interactive flex h-full flex-col justify-between p-7 sm:p-8"
+                  className="glass-card glass-card--interactive flex h-full flex-col justify-between !border-[1.5px] !border-white/90 p-7 !shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_16px_-10px_rgba(7,72,82,0.09)] hover:!shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_10px_24px_-14px_rgba(7,72,82,0.14)] sm:p-8"
                 >
                   <div>
                     <Icon

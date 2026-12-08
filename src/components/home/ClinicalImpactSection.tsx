@@ -166,7 +166,7 @@ function InlineReelPanel({
             onClick={onReadBrief}
             className="tactile-btn tactile-btn-secondary h-11 px-5 text-sm"
           >
-            <span>Read brief</span>
+            <span>Full preview</span>
           </button>
         </div>
       </div>
@@ -184,6 +184,8 @@ export function ClinicalImpactSection() {
 
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const prevIndexRef = useRef(0);
+  const programmaticScrollTimerRef = useRef<number | null>(null);
+  const isProgrammaticScrollRef = useRef(false);
 
   useEffect(() => {
     setPrefersReducedMotion(
@@ -209,6 +211,7 @@ export function ClinicalImpactSection() {
 
     const updateActive = () => {
       rafId = 0;
+      if (isProgrammaticScrollRef.current) return;
       const triggerY = window.innerHeight * 0.5;
       const nodes = itemRefs.current;
       if (!nodes[0]) return;
@@ -240,10 +243,43 @@ export function ClinicalImpactSection() {
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (programmaticScrollTimerRef.current) {
+        window.clearTimeout(programmaticScrollTimerRef.current);
+      }
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
   }, []);
+
+  const handleSelectClip = (idx: number) => {
+    setScrollDir(idx > activeIndex ? "down" : "up");
+    prevIndexRef.current = idx;
+    setActiveIndex(idx);
+
+    const node = itemRefs.current[idx];
+    if (!node) return;
+
+    // Position the selected card cleanly in the active trigger band
+    const rect = node.getBoundingClientRect();
+    const targetY = Math.max(
+      0,
+      rect.top + window.scrollY - window.innerHeight * 0.42
+    );
+
+    isProgrammaticScrollRef.current = true;
+    if (programmaticScrollTimerRef.current) {
+      window.clearTimeout(programmaticScrollTimerRef.current);
+    }
+
+    window.scrollTo({
+      top: targetY,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+
+    programmaticScrollTimerRef.current = window.setTimeout(() => {
+      isProgrammaticScrollRef.current = false;
+    }, prefersReducedMotion ? 50 : 650);
+  };
 
   const activeItem = HOMEPAGE_REEL_CLIPS[activeIndex] ?? HOMEPAGE_REEL_CLIPS[0];
 
@@ -313,19 +349,13 @@ export function ClinicalImpactSection() {
                   ref={(el) => {
                     itemRefs.current[idx] = el;
                   }}
-                  onClick={() => {
-                    setScrollDir(idx > activeIndex ? "down" : "up");
-                    prevIndexRef.current = idx;
-                    setActiveIndex(idx);
-                  }}
+                  onClick={() => handleSelectClip(idx)}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setScrollDir(idx > activeIndex ? "down" : "up");
-                      prevIndexRef.current = idx;
-                      setActiveIndex(idx);
+                      handleSelectClip(idx);
                     }
                   }}
                   className={cn(

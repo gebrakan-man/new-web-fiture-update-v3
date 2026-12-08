@@ -18,35 +18,38 @@ export interface PortfolioWebsite {
   href?: string;
 }
 
+// Content types & medical specialties strictly match copy/20 §06:
+// Content Types: Doctor Branding | Medical Education | Creative Reels | Medical Animation & AI | Clinic Branding | Paid Advertising
+// Specialties: Aesthetic Medicine | Dermatology | Dentistry | Obstetrics & Gynaecology | Orthopaedics | General Practice | Paediatrics | Ophthalmology | ENT | Physiotherapy & Rehabilitation | Specialist Medicine
 const BRAND_META: Record<string, { contentType: string; specialty: string }> = {
-  arte: { contentType: "Doctor Branding", specialty: "Aesthetics" },
-  astria: { contentType: "Clinic Campaign", specialty: "Aesthetics" },
-  betterlife: { contentType: "Medical Education", specialty: "Mental Health" },
-  "cove-medispa": { contentType: "Treatment Explainer", specialty: "Aesthetics" },
-  "cove-ortho": { contentType: "Medical Education", specialty: "Orthopaedic" },
-  "crystal-tomato": { contentType: "Brand Campaign", specialty: "Healthcare Brand" },
-  "elevate-dental": { contentType: "Patient Education", specialty: "Dental" },
-  elixir: { contentType: "Clinic Campaign", specialty: "Aesthetics" },
-  "eu-yan-sang": { contentType: "Brand Storytelling", specialty: "Healthcare Brand" },
-  "eu-yan-sang-tcm": { contentType: "Medical Education", specialty: "TCM Clinic" },
-  "ezra-clinic": { contentType: "Doctor Branding", specialty: "Women's Health" },
-  fdc: { contentType: "Patient Education", specialty: "Dental" },
-  ikare: { contentType: "Service Campaign", specialty: "Homecare" },
-  "j-medical": { contentType: "Doctor Branding", specialty: "Medical Aesthetics" },
-  "kj-therapy": { contentType: "Rehabilitation Showcase", specialty: "Allied Health" },
-  linerase: { contentType: "Scientific Storytelling", specialty: "Pharma & Aesthetics" },
-  mirae: { contentType: "Clinic Campaign", specialty: "Aesthetics" },
-  "the-hera-clinic": { contentType: "Doctor Branding", specialty: "Aesthetics" },
+  arte: { contentType: "Clinic Branding", specialty: "Aesthetic Medicine" },
+  astria: { contentType: "Paid Advertising", specialty: "Aesthetic Medicine" },
+  betterlife: { contentType: "Medical Education", specialty: "Specialist Medicine" },
+  "cove-medispa": { contentType: "Creative Reels", specialty: "Aesthetic Medicine" },
+  "cove-ortho": { contentType: "Medical Education", specialty: "Orthopaedics" },
+  "crystal-tomato": { contentType: "Clinic Branding", specialty: "Dermatology" },
+  "elevate-dental": { contentType: "Creative Reels", specialty: "Dentistry" },
+  elixir: { contentType: "Clinic Branding", specialty: "Aesthetic Medicine" },
+  "eu-yan-sang": { contentType: "Clinic Branding", specialty: "General Practice" },
+  "eu-yan-sang-tcm": { contentType: "Medical Education", specialty: "General Practice" },
+  "ezra-clinic": { contentType: "Doctor Branding", specialty: "Obstetrics & Gynaecology" },
+  fdc: { contentType: "Medical Education", specialty: "Dentistry" },
+  ikare: { contentType: "Clinic Branding", specialty: "General Practice" },
+  "j-medical": { contentType: "Doctor Branding", specialty: "Aesthetic Medicine" },
+  "kj-therapy": { contentType: "Creative Reels", specialty: "Physiotherapy & Rehabilitation" },
+  linerase: { contentType: "Medical Animation & AI", specialty: "Aesthetic Medicine" },
+  mirae: { contentType: "Paid Advertising", specialty: "Aesthetic Medicine" },
+  "the-hera-clinic": { contentType: "Doctor Branding", specialty: "Aesthetic Medicine" },
   "the-skincare-clinic": { contentType: "Medical Education", specialty: "Dermatology" },
-  ultimed: { contentType: "Clinic Campaign", specialty: "Medical Clinic" },
-  visiopro: { contentType: "Brand Campaign", specialty: "Healthcare Brand" },
+  ultimed: { contentType: "Clinic Branding", specialty: "General Practice" },
+  visiopro: { contentType: "Paid Advertising", specialty: "Specialist Medicine" },
 };
 
 export const PORTFOLIO_VIDEOS: PortfolioVideo[] = ALL_BRAND_VIDEO_LIST.flatMap(
   (group) => {
     const meta = BRAND_META[group.slug] ?? {
-      contentType: "Clinic Campaign",
-      specialty: "Healthcare",
+      contentType: "Clinic Branding",
+      specialty: "Specialist Medicine",
     };
     return group.clips.map((clip) => ({
       id: clip.id,
@@ -67,8 +70,8 @@ function pickFirstClip(
   const grp = BRAND_VIDEO_GROUPS[slug];
   if (!grp || grp.clips.length === 0) return null;
   const meta = BRAND_META[slug] ?? {
-    contentType: "Clinic Campaign",
-    specialty: "Healthcare",
+    contentType: "Clinic Branding",
+    specialty: "Specialist Medicine",
   };
   return {
     id: grp.clips[0].id,
@@ -81,24 +84,25 @@ function pickFirstClip(
   };
 }
 
-// 6 real Drive clips from 6 different brands for Homepage ClinicalImpactSection (07 §6)
+// 6 real Drive clips from 6 different brands for Homepage ClinicalImpactSection (07 §6),
+// labelled strictly with the 6 verbatim content-type chips from copy/20 §06.
 export const HOMEPAGE_REEL_CLIPS: PortfolioVideo[] = [
   pickFirstClip("ezra-clinic", "Doctor Branding"),
   pickFirstClip("cove-ortho", "Medical Education"),
-  pickFirstClip("elevate-dental", "Patient Education"),
-  pickFirstClip("crystal-tomato", "Brand Campaign"),
-  pickFirstClip("kj-therapy", "Rehabilitation Showcase"),
-  pickFirstClip("arte", "Clinic Campaign"),
+  pickFirstClip("elevate-dental", "Creative Reels"),
+  pickFirstClip("linerase", "Medical Animation & AI"),
+  pickFirstClip("crystal-tomato", "Clinic Branding"),
+  pickFirstClip("astria", "Paid Advertising"),
 ].filter((x): x is PortfolioVideo => x !== null);
 
 // 6 real Drive clips from 6 different brands for Hero "Watch Our Showreel" modal sequence (Q12)
 export const SHOWREEL_CLIPS: PortfolioVideo[] = [
-  pickFirstClip("crystal-tomato", "Brand Campaign"),
+  pickFirstClip("crystal-tomato", "Clinic Branding"),
   pickFirstClip("ezra-clinic", "Doctor Branding"),
-  pickFirstClip("kj-therapy", "Rehabilitation Showcase"),
-  pickFirstClip("linerase", "Scientific Storytelling"),
+  pickFirstClip("kj-therapy", "Creative Reels"),
+  pickFirstClip("linerase", "Medical Animation & AI"),
   pickFirstClip("cove-ortho", "Medical Education"),
-  pickFirstClip("ikare", "Service Campaign"),
+  pickFirstClip("astria", "Paid Advertising"),
 ].filter((x): x is PortfolioVideo => x !== null);
 
 export const PORTFOLIO_CONTENT_TYPES: string[] = [

@@ -166,17 +166,23 @@ export default function AboutPage() {
                 </p>
                 <p>
                   It is an industry where credibility, trust, scientific
-                  understanding and regulatory responsibilities matter. With a
-                  decade of healthcare industry experience and having worked
-                  with{" "}
+                  understanding and regulatory responsibilities matter.
+                </p>
+                <p>
+                  With a decade of healthcare industry experience and having
+                  worked with{" "}
                   <Link
-                    href="/case-studies"
+                    href="/portfolio"
                     className="font-medium text-[#07A3B1] underline decoration-[#07A3B1]/35 underline-offset-4 hover:text-[#1D323A]"
                   >
-                    100+ medical and healthcare brands
+                    more than 100 healthcare brands
                   </Link>
-                  , we don&apos;t simply ask what content you want to publish.
-                  We ask where you want your business to go.
+                  , we understand the unique challenges and commercial
+                  opportunities within this industry.
+                </p>
+                <p>
+                  At Fiture Health, we don&apos;t simply ask what content you
+                  want to publish. We ask where you want your business to go.
                 </p>
               </div>
             </div>
@@ -220,7 +226,8 @@ export default function AboutPage() {
             <div className="lg:sticky lg:top-28 lg:col-span-4">
               <XweatherLabel>The Fiture difference</XweatherLabel>
               <h2 className="font-heading mt-4 text-3xl font-light leading-[1.12] tracking-[-0.03em] text-[#1D323A] sm:text-[2.45rem]">
-                Five pillars behind our 90% client retention rate.
+                We Don&apos;t Just Market Healthcare. We Understand the Business
+                of Healthcare.
               </h2>
               <p className="mt-4 text-sm leading-[1.68] text-ink-secondary">
                 Not just an agency — an integrated healthcare growth partner
@@ -369,7 +376,7 @@ export default function AboutPage() {
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-4">
                   <TactileButton href="/contact" variant="primary" size="md">
-                    Let&apos;s Strategise Your Growth
+                    Let&apos;s Strategise Your Growth ↗
                   </TactileButton>
                   <Link
                     href="/clinics"

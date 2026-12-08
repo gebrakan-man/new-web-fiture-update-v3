@@ -21,6 +21,7 @@ import { SITE_META, VERIFIED_CLIENTS } from "@/data/site-data";
 import { PORTFOLIO_VIDEOS, PORTFOLIO_WEBSITES } from "@/data/portfolio-data";
 import { TactileButton } from "@/components/ui/TactileButton";
 import { PatientDiscoveryMap } from "@/components/shared/PatientDiscoveryMap";
+import { ServiceFeaturedStatsBand } from "@/components/services/ServiceFeaturedStatsBand";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -87,24 +88,50 @@ function ExtraSectionBand({ sec }: { sec: ServiceExtraSection }) {
         )}
 
         {sec.chips && sec.chips.length > 0 && (
-          <div className="mt-8 flex flex-wrap gap-2">
-            {sec.chips.map((c) => (
-              <span
-                key={c}
-                className="glass-chip px-3.5 py-1.5 text-xs font-medium text-teal-900 sm:text-[13px]"
-              >
-                {c}
-              </span>
-            ))}
+          <div className="mt-12 border-t border-teal-900/10 pt-10">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {sec.chips.map((c, idx) => (
+                <div
+                  key={c}
+                  className="flex items-center justify-between gap-4 rounded-2xl border-[1.5px] border-white/90 bg-gradient-to-br from-white/75 via-white/55 to-ice/40 px-5 py-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.92),0_4px_16px_-10px_rgba(7,72,82,0.09)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.96),0_10px_22px_-12px_rgba(7,72,82,0.14)]"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-700/10 text-teal-700">
+                      <Check className="h-3.5 w-3.5 stroke-[2.4]" />
+                    </span>
+                    <span className="font-heading text-[15px] font-medium tracking-[-0.01em] text-teal-900">
+                      {c}
+                    </span>
+                  </div>
+                  <span className="font-mono-tech shrink-0 text-xs font-medium text-teal-700/70">
+                    0{idx + 1}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
         {sec.items && sec.items.length > 0 && (
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={cn(
+              "mt-12 grid gap-6",
+              sec.items.length === 1
+                ? "grid-cols-1"
+                : sec.items.length === 2 || sec.items.length === 4
+                  ? "md:grid-cols-2"
+                  : "sm:grid-cols-2 lg:grid-cols-3"
+            )}
+          >
             {sec.items.map((item) => (
               <div
                 key={item.title + (item.subtitle ?? "")}
-                className="glass-card flex h-full flex-col justify-between p-6 sm:p-7"
+                className={cn(
+                  "glass-card flex h-full flex-col justify-between !border-[1.5px] !border-white/90 !shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_16px_-10px_rgba(7,72,82,0.09)]",
+                  sec.items && sec.items.length === 2
+                    ? "p-7 sm:p-9"
+                    : "p-6 sm:p-7"
+                )}
               >
                 <div>
                   <h3 className="font-heading text-xl font-medium tracking-[-0.02em] text-teal-900">
@@ -215,6 +242,7 @@ export function ServiceDetailPageTemplate({
 }) {
   const [activeCapIdx, setActiveCapIdx] = useState(0);
   const [capDir, setCapDir] = useState<"down" | "up" | "none">("none");
+  const capCardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -256,10 +284,25 @@ export function ServiceDetailPageTemplate({
     return () => ctx.revert();
   }, [data.slug]);
 
-  const handleSelectCapability = (idx: number) => {
-    if (idx === activeCapIdx) return;
-    setCapDir(idx > activeCapIdx ? "down" : "up");
-    setActiveCapIdx(idx);
+  const handleSelectCapability = (idx: number, shouldScroll = false) => {
+    if (idx !== activeCapIdx) {
+      setCapDir(idx > activeCapIdx ? "down" : "up");
+      setActiveCapIdx(idx);
+    }
+    if (shouldScroll) {
+      const target = capCardRefs.current[idx];
+      if (target) {
+        const prefersReduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        const rect = target.getBoundingClientRect();
+        const top = Math.max(0, rect.top + window.scrollY - 120);
+        window.scrollTo({
+          top,
+          behavior: prefersReduced ? "auto" : "smooth",
+        });
+      }
+    }
   };
 
   const heroImage = data.heroImage ?? "/images/clinics/specialist-clinic.jpg";
@@ -431,37 +474,10 @@ export function ServiceDetailPageTemplate({
         className="border-b border-[#E3ECEA] bg-white"
       >
         {data.featuredStats && data.featuredStats.length > 0 && (
-          <div className="bg-grad-ice border-b border-[#E3ECEA] py-12 sm:py-16">
-            <div className="xweather-container">
-              <div
-                className={cn(
-                  "grid gap-5",
-                  data.featuredStats.length >= 4
-                    ? "sm:grid-cols-2 lg:grid-cols-3"
-                    : "sm:grid-cols-3"
-                )}
-              >
-                {data.featuredStats.map((st) => (
-                  <div
-                    key={st.value + st.label}
-                    className="glass-card flex h-full flex-col justify-between p-6"
-                  >
-                    <p className="font-heading tabular-nums text-3xl font-medium tracking-[-0.03em] text-teal-900 sm:text-4xl">
-                      {st.value}
-                    </p>
-                    <p className="mt-2 text-sm font-medium text-ink-secondary">
-                      {st.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              {data.featuredStatsDisclaimer && (
-                <p className="mt-4 text-xs italic text-muted-foreground">
-                  {data.featuredStatsDisclaimer}
-                </p>
-              )}
-            </div>
-          </div>
+          <ServiceFeaturedStatsBand
+            stats={data.featuredStats}
+            disclaimer={data.featuredStatsDisclaimer}
+          />
         )}
 
         <div className="xweather-container py-7">
@@ -687,26 +703,30 @@ export function ServiceDetailPageTemplate({
       )}
 
       {/* BAND 3 — CORE CAPABILITIES */}
-      <section data-nav-theme="light" className="bg-white py-20 sm:py-28">
+      <section
+        data-nav-theme="light"
+        className="border-t-2 border-teal-900/10 bg-white pt-24 pb-24 sm:pt-32 sm:pb-32"
+      >
         <div className="xweather-container">
-          <div className="gsap-svc-lift grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-4">
-              <XweatherLabel>{data.capabilities.eyebrow}</XweatherLabel>
-            </div>
-            <div className="lg:col-span-8">
-              <h2 className="font-heading max-w-3xl text-[2rem] font-light leading-[1.1] tracking-[-0.035em] text-[#1D323A] sm:text-[2.75rem]">
-                {data.capabilities.heading}
-              </h2>
-              {data.capabilities.intro && (
-                <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.68] text-ink-secondary">
-                  {data.capabilities.intro}
-                </p>
-              )}
-            </div>
-          </div>
-
           {useAlternatingSplits ? (
-            <div className="mt-16 space-y-20 border-t border-[#E3ECEA] pt-16 sm:mt-20 sm:space-y-28">
+            <>
+              <div className="gsap-svc-lift grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
+                <div className="lg:col-span-4">
+                  <XweatherLabel>{data.capabilities.eyebrow}</XweatherLabel>
+                </div>
+                <div className="lg:col-span-8">
+                  <h2 className="font-heading max-w-3xl text-[2rem] font-light leading-[1.1] tracking-[-0.035em] text-[#1D323A] sm:text-[2.75rem]">
+                    {data.capabilities.heading}
+                  </h2>
+                  {data.capabilities.intro && (
+                    <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.68] text-ink-secondary">
+                      {data.capabilities.intro}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-16 space-y-20 border-t border-[#E3ECEA] pt-16 sm:mt-20 sm:space-y-28">
               {data.capabilities.items.map((item, idx) => {
                 const reversed = idx % 2 === 1;
                 const visual =
@@ -799,111 +819,182 @@ export function ServiceDetailPageTemplate({
                 );
               })}
             </div>
+            </>
           ) : (
-            /* Interactive Left Index (all descriptions & bullets rendered cleanly) + Right Stage */
-            <div className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-              <div className="border-t border-[#D9E2E0] lg:col-span-6">
-                {data.capabilities.items.map((item, idx) => {
-                  const isSelected = idx === activeCapIdx;
-                  return (
-                    <button
-                      key={item.title}
-                      type="button"
-                      onClick={() => handleSelectCapability(idx)}
-                      className={cn(
-                        "group flex w-full cursor-pointer flex-col border-b border-[#D9E2E0] py-5 text-left transition-colors duration-200",
-                        isSelected
-                          ? "text-[#1D323A]"
-                          : "text-ink-secondary hover:text-[#1D323A]"
-                      )}
-                    >
-                      <div className="flex w-full items-start justify-between gap-4">
-                        <div className="flex items-start gap-3">
+            /* Sticky Left Brand Header + Quick Selector locked while browsing/clicking 01..N on Right */
+            <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+              {/* Left 5 Cols: Locked Sticky Header + Compact Numbered Selector */}
+              <div className="lg:sticky lg:top-24 lg:col-span-5">
+                <XweatherLabel>{data.capabilities.eyebrow}</XweatherLabel>
+                <h2 className="font-heading mt-4 text-[2rem] font-light leading-[1.1] tracking-[-0.035em] text-[#1D323A] sm:text-[2.55rem]">
+                  {data.capabilities.heading}
+                </h2>
+                {data.capabilities.intro && (
+                  <p className="mt-4 text-[15.5px] leading-[1.68] text-ink-secondary">
+                    {data.capabilities.intro}
+                  </p>
+                )}
+
+                <nav
+                  aria-label={data.capabilities.heading}
+                  className="mt-8 border-t border-[#D9E2E0] pt-3"
+                >
+                  {data.capabilities.items.map((item, idx) => {
+                    const isSelected = idx === activeCapIdx;
+                    return (
+                      <button
+                        key={item.title}
+                        type="button"
+                        onClick={() => handleSelectCapability(idx, true)}
+                        className={cn(
+                          "group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-200",
+                          isSelected
+                            ? "bg-ice/80 text-teal-900 ring-1 ring-teal-700/20"
+                            : "text-ink-secondary hover:bg-secondary/70 hover:text-teal-900"
+                        )}
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
                           <span
                             className={cn(
-                              "mt-2 h-2 w-2 shrink-0 transition-colors duration-200",
+                              "h-2 w-2 shrink-0 rounded-full transition-colors",
                               isSelected
                                 ? "bg-teal-700"
                                 : "bg-[#CBD7D4] group-hover:bg-teal-700/60"
                             )}
                           />
-                          <div>
-                            <p className="font-heading text-lg font-medium leading-snug tracking-[-0.02em] text-teal-900">
-                              {item.title}
-                            </p>
-                            {item.subtitle && (
-                              <p className="mt-1 text-xs font-medium text-teal-700">
-                                {item.subtitle}
-                              </p>
-                            )}
-                          </div>
+                          <span className="truncate font-heading text-sm font-medium sm:text-[15px]">
+                            {item.title}
+                          </span>
                         </div>
-                        <span className="font-mono-tech shrink-0 text-xs text-muted-foreground">
+                        <span
+                          className={cn(
+                            "font-mono-tech shrink-0 text-xs",
+                            isSelected
+                              ? "font-semibold text-teal-700"
+                              : "text-muted-foreground"
+                          )}
+                        >
                           0{idx + 1}
                         </span>
-                      </div>
-
-                      <p className="mt-2.5 pl-5 text-sm leading-[1.65] text-ink-secondary">
-                        {item.description}
-                      </p>
-
-                      {item.extraParagraphs?.map((ep) => (
-                        <p
-                          key={ep}
-                          className="mt-2 pl-5 text-sm leading-[1.6] text-ink-secondary"
-                        >
-                          {ep}
-                        </p>
-                      ))}
-
-                      {item.bullets && item.bullets.length > 0 && (
-                        <ul className="mt-3 grid gap-1.5 pl-5 sm:grid-cols-2">
-                          {item.bullets.map((b) => (
-                            <li
-                              key={b}
-                              className="flex items-start gap-2 text-xs text-teal-900"
-                            >
-                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
-                              <span>{b}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </button>
-                  );
-                })}
+                      </button>
+                    );
+                  })}
+                </nav>
               </div>
 
-              {activeCap && (
-                <div
-                  key={activeCap.title}
-                  className={cn(
-                    "overflow-hidden rounded-3xl bg-background lg:sticky lg:top-28 lg:col-span-6",
-                    capDir === "down" && "blur-enter-down",
-                    capDir === "up" && "blur-enter-up"
-                  )}
-                >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-ice">
-                    <img
-                      src={activeCapVisual}
-                      alt={activeCap.title}
-                      className="h-full w-full object-cover object-[center_22%]"
-                    />
+              {/* Right 7 Cols: Active Visual Spotlight + All Capability Detail Cards */}
+              <div className="space-y-8 lg:col-span-7">
+                {activeCap && (
+                  <div
+                    key={activeCap.title}
+                    className={cn(
+                      "overflow-hidden rounded-3xl border border-[#D9E2E0]/80 bg-background",
+                      capDir === "down" && "blur-enter-down",
+                      capDir === "up" && "blur-enter-up"
+                    )}
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-ice">
+                      <img
+                        src={activeCapVisual}
+                        alt={activeCap.title}
+                        className="h-full w-full object-cover object-[center_22%]"
+                      />
+                    </div>
+                    <div className="p-6 sm:p-7">
+                      <p className="font-mono-tech text-xs text-teal-700">
+                        0{activeCapIdx + 1}
+                        {activeCap.subtitle ? ` · ${activeCap.subtitle}` : ""}
+                      </p>
+                      <h3 className="font-heading mt-2 text-2xl font-light leading-snug tracking-[-0.025em] text-[#1D323A]">
+                        {activeCap.title}
+                      </h3>
+                      <p className="mt-3 text-[15px] leading-[1.68] text-ink-secondary">
+                        {activeCap.description}
+                      </p>
+                    </div>
                   </div>
-                  <div className="p-7 sm:p-8">
-                    <p className="font-mono-tech text-xs text-teal-700">
-                      0{activeCapIdx + 1}
-                      {activeCap.subtitle ? ` · ${activeCap.subtitle}` : ""}
-                    </p>
-                    <h3 className="font-heading mt-2.5 text-2xl font-light leading-snug tracking-[-0.025em] text-[#1D323A]">
-                      {activeCap.title}
-                    </h3>
-                    <p className="mt-3.5 text-[15px] leading-[1.68] text-ink-secondary">
-                      {activeCap.description}
-                    </p>
-                  </div>
+                )}
+
+                <div className="divide-y divide-[#D9E2E0] border-t border-b border-[#D9E2E0]">
+                  {data.capabilities.items.map((item, idx) => {
+                    const isSelected = idx === activeCapIdx;
+                    return (
+                      <div
+                        key={item.title}
+                        ref={(el) => {
+                          capCardRefs.current[idx] = el;
+                        }}
+                        onClick={() => handleSelectCapability(idx, false)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            handleSelectCapability(idx, false);
+                          }
+                        }}
+                        className={cn(
+                          "cursor-pointer px-4 py-6 transition-colors duration-200 sm:px-5",
+                          isSelected
+                            ? "bg-ice/45"
+                            : "hover:bg-secondary/40"
+                        )}
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex items-start gap-3">
+                            <span
+                              className={cn(
+                                "mt-2 h-2 w-2 shrink-0 rounded-full transition-colors",
+                                isSelected ? "bg-teal-700" : "bg-[#CBD7D4]"
+                              )}
+                            />
+                            <div>
+                              <p className="font-heading text-lg font-medium leading-snug tracking-[-0.02em] text-teal-900">
+                                {item.title}
+                              </p>
+                              {item.subtitle && (
+                                <p className="mt-1 text-xs font-medium text-teal-700">
+                                  {item.subtitle}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                          <span className="font-mono-tech shrink-0 text-xs text-muted-foreground">
+                            0{idx + 1}
+                          </span>
+                        </div>
+
+                        <p className="mt-2.5 pl-5 text-sm leading-[1.65] text-ink-secondary">
+                          {item.description}
+                        </p>
+
+                        {item.extraParagraphs?.map((ep) => (
+                          <p
+                            key={ep}
+                            className="mt-2 pl-5 text-sm leading-[1.6] text-ink-secondary"
+                          >
+                            {ep}
+                          </p>
+                        ))}
+
+                        {item.bullets && item.bullets.length > 0 && (
+                          <ul className="mt-3.5 grid gap-1.5 pl-5 sm:grid-cols-2">
+                            {item.bullets.map((b) => (
+                              <li
+                                key={b}
+                                className="flex items-start gap-2 text-xs text-teal-900"
+                              >
+                                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
+                                <span>{b}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
-              )}
+              </div>
             </div>
           )}
 
@@ -978,21 +1069,28 @@ export function ServiceDetailPageTemplate({
               )}
 
             <div className="gsap-svc-lift mt-14 grid gap-x-8 gap-y-12 border-t border-[#D9E2E0] pt-8 sm:grid-cols-2 lg:grid-cols-3">
-              {data.processSteps.steps.map((st) => (
-                <div key={st.number + st.title} className="flex flex-col">
-                  <div className="inline-flex w-fit items-center overflow-hidden rounded-lg border border-[#CFE5E2] bg-white text-xs">
-                    <span className="border-r border-[#CFE5E2] px-2.5 py-1.5 font-mono-tech text-teal-700">
-                      {st.number}
-                    </span>
-                    <span className="px-3 py-1.5 font-medium text-[#1D323A]">
-                      {st.title}
-                    </span>
+              {data.processSteps.steps.map((st) => {
+                const hasNumberPrefix = st.title
+                  .trim()
+                  .startsWith(`${st.number}.`);
+                return (
+                  <div key={st.number + st.title} className="flex flex-col">
+                    <div className="inline-flex w-fit items-center overflow-hidden rounded-lg border border-[#CFE5E2] bg-white text-xs">
+                      {!hasNumberPrefix && (
+                        <span className="border-r border-[#CFE5E2] px-2.5 py-1.5 font-mono-tech text-teal-700">
+                          {st.number}
+                        </span>
+                      )}
+                      <span className="px-3 py-1.5 font-medium text-[#1D323A]">
+                        {st.title}
+                      </span>
+                    </div>
+                    <p className="mt-4 text-sm leading-[1.68] text-ink-secondary">
+                      {st.description}
+                    </p>
                   </div>
-                  <p className="mt-4 text-sm leading-[1.68] text-ink-secondary">
-                    {st.description}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {(data.processSteps.closingLine || data.processSteps.ctaLabel) && (
@@ -1021,12 +1119,20 @@ export function ServiceDetailPageTemplate({
         <ExtraSectionBand key={sec.heading} sec={sec} />
       ))}
 
-      {/* BAND 5 — WHO WE WORK WITH (Glass Cards over --grad-mint-sky) */}
+      {/* BAND 5 — WHO WE WORK WITH (Strong Frosted Glass Cards over --grad-mint-sky) */}
       <section
         data-nav-theme="light"
-        className="bg-grad-mint-sky py-20 text-[#1D323A] sm:py-28"
+        className="bg-grad-mint-sky relative overflow-hidden py-20 text-[#1D323A] sm:py-28"
       >
-        <div className="xweather-container">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-[12%] h-96 w-96 rounded-full bg-white/55 blur-[75px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 left-[35%] h-96 w-[440px] rounded-full bg-[#07A3B1]/18 blur-[85px]"
+        />
+        <div className="xweather-container relative z-10">
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:sticky lg:top-28 lg:col-span-4">
               <XweatherLabel>{data.whoWeWorkWith.eyebrow}</XweatherLabel>
@@ -1056,7 +1162,7 @@ export function ServiceDetailPageTemplate({
               {data.whoWeWorkWith.segments.map((seg) => (
                 <div
                   key={seg.title}
-                  className="glass-card flex h-full flex-col p-6 sm:p-7"
+                  className="flex h-full flex-col rounded-3xl border-[1.5px] border-white/85 bg-gradient-to-br from-white/62 via-white/36 to-ice/28 p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.92),inset_0_-1px_0_rgba(255,255,255,0.35),0_4px_18px_-12px_rgba(7,72,82,0.09)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.96),0_10px_24px_-14px_rgba(7,72,82,0.14)] sm:p-7"
                 >
                   <h3 className="font-heading text-xl font-normal tracking-[-0.02em] text-[#1D323A]">
                     {seg.title}

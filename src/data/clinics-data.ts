@@ -697,9 +697,9 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
     metaTitle: "Doctor Personal Branding & Marketing Singapore | Fiture Health",
     metaDescription:
       "Strategic personal branding, medical storytelling, doctor-led videos and digital visibility for doctors and specialists in Singapore.",
-    heroHeadline: "Clinics & Doctors",
+    heroHeadline: "Doctors & Specialists",
     heroSummary:
-      "Whether you are an independent specialist, an established practice or a growing clinic group, we build marketing systems that generate consistent, quality patient enquiries.",
+      "Building credibility, personal branding and digital presence for medical professionals looking to grow their practice.",
     heroImage: "/images/videos/ezra-michelle-chia.jpg",
     secondaryImage: "/images/portfolio/ezra-full.jpg",
     leadEyebrow: "Doctors & medical directors",
@@ -812,9 +812,9 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
     metaTitle: "Medical Group & Multi-Branch Clinic Marketing | Fiture Health",
     metaDescription:
       "Scalable marketing governance, multi-location SEO, Google Ads, Meta Ads and multilingual creative production for medical groups in Singapore & Malaysia.",
-    heroHeadline: "Medical Groups & Healthcare Organisations",
+    heroHeadline: "Medical Clinics & Healthcare Groups",
     heroSummary:
-      "Multi-location practices and healthcare groups with complex marketing needs — from brand alignment across outlets to group-wide lead generation and digital infrastructure.",
+      "Integrated marketing strategies focused on patient acquisition, service growth, multi-location expansion and measurable business performance.",
     heroImage: "/images/clinics/medical-group.jpg",
     secondaryImage: "/images/portfolio/dermally-full.jpg",
     leadEyebrow: "Medical groups & regional chains",
@@ -926,9 +926,9 @@ export const CLINIC_SPECIALTIES: Record<string, ClinicSpecialtyData> = {
     metaTitle: "New Medical Clinic Launch Marketing Singapore | Fiture Health",
     metaDescription:
       "Pre-launch marketing for newly established medical clinics in Singapore. Brand positioning, custom websites, Google Maps setup, doctor films and launch campaigns.",
-    heroHeadline: "Starting a New Clinic? Start Right.",
+    heroHeadline: "Build Your Presence.",
     heroSummary:
-      "We help new clinics build their entire digital foundation from scratch — brand identity, website, Google Business Profile, social media and launch campaigns — so you open your doors to a waiting list, not an empty calendar.",
+      "Establishing your brand, digital presence and marketing foundation from day one — so your clinic enters the market with clarity, credibility and direction.",
     heroImage: "/images/clinics/new-clinic.jpg",
     secondaryImage: "/images/portfolio/redefine-full.jpg",
     leadEyebrow: "Pre-launch & new clinics",
